@@ -60,6 +60,7 @@ web/                            Astro website (challenges, solutions, social pre
 brand/                          banner, palette, brand board (brand/index.html)
 tools/                          build_recipes.py · cook.sh · hall_of_fame.py
 PLAN.md                         the campaign plan of action
+CAMPAIGN.md                     launch prep, submission handling, KPIs
 ```
 
 ## Preview the website
