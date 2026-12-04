@@ -1,0 +1,61 @@
+{
+  "submission_id": "day-04-animal-dance--20261204T211050Z--potluck-hosts",
+  "challenge_id": "day-04-animal-dance",
+  "submitter": "potluck-hosts",
+  "created_utc": "20261204T211050Z",
+  "files": {
+    "final": "final.mp4",
+    "draft": "draft.mp4",
+    "frames": "frames.png"
+  },
+  "animal": "a pink flamingo in tiny heart-shaped sunglasses teaching a proud blue peacock",
+  "dance": "the famous 90s party line dance, move by move: wings straight out palms down, flip them up, cross to opposite shoulders, touch the head, hands on hips, a hip wiggle, then a little jump and a quarter turn. The peacock copies one beat late and finishes by fanning its tail open like giant jazz hands",
+  "setting": "a sunset backyard garden party on the lawn under string lights, friends clapping in a circle, a long potluck table of dishes far in the background",
+  "prompt": "a pink flamingo in tiny heart-shaped sunglasses teaching a proud blue peacock the famous 90s party line dance, move by move: wings straight out palms down, flip them up, cross to opposite shoulders, touch the head, hands on hips, a hip wiggle, then a little jump and a quarter turn. The peacock copies one beat late and finishes by fanning its tail open like giant jazz hands, at a sunset backyard garden party on the lawn under string lights, friends clapping in a circle, a long potluck table of dishes far in the background. Side-by-side, full bodies in frame, comedic, joyful, smooth motion. Audio: an upbeat generic Latin-pop party beat, hand-claps, laughter.",
+  "models": [
+    "Fal-LTX-2.5-Fast",
+    "Fal-LTX-2.5-Pro"
+  ],
+  "draft_score": 81.2,
+  "usage": [
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 977,
+      "output_tokens": 216,
+      "reasoning_tokens": 0,
+      "seconds": 4.64,
+      "name": "eval-judge-draft"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 977,
+      "output_tokens": 217,
+      "reasoning_tokens": 0,
+      "seconds": 4.78,
+      "name": "eval-judge-final"
+    }
+  ],
+  "evaluation": {
+    "score": 82.5,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "length_ok": 1.0,
+      "has_audio": 1.0,
+      "hd": 1.0
+    },
+    "judge": {
+      "subject_identity": 5,
+      "dance_recognizable": 3,
+      "funny_physics": 4,
+      "setting_match": 5
+    },
+    "verdict": "The flamingo taught the steps, and the peacock gave the encore its own feathered flair.",
+    "reasons": {
+      "subject_identity": "The pink flamingo keeps its heart-shaped shades, and the peacock stays distinctly blue throughout.",
+      "dance_recognizable": "Wings out, a head touch, and a hips pose hint at the Macarena, but the shoulder crosses and one-beat lag are hard to read.",
+      "funny_physics": "The wings make charming stand-ins for hands, though the finale reads more as a wing flourish than a full tail fan.",
+      "setting_match": "Sunset, string lights, and clapping guests set the scene, with the potluck table behind the dancers and off their patch of lawn."
+    }
+  }
+}

@@ -1,16 +1,16 @@
 {
   "id": "04-animal-dance",
-  "title": "Animal × Dance × Dinner",
+  "title": "The Backyard Dance-Off",
   "source": "recipes/day-04-animal-dance/day-04-animal-dance.ipynb",
   "duration": 24,
   "eyebrow": "DAY 4 · FAL LTX-2.5",
   "headline": [
-    "A capybara.",
-    "A dance.",
-    "Dumplings."
+    "A flamingo.",
+    "A peacock.",
+    "That 90s dance."
   ],
-  "headlineAccent": 1,
-  "body": "Draft on <b>Fal-LTX-2.5-Fast</b>, finish on <b>Fal-LTX-2.5-Pro</b> with a dolly-in. Both with native audio.",
+  "headlineAccent": 2,
+  "body": "The flamingo teaches, the peacock copies one beat late. Draft on <b>Fal-LTX-2.5-Fast</b>, finish on <b>Fal-LTX-2.5-Pro</b>.",
   "steps": [
     "Draft (Fast)",
     "Final (Pro)",
@@ -66,7 +66,7 @@
     {
       "at": 13.6,
       "from": "nb:recipes/day-04-animal-dance/day-04-animal-dance.ipynb#cell-9/text",
-      "match": "SCORE 87.5"
+      "match": "SCORE 82.5"
     }
   ],
   "results": [
@@ -115,7 +115,7 @@
       "vw": 980,
       "label": "dance-final-pro.mp4",
       "meta": "frames · 1080p · dolly-in",
-      "chip": "87.5 / 100",
+      "chip": "82.5 / 100",
       "chipAccent": true
     },
     {
@@ -127,7 +127,7 @@
         "bottom": 40
       },
       "w": 560,
-      "text": "The dumplings came for the folding party and stayed for the capybara’s encore."
+      "text": "The flamingo taught the steps, and the peacock gave the encore its own feathered flair."
     }
   ]
 }

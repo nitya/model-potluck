@@ -4,6 +4,9 @@
 
 **Everyone brings a dish. Every model brings a skill.**
 
+🌐 **Website:** <https://nitya.github.io/model-potluck/> (all challenges, solutions, social posts and a share button) ·
+run it locally with [Preview the website](#preview-the-website).
+
 A festive, inclusive social challenge series. Each day pairs a quirky, meme-able challenge with one of the latest
 [Microsoft Foundry](https://ai.azure.com) models from [Model Mondays Season 4](https://aka.ms/model-mondays),
 [model-releases](https://aka.ms/model-releases) and [mai-samples](https://aka.ms/mai-samples).
@@ -18,7 +21,7 @@ Every challenge has a **secret evaluator** (part rule checks, part LLM judge) an
 | 1 | [🧶 The Knitwear Nobody Asked For](challenges/day-01-knitwear/challenge.md) | MAI-Image-2.7-Flash → MAI-Image-2.7 | [notebook](recipes/day-01-knitwear/day-01-knitwear.ipynb) | **96.2** |
 | 2 | [🍰 Pinterest vs. Reality](challenges/day-02-pinterest-vs-reality/challenge.md) | MAI-Image-2.7 (edit) | [notebook](recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb) | **96.2** |
 | 3 | [📸 Someone Always Blinks](challenges/day-03-family-photo/challenge.md) | MAI-Image-2.7 | [notebook](recipes/day-03-family-photo/day-03-family-photo.ipynb) | **95.0** |
-| 4 | [🦙 Animal × Dance × Dinner](challenges/day-04-animal-dance/challenge.md) | Fal-LTX-2.5-Fast → Pro | [notebook](recipes/day-04-animal-dance/day-04-animal-dance.ipynb) | **87.5** |
+| 4 | [🦩 The Backyard Dance-Off](challenges/day-04-animal-dance/challenge.md) | Fal-LTX-2.5-Fast → Pro | [notebook](recipes/day-04-animal-dance/day-04-animal-dance.ipynb) | **82.5** |
 | 5 | [🥡 The Leftovers Escape](challenges/day-05-leftovers-escape/challenge.md) | Fal-MiniMax-H3-Max | [notebook](recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb) | **85.0** |
 | 6 | [🔊 The Loudest Kitchen](challenges/day-06-loudest-kitchen/challenge.md) | MAI-Transcribe-2-Streaming vs gpt-transcribe | [notebook](recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb) | **65.0** |
 | 7 | [👵 Grandma Measures With Her Heart](challenges/day-07-grandma-hotline/challenge.md) | gpt-realtime-2.1 → GPT-6.2 Sol → MAI-Image-2.7 | [notebook](recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb) | **83.2** |
@@ -51,10 +54,53 @@ recipes/<day>/output/           images, videos and JSON from the hosts' run
 recipes/lib/                    Kitchen (chat, decide, cache, submit), MAI image + fal video clients
 submissions/<day>/<UTC>-<submitter>/meta.json   every scored entry; id = <day>--<UTC>--<submitter>
 social/                         social video posts (skill config, posts, captions) + preview pages
+social/output/                  rendered posts: <NN>-<day>.mp4 (16:9) + <NN>-<day>-vertical.mp4 (9:16) + index.html
+web/                            Astro website (challenges, solutions, social previews, share button)
+.devcontainer/                  Python + Node + ffmpeg dev container (Codespaces-ready)
 brand/                          banner, palette, brand board (brand/index.html)
 tools/                          build_recipes.py · cook.sh · hall_of_fame.py
 PLAN.md                         the campaign plan of action
 ```
+
+## Preview the website
+
+`web/` is an [Astro](https://astro.build) site that features every challenge, our solution (outputs, judge
+scorecard, prompt), the WHAT/HOW/WHEN guide, the Hall of Fame and all social post previews. It reads
+`challenges/`, `submissions/` and `social/` at build time, so it updates whenever you add a submission or render posts.
+
+**Fastest: dev container / Codespaces.** Open the repo in VS Code → *Reopen in Container* (or **Code → Codespaces**).
+`.devcontainer/` installs Python 3.12, Node 22, ffmpeg, Azure CLI and all dependencies, then:
+
+```bash
+cd web && npm run dev          # → http://localhost:4321/model-potluck/
+```
+
+**Locally** (Node 20+):
+
+```bash
+cd web
+npm install
+npm run dev                    # syncs media into web/public/media, then serves with hot reload
+npm run build && npm run preview   # production build in web/dist
+```
+
+| Page | What you'll see |
+| --- | --- |
+| `/` | Banner, the menu of 13 challenges, WHAT · HOW · WHEN table |
+| `/challenges/<day>/` | Brief, judge criteria, our solution (images, video, audio, transcripts, scores), the 16:9 + 9:16 social videos, suggested caption, CTAs |
+| `/social/` | Every rendered social post with downloads and share buttons |
+| `/hall-of-fame/` | Leaderboard built from `submissions/*/*/meta.json` |
+| `/guide/` | How to play, how the secret judge works, which model when |
+
+**📣 Share button.** Every page has a share menu: native device share (mobile), X, LinkedIn, Bluesky, Threads,
+Facebook, Reddit, *Copy link* and *Copy post caption* (from `social/captions/`). Links always point to the hosted
+site, set by `SITE_URL` + `BASE_PATH` (defaults: `https://nitya.github.io` + `/model-potluck`), and each challenge
+page sets `og:image` to its solution so link previews look great.
+
+**Hosting.** `.github/workflows/deploy-web.yml` builds and deploys to GitHub Pages on every push to `main`
+that touches the site or its data. One-time setup: *Settings → Pages → Source: GitHub Actions*.
+Pages on a private repo needs a paid plan, and the site is public once published. To host elsewhere (Azure Static
+Web Apps, Netlify…), run `SITE_URL=https://your.host BASE_PATH=/ npm run build` and upload `web/dist`.
 
 ## Run the recipes
 
@@ -78,6 +124,7 @@ python tools/hall_of_fame.py  # rebuild the leaderboard
   Render: `node <skill>/engine/cli.mjs render --project social` → `social/output/*.mp4` (16:9 + 9:16) and an index page.
 - `social/theme.json`: the #ModelPotluck theme (Rice, Black Sesame, Chili, Saffron, Cardamom, Ube, Pomegranate;
   Fredoka, Nunito, JetBrains Mono). See `brand/index.html`.
-- `social/preview/day-01-knitwear.html`: an interactive one-challenge reference (brief → outcome → 9:16 storyboard → CTA).
+- `social/output/`: all 26 rendered videos (13 posts × 16:9 + 9:16) are committed; open `social/output/index.html` or the website's `/social/` page.
+- `social/preview/day-01-knitwear.html`, `day-04-animal-dance.html`: interactive one-challenge reference cards (brief → outcome → 9:16 storyboard → CTA).
 
 *Results vary run to run. Scores are from our saved runs. Some models are in preview.*

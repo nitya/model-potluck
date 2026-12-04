@@ -1,6 +1,6 @@
-# Day 4: Animal × Dance Move × Dinner Party 🦙
+# Day 4: The Backyard Dance-Off 🦩
 
-> 😂 *Capybara line dance at the dumpling-folding party.*
+> 😂 *A flamingo teaches a peacock the Macarena. Wings out, flip, shoulders, head, hips… tail-feather jazz hands.*
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@
 
 ## 🎯 The challenge
 
-Pick an animal, a dance move (describe it; no song or choreography names) and a gathering. Go.
+Recreate a famous party-dance meme with two animals at an outdoor gathering: one teaches, one copies (badly). Describe the moves step by step instead of naming the song, and keep the animals outdoors, away from the food.
 
 ## 🧠 What you'll learn
 

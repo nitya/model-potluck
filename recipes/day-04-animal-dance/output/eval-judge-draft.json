@@ -2,24 +2,24 @@
   "result": {
     "scores": {
       "subject_identity": 5,
-      "dance_recognizable": 4,
+      "dance_recognizable": 2,
       "funny_physics": 5,
       "setting_match": 5
     },
     "reasons": {
-      "subject_identity": "The same brown capybara and tiny striped apron stay consistent across all six frames.",
-      "dance_recognizable": "The shuffle and overhead arm waves read clearly, but the stills only hint at a full spin.",
-      "funny_physics": "The bouncy two-footed balance is delightfully absurd without any visible warping.",
-      "setting_match": "Warm kitchen lighting, trays of dumplings, and a crowd of clapping friends sell the party."
+      "subject_identity": "The pink flamingo keeps its heart shades, and the blue peacock stays unmistakable even as its tail opens and closes.",
+      "dance_recognizable": "The flamingo leads with wing gestures, but the Macarena's signature sequence and the peacock's one-beat-late copy aren't clear.",
+      "funny_physics": "The flamingo uses its wings like arms, and the peacock's final tail fan is a giant pair of jazz hands.",
+      "setting_match": "Sunset, string lights, and clapping friends frame the lawn, with the potluck table behind the dancers."
     },
-    "verdict": "The dumplings were supposed to be the main event, but this capybara got the whole kitchen clapping for an encore."
+    "verdict": "The Macarena may need another rehearsal, but those tail-feather jazz hands are ready for an encore."
   },
   "meter": {
     "model": "gpt-6.2-sol",
-    "input_tokens": 887,
-    "output_tokens": 193,
+    "input_tokens": 977,
+    "output_tokens": 216,
     "reasoning_tokens": 0,
-    "seconds": 4.29,
+    "seconds": 4.64,
     "name": "eval-judge-draft"
   }
 }

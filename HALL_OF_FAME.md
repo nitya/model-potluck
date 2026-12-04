@@ -25,7 +25,7 @@ Rebuilt by `python tools/hall_of_fame.py`. Host runs seed the board: beat them!
 
 | Rank | Score | Submitter | Model | Verdict | Entry |
 | --- | --- | --- | --- | --- | --- |
-| 🥇 | **87.5** | potluck-hosts | `Fal-LTX-2.5-Fast → Fal-LTX-2.5-Pro` | The dumplings came for the folding party and stayed for the capybara’s encore. | [`day-04-animal-dance--20261204T203806Z--potluck-hosts`](submissions/day-04-animal-dance/20261204T203806Z-potluck-hosts/meta.json) |
+| 🥇 | **82.5** | potluck-hosts | `Fal-LTX-2.5-Fast → Fal-LTX-2.5-Pro` | The flamingo taught the steps, and the peacock gave the encore its own feathered flair. | [`day-04-animal-dance--20261204T211050Z--potluck-hosts`](submissions/day-04-animal-dance/20261204T211050Z-potluck-hosts/meta.json) |
 
 ## day-05-leftovers-escape
 

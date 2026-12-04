@@ -148,16 +148,19 @@ print("verdict:", score["verdict"])'''),
          {"cast": CAST, "style": STYLE, "beats": BEATS, "models": ["MAI-Image-2.7"]}, score)'''),
   ]),
 "day-04-animal-dance": dict(
-  emoji="🦙", title="Day 4: Animal × Dance Move × Dinner Party", model="Fal-LTX-2.5-Fast → Fal-LTX-2.5-Pro",
-  brief="Pick an animal, a dance move (describe it: no song or choreography names) and a gathering. Go.",
+  emoji="🦩", title="Day 4: The Backyard Dance-Off", model="Fal-LTX-2.5-Fast → Fal-LTX-2.5-Pro",
+  brief="Recreate a famous party-dance meme with two animals at an outdoor gathering: one teaches, one copies (badly). Describe the moves; don't name the song.",
   what="text-to-video with native audio.", how="draft with Fast, finalise with Pro and a camera move.", when="Fast to explore ideas, Pro for the shareable cut.",
   cells=[
-   ("md", "## 🍽️ Your recipe\nDescribe the moves instead of naming a song or a famous routine: it's safer and the model follows it better."),
-   ("code", '''ANIMAL = "a chubby capybara wearing a tiny striped apron"
-DANCE = "a side-to-side shuffle, then a spin, then both arms waving overhead"
-SETTING = "a crowded, warmly lit kitchen at a dumpling-folding party, trays of dumplings on the counter, friends clapping along"
-PROMPT = (f"{ANIMAL} dances {DANCE} in {SETTING}. Comedic, joyful, smooth motion. "
-          "Audio: upbeat hand-claps, laughter, a sizzling pan.")'''),
+   ("md", "## 🍽️ Your recipe\nDescribe the moves step by step instead of naming the song: it keeps us clear of copyrighted music and the model follows it better. Keep the animals outdoors, away from the food."),
+   ("code", '''ANIMAL = "a pink flamingo in tiny heart-shaped sunglasses teaching a proud blue peacock"
+DANCE = ("the famous 90s party line dance, move by move: wings straight out palms down, flip them up, cross to opposite shoulders, "
+         "touch the head, hands on hips, a hip wiggle, then a little jump and a quarter turn. The peacock copies one beat late "
+         "and finishes by fanning its tail open like giant jazz hands")
+SETTING = ("a sunset backyard garden party on the lawn under string lights, friends clapping in a circle, "
+           "a long potluck table of dishes far in the background")
+PROMPT = (f"{ANIMAL} {DANCE}, at {SETTING}. Side-by-side, full bodies in frame, comedic, joyful, smooth motion. "
+          "Audio: an upbeat generic Latin-pop party beat, hand-claps, laughter.")'''),
    ("md", "## 1 · Draft with LTX-2.5 Fast"),
    ("code", '''from fal_video import FalVideo
 
@@ -169,7 +172,7 @@ fast.show(draft)'''),
 final = pro.run("dance-final-pro", "text-to-video/pro", prompt=PROMPT, duration=6, resolution="1080p",
                 generate_audio=True, camera_motion="dolly_in")
 pro.show(final)'''),
-   ("md", "## 3 · 🕵️ The secret judge\nThe judge sees six frames in time order. We score the draft too: is Pro worth it for this idea?"),
+   ("md", "## 3 · 🕵️ The secret judge\nThe judge sees six frames in time order: can it tell which meme it is? We score the draft too: is Pro worth it for this idea?"),
    ("code", '''scores = {}
 for label, clip in {"draft": draft, "final": final}.items():
     sheet = contact_sheet(video_frames(clip.path), HERE / "output" / f"{label}-frames.png", height=270, columns=3)

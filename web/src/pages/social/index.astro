@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import { loadChallenges } from '../../lib/potluck';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const posts = loadChallenges(`${base}/media/`).filter((c) => c.post?.video || c.post?.vertical);
+---
+<Base title="Social posts" description="Ready-to-share #ModelPotluck social videos in 16:9 and 9:16, one per challenge.">
+  <section class="wrap">
+    <div class="eyebrow">Social kit</div>
+    <h1>📣 Social post previews</h1>
+    <p class="lead">One video per challenge in two layouts. Download the MP4, copy the caption, or share the challenge page directly.</p>
+    <div class="list">
+      {posts.map((c) => (
+        <article class="card post">
+          <div class="vids">
+            {c.post!.video && <video src={c.post!.video} poster={`${c.post!.video}.jpg`} controls playsinline preload="metadata" />}
+            {c.post!.vertical && <video class="v" src={c.post!.vertical} poster={`${c.post!.vertical}.jpg`} controls playsinline preload="metadata" />}
+          </div>
+          <div class="info">
+            <div class="eyebrow">{c.post!.eyebrow}</div>
+            <h3><a href={`${base}/challenges/${c.id}/`}>{c.emoji} {c.title}</a></h3>
+            <p class="display hl">{c.post!.headline.join(' ')}</p>
+            <div class="ctas">
+              {c.post!.video && <a class="btn alt" href={c.post!.video} download>⬇️ 16:9</a>}
+              {c.post!.vertical && <a class="btn alt" href={c.post!.vertical} download>⬇️ 9:16</a>}
+              <ShareButton text={`${c.day > 12 ? 'Bonus' : `Day ${c.day}`} of #ModelPotluck: ${c.title} ${c.emoji}`} path={`${base}/challenges/${c.id}/`} caption={c.post!.caption?.replace(/^#.*\n+/, '').trim()} />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .lead { font-size: 1.2rem; }
+  .list { display: grid; gap: 1.6rem; }
+  .post { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.4rem; align-items: center; }
+  .vids { display: grid; grid-template-columns: 3fr 1fr; gap: .8rem; align-items: start; }
+  video { width: 100%; border-radius: 12px; border: 2px solid var(--sesame); background: var(--sesame); }
+  .info h3 { margin: .3rem 0; }
+  .hl { font-size: 1.3rem; color: var(--chili); margin: .3rem 0 .8rem; }
+  .ctas { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  @media (max-width: 860px) { .post { grid-template-columns: 1fr; } }
+</style>

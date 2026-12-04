@@ -3,23 +3,23 @@
     "scores": {
       "subject_identity": 5,
       "dance_recognizable": 3,
-      "funny_physics": 5,
+      "funny_physics": 4,
       "setting_match": 5
     },
     "reasons": {
-      "subject_identity": "The same brown capybara and tiny striped apron stay consistent across all six frames.",
-      "dance_recognizable": "The footwork hints at a shuffle and both paws go up for the finale, but a full spin is hard to see.",
-      "funny_physics": "The upright bounce and big two-paw cheer are delightfully goofy without looking distorted.",
-      "setting_match": "Warm kitchen lighting, trays of dumplings, and a crowd of clapping friends nail the party setting."
+      "subject_identity": "The pink flamingo keeps its heart-shaped shades, and the peacock stays distinctly blue throughout.",
+      "dance_recognizable": "Wings out, a head touch, and a hips pose hint at the Macarena, but the shoulder crosses and one-beat lag are hard to read.",
+      "funny_physics": "The wings make charming stand-ins for hands, though the finale reads more as a wing flourish than a full tail fan.",
+      "setting_match": "Sunset, string lights, and clapping guests set the scene, with the potluck table behind the dancers and off their patch of lawn."
     },
-    "verdict": "The dumplings came for the folding party and stayed for the capybara’s encore."
+    "verdict": "The flamingo taught the steps, and the peacock gave the encore its own feathered flair."
   },
   "meter": {
     "model": "gpt-6.2-sol",
-    "input_tokens": 887,
-    "output_tokens": 191,
+    "input_tokens": 977,
+    "output_tokens": 217,
     "reasoning_tokens": 0,
-    "seconds": 4.67,
+    "seconds": 4.78,
     "name": "eval-judge-final"
   }
 }

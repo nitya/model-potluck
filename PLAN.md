@@ -76,7 +76,7 @@ Format: 🎯 Challenge · 🤖 Model · 🧠 WHAT/HOW/WHEN lesson · 🕵️ Sec
 - 😂 "Me at 2pm vs me at 9pm" format.
 
 ### Day 4 — "Animal × Dance Meme × Dinner Party" 🦙💃
-- 🎯 Pick an animal + a popular dance meme + a gathering setting. Go. (Capybara doing a line dance at a dumpling-folding party, anyone?)
+- 🎯 Two animals recreate a famous party-dance meme outdoors: one teaches, one copies badly. (A flamingo teaching a peacock the Macarena, with tail-feather jazz hands, anyone?)
 - 🤖 Fal-LTX-2.5-Fast (cheap drafts) → Fal-LTX-2.5-Pro (final with native audio and a camera move). *Kling V3 Pro isn't offered in our Foundry region, so LTX Pro takes the final.*
 - 🧠 WHAT: text/image-to-video with audio. HOW: draft fast, finalize cinematic. WHEN: Fast for exploring ideas, Pro for the shareable cut.
 - 🕵️ Evaluator: sample N frames → vision judge on *subject identity stable*, *dance recognizable*, *physics weirdness (bonus points if funny, penalty if broken)*, *setting matches*; audio-beat alignment score; cost per second.

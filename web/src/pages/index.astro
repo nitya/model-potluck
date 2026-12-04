@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import ChallengeCard from '../components/ChallengeCard.astro';
+import ShareButton from '../components/ShareButton.astro';
+import { loadChallenges, issueUrl, GITHUB } from '../lib/potluck';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const challenges = loadChallenges(`${base}/media/`);
+const main = challenges.filter((c) => c.day <= 12);
+const bonus = challenges.filter((c) => c.day > 12);
+---
+<Base title="#ModelPotluck · 12 Days of Food, Family & Friends" description="12 quirky, meme-able challenges for the latest Microsoft Foundry models. Each one has a secret judge, a starter notebook and a Hall of Fame. Bring a dish!">
+  <section class="hero wrap">
+    <img class="banner" src={`${base}/media/banner.png`} alt="#ModelPotluck banner: a festive table of dishes from many cultures" />
+    <div class="hero-copy">
+      <div class="eyebrow">12 days · 12 models · 1 secret judge</div>
+      <h1>Everyone brings a dish.<br /><span>Every model brings a skill.</span></h1>
+      <p class="lead">A festive, inclusive potluck of quirky AI challenges about food, family and friendship. Each day features one of the latest Microsoft Foundry models. Run our notebook, remix the prompt, and see if you can out-cook the secret judge.</p>
+      <div class="ctas">
+        <a class="btn" href="#menu">🍽️ See the menu</a>
+        <a class="btn alt" href={`${base}/guide/`}>📖 How to play</a>
+        <ShareButton text="12 days of quirky AI challenges about food, family & friends. Can you beat the secret judge?" path={`${base}/`} label="Share the potluck" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap steps">
+    {[
+      ['🎯', 'Pick a day', 'Every challenge is a meme-able brief paired with one model and one skill.'],
+      ['🧪', 'Run the recipe', 'Open the starter notebook, change the prompt, cook your own output.'],
+      ['🕵️', 'Face the judge', 'A secret three-layer evaluator scores it out of 100 against our host run.'],
+      ['🏆', 'Hall of Fame', 'Submit via a GitHub issue. Top dishes get featured on social.'],
+    ].map(([i, t, d]) => <div class="card step"><div class="ic">{i}</div><h3>{t}</h3><p class="muted">{d}</p></div>)}
+  </section>
+
+  <section class="wrap" id="menu">
+    <h2>🍽️ The menu</h2>
+    <p class="muted">Each card links to the challenge, our solution, the judge's scorecard and the social post.</p>
+    <div class="grid">{main.map((c) => <ChallengeCard c={c} />)}</div>
+    {bonus.length > 0 && (<><h2>🎁 Bonus course</h2><div class="grid">{bonus.map((c) => <ChallengeCard c={c} />)}</div></>)}
+  </section>
+
+  <section class="wrap">
+    <h2>🧭 WHAT · HOW · WHEN</h2>
+    <p class="muted">The real goal: learn which model to reach for, how to drive it, and when it's the right call.</p>
+    <div class="card table-wrap">
+      <table>
+        <thead><tr><th>Day</th><th>Model</th><th>WHAT it does</th><th>HOW we use it</th><th>WHEN to pick it</th></tr></thead>
+        <tbody>
+          {challenges.map((c) => (
+            <tr>
+              <td><a href={`${base}/challenges/${c.id}/`}>{c.emoji} {c.day > 12 ? 'Bonus' : c.day}</a></td>
+              <td><code>{c.model}</code></td>
+              <td set:html={c.learn.what} /><td set:html={c.learn.how} /><td set:html={c.learn.when} />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap join">
+    <div class="card cta-card">
+      <h2>🍲 Bring a dish or 💡 suggest a prompt</h2>
+      <p>No Azure? No problem. Suggest a prompt and we'll cook it for you, then post the result and the judge's score.</p>
+      <div class="ctas">
+        <a class="btn" href={issueUrl('bring-a-dish')}>🍲 Bring a dish</a>
+        <a class="btn alt" href={issueUrl('try-this')}>💡 Try this!</a>
+        <a class="btn alt" href={GITHUB}>⭐ Repo</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { display: grid; gap: 2rem; padding-top: 2rem; }
+  .banner { border-radius: 22px; border: 2px solid var(--sesame); box-shadow: 8px 8px 0 var(--sesame); width: 100%; }
+  .hero h1 span { color: var(--chili); }
+  .lead { font-size: 1.2rem; max-width: 760px; }
+  .ctas { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
+  .step .ic { font-size: 2.2rem; }
+  .step h3 { margin: .3rem 0; } .step p { margin: 0; }
+  .table-wrap { overflow-x: auto; padding: .5rem; }
+  .table-wrap table { min-width: 860px; font-size: .95rem; }
+  .cta-card { background: var(--saffron); margin-top: 3rem; }
+  .cta-card h2 { margin-top: 0; }
+</style>

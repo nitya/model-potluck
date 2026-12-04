@@ -1,0 +1,15 @@
+{
+  "name": "model-potluck-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-assets.mjs",
+    "dev": "npm run sync && astro dev --host",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview --host"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "marked": "^18.3.0"
+  }
+}

@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import SubmissionView from '../../components/SubmissionView.astro';
+import { loadChallenges, issueUrl, pretty, type Challenge } from '../../lib/potluck';
+
+export function getStaticPaths() {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const all = loadChallenges(`${base}/media/`);
+  return all.map((c, i) => ({ params: { id: c.id }, props: { c, prev: all[i - 1], next: all[i + 1] } }));
+}
+interface Props { c: Challenge; prev?: Challenge; next?: Challenge; }
+const { c, prev, next } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dayLabel = c.day > 12 ? 'Bonus' : `Day ${c.day}`;
+const shareText = `${dayLabel} of #ModelPotluck: ${c.title} ${c.emoji}. ${c.tagline}`.slice(0, 230);
+const caption = c.post?.caption?.replace(/^#.*\n+/, '').trim();
+---
+<Base title={`${dayLabel}: ${c.title}`} description={c.tagline} image={c.hero}>
+  <section class="wrap head">
+    <a class="muted back" href={`${base}/#menu`}>← All challenges</a>
+    <div class="eyebrow">{dayLabel} · {c.model}</div>
+    <h1>{c.emoji} {c.title}</h1>
+    <p class="lead">{c.tagline}</p>
+    <div class="ctas">
+      <a class="btn" href={c.recipe}>🧪 Open the notebook</a>
+      <a class="btn alt" href={issueUrl('bring-a-dish', c.id)}>🍲 Bring a dish</a>
+      <a class="btn alt" href={issueUrl('try-this', c.id)}>💡 Suggest a prompt</a>
+      <ShareButton text={shareText} caption={caption} label="Share this challenge" />
+    </div>
+  </section>
+
+  <section class="wrap two">
+    <div class="card">
+      <h2 class="flush">🎯 The challenge</h2>
+      <div set:html={c.brief} />
+      <h3>🕵️ What the secret judge looks at</h3>
+      <p class="crit">{c.criteria.map((k) => <span class="chip">{pretty(k)}</span>)}</p>
+      <p class="muted small">Criteria names are public. Weights and judge prompts stay secret until the finale. The judge is always a <i>different</i> model from the one being judged.</p>
+    </div>
+    <div class="card learn">
+      <h2 class="flush">🧠 What you'll learn</h2>
+      <dl>
+        <dt>WHAT</dt><dd set:html={c.learn.what} />
+        <dt>HOW</dt><dd set:html={c.learn.how} />
+        <dt>WHEN</dt><dd set:html={c.learn.when} />
+      </dl>
+      <h3>🤝 House rules</h3>
+      <div class="small" set:html={c.rulesHtml} />
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>🍽️ Our dish (the solution)</h2>
+    <p class="muted">Cooked live by the hosts with the starter notebook. This is the score to beat.</p>
+    {c.submissions.length === 0 && <p>No entries yet. Be the first!</p>}
+    {c.submissions.map((s, i) => <SubmissionView s={s} open={i === 0} />)}
+  </section>
+
+  {c.post && (c.post.video || c.post.vertical) && (
+    <section class="wrap">
+      <h2>📣 The social post</h2>
+      <div class="social">
+        {c.post.video && <figure><video src={c.post.video} poster={`${c.post.video}.jpg`} controls playsinline preload="metadata" /><figcaption>16:9 · LinkedIn / X / YouTube</figcaption></figure>}
+        {c.post.vertical && <figure class="v"><video src={c.post.vertical} poster={`${c.post.vertical}.jpg`} controls playsinline preload="metadata" /><figcaption>9:16 · Reels / Shorts / TikTok</figcaption></figure>}
+      </div>
+      <div class="ctas">
+        {c.post.video && <a class="btn alt" href={c.post.video} download>⬇️ 16:9 MP4</a>}
+        {c.post.vertical && <a class="btn alt" href={c.post.vertical} download>⬇️ 9:16 MP4</a>}
+        {c.preview && <a class="btn alt" href={c.preview}>🃏 Challenge card preview</a>}
+        <ShareButton text={shareText} caption={caption} label="Share the post" />
+      </div>
+      {caption && <details class="card cap"><summary>📝 Suggested caption</summary><div set:html={caption.replace(/\n/g, '<br>')} /></details>}
+    </section>
+  )}
+
+  <section class="wrap your-turn">
+    <div class="card">
+      <h2 class="flush">🔥 Your turn: beat {c.best?.score?.toFixed(1) ?? 'the judge'}</h2>
+      <ol>
+        <li>Open the <a href={c.recipe}>starter notebook</a> and swap in your own prompt.</li>
+        <li>Run the evaluator cell to get your secret-judge score.</li>
+        <li>Post your output in a <a href={issueUrl('bring-a-dish', c.id)}>🍲 Bring a dish</a> issue, or no Azure needed: <a href={issueUrl('try-this', c.id)}>💡 suggest a prompt</a> and we'll cook it.</li>
+        <li>Share it with <b>#ModelPotluck</b>. The best dishes go into the <a href={`${base}/hall-of-fame/`}>Hall of Fame</a>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <nav class="wrap pager">
+    {prev ? <a class="btn alt" href={`${base}/challenges/${prev.id}/`}>← {prev.emoji} {prev.title}</a> : <span />}
+    {next && <a class="btn alt" href={`${base}/challenges/${next.id}/`}>{next.emoji} {next.title} →</a>}
+  </nav>
+</Base>
+<style>
+  .head { padding-top: 1.5rem; }
+  .back { text-decoration: none; font-size: .95rem; }
+  .lead { font-size: 1.2rem; max-width: 760px; }
+  .ctas { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin: 1rem 0 1.5rem; }
+  .flush { margin-top: 0; }
+  .crit { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .small { font-size: .9rem; }
+  dl { display: grid; grid-template-columns: 80px 1fr; gap: .6rem 1rem; }
+  dt { font: 700 1rem Fredoka, sans-serif; color: var(--chili); }
+  dd { margin: 0; }
+  .social { display: grid; grid-template-columns: 3fr 1fr; gap: 1.2rem; align-items: start; }
+  .social figure { margin: 0; }
+  .social video { border-radius: 14px; border: 2px solid var(--sesame); box-shadow: var(--shadow); width: 100%; background: var(--sesame); }
+  .social figcaption { font-weight: 800; font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+  .cap { margin-top: 1rem; }
+  .your-turn .card { background: var(--saffron); margin-top: 2rem; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
+  @media (max-width: 760px) { .social { grid-template-columns: 1fr; } .social .v { max-width: 300px; } }
+</style>

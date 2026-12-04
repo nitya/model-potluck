@@ -1,0 +1,61 @@
+---
+// Shares the canonical hosted URL (Astro.site + path), so links work from any preview.
+import { HASHTAG } from '../lib/potluck';
+interface Props { text: string; path?: string; label?: string; caption?: string; }
+const { text, path, label = 'Share', caption } = Astro.props;
+const url = new URL(path ?? Astro.url.pathname, Astro.site).toString();
+const t = text.includes(HASHTAG) ? text : `${text} ${HASHTAG}`;
+const e = encodeURIComponent;
+const targets = [
+  ['𝕏', 'X', `https://twitter.com/intent/tweet?text=${e(t)}&url=${e(url)}`],
+  ['in', 'LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}`],
+  ['🦋', 'Bluesky', `https://bsky.app/intent/compose?text=${e(`${t} ${url}`)}`],
+  ['@', 'Threads', `https://www.threads.net/intent/post?text=${e(`${t} ${url}`)}`],
+  ['f', 'Facebook', `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`],
+  ['👽', 'Reddit', `https://www.reddit.com/submit?url=${e(url)}&title=${e(text)}`],
+];
+---
+<div class="share" data-url={url} data-text={t} data-caption={caption ?? ''}>
+  <button class="btn red share-toggle" type="button" aria-haspopup="true" aria-expanded="false">📣 {label}</button>
+  <div class="share-menu card" role="menu" hidden>
+    <button type="button" class="native" role="menuitem" hidden>📱 Share via device…</button>
+    {targets.map(([icon, name, href]) => (
+      <a href={href} target="_blank" rel="noopener" role="menuitem"><span class="ic">{icon}</span>{name}</a>
+    ))}
+    <button type="button" class="copy" role="menuitem">🔗 Copy link</button>
+    {caption && <button type="button" class="copy-caption" role="menuitem">📝 Copy post caption</button>}
+    <small class="muted status" aria-live="polite"></small>
+  </div>
+</div>
+<style>
+  .share { position: relative; display: inline-block; }
+  .share-menu { position: absolute; z-index: 30; right: 0; top: calc(100% + .5rem); min-width: 230px; padding: .5rem; display: grid; gap: .15rem; }
+  .share-menu[hidden] { display: none; }
+  .share-menu a, .share-menu button { all: unset; cursor: pointer; display: flex; gap: .6rem; align-items: center; padding: .5rem .65rem; border-radius: 10px; font-weight: 700; color: var(--sesame); }
+  .share-menu a:hover, .share-menu button:hover { background: var(--surface); }
+  .share-menu [hidden] { display: none; }
+  .ic { width: 1.4em; text-align: center; font-weight: 800; }
+  .status { padding: 0 .65rem; min-height: 1em; }
+</style>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.share')) {
+    const { url = '', text = '', caption = '' } = root.dataset;
+    const toggle = root.querySelector<HTMLButtonElement>('.share-toggle')!;
+    const menu = root.querySelector<HTMLElement>('.share-menu')!;
+    const status = root.querySelector<HTMLElement>('.status')!;
+    const native = root.querySelector<HTMLButtonElement>('.native')!;
+    if ('share' in navigator) native.hidden = false;
+    const open = (v: boolean) => { menu.hidden = !v; toggle.setAttribute('aria-expanded', String(v)); };
+    toggle.addEventListener('click', (ev) => { ev.stopPropagation(); open(menu.hidden); });
+    document.addEventListener('click', (ev) => { if (!root.contains(ev.target as Node)) open(false); });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') open(false); });
+    native.addEventListener('click', () => navigator.share({ title: document.title, text, url }).catch(() => {}));
+    const copy = async (value: string, msg: string) => {
+      await navigator.clipboard.writeText(value);
+      status.textContent = msg;
+      setTimeout(() => (status.textContent = ''), 2200);
+    };
+    root.querySelector('.copy')?.addEventListener('click', () => copy(url, '✅ Link copied'));
+    root.querySelector('.copy-caption')?.addEventListener('click', () => copy(`${caption}\n\n${url}`, '✅ Caption + link copied'));
+  }
+</script>

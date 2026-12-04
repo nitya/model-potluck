@@ -2,20 +2,20 @@
   "deployment": "Fal-LTX-2.5-Fast",
   "route": "lightricks/ltx-2.5/text-to-video/fast",
   "params": {
-    "prompt": "a chubby capybara wearing a tiny striped apron dances a side-to-side shuffle, then a spin, then both arms waving overhead in a crowded, warmly lit kitchen at a dumpling-folding party, trays of dumplings on the counter, friends clapping along. Comedic, joyful, smooth motion. Audio: upbeat hand-claps, laughter, a sizzling pan.",
+    "prompt": "a pink flamingo in tiny heart-shaped sunglasses teaching a proud blue peacock the famous 90s party line dance, move by move: wings straight out palms down, flip them up, cross to opposite shoulders, touch the head, hands on hips, a hip wiggle, then a little jump and a quarter turn. The peacock copies one beat late and finishes by fanning its tail open like giant jazz hands, at a sunset backyard garden party on the lawn under string lights, friends clapping in a circle, a long potluck table of dishes far in the background. Side-by-side, full bodies in frame, comedic, joyful, smooth motion. Audio: an upbeat generic Latin-pop party beat, hand-claps, laughter.",
     "duration": 6,
     "resolution": "1080p",
     "generate_audio": true
   },
-  "seconds": 67.8,
-  "queued_seconds": 8.4,
-  "request_id": "65181a47-1321-4e94-9193-e7b8b226921c",
+  "seconds": 72.8,
+  "queued_seconds": 7.9,
+  "request_id": "ae1ece34-b264-41a6-ac12-30306cdcbdf2",
   "response": {
     "video": {
       "content_type": "video/mp4",
       "duration": 6.0,
-      "file_name": "ota5Pi-Q99krZtP4QDTLQ_2CRmut2r.mp4",
-      "file_size": 6119116,
+      "file_name": "ML2epRcg3MmmkaEhKH7FV_6YWvFcAz.mp4",
+      "file_size": 11745725,
       "fps": 25.0,
       "height": 1080,
       "num_frames": 150,
@@ -24,7 +24,7 @@
   },
   "probe": {
     "has_audio": true,
-    "size_mb": 6.12,
+    "size_mb": 11.75,
     "seconds": 6.0,
     "width": 1920,
     "height": 1080,

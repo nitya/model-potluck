@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import { loadChallenges, issueUrl, GITHUB } from '../../lib/potluck';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const challenges = loadChallenges(`${base}/media/`);
+const byMedium = Object.groupBy(challenges, (c) => c.medium);
+const labels: Record<string, string> = { image: '🎨 Images', video: '🎬 Video', speech: '🎙️ Speech & voice', text: '🧠 Reasoning, decisions & search', code: '💻 Code' };
+---
+<Base title="How to play" description="How #ModelPotluck works: pick a challenge, run the starter notebook, face the secret judge, and land in the Hall of Fame.">
+  <section class="wrap">
+    <div class="eyebrow">Guide</div>
+    <h1>📖 How to play</h1>
+    <p class="lead">Every day is one quirky brief, one guest model and one secret judge. You can play with Azure (run the notebook) or without it (suggest a prompt and we'll cook it).</p>
+    <ShareButton text="How to play #ModelPotluck: 12 days of quirky AI challenges with a secret judge" />
+
+    <h2>🍳 Option A: cook it yourself</h2>
+    <div class="card">
+      <ol>
+        <li>Open this repo in a <b>dev container</b> or Codespace (Python, Node and ffmpeg come pre-installed), or run <code>pip install -r requirements.txt</code> locally.</li>
+        <li>Copy <code>.env.example</code> to <code>.env</code> and point it at your Microsoft Foundry project. Sign in with <code>az login</code>.</li>
+        <li>Open <code>recipes/&lt;day&gt;/&lt;day&gt;.ipynb</code>, change the prompt in the first cell, then <b>Run all</b>.</li>
+        <li>The last cells run the secret judge and save your entry to <code>submissions/&lt;day&gt;/&lt;UTC timestamp&gt;-&lt;you&gt;/</code>.</li>
+        <li>Open a <a href={issueUrl('bring-a-dish')}>🍲 Bring a dish</a> issue with your output and score.</li>
+      </ol>
+    </div>
+
+    <h2>💡 Option B: suggest a prompt</h2>
+    <div class="card"><p>No Azure needed. Open a <a href={issueUrl('try-this')}>💡 Try this!</a> issue with your idea. The hosts run it, reply with the output and judge score, and the best ones get featured.</p></div>
+
+    <h2>🕵️ How the secret judge works</h2>
+    <div class="two">
+      <div class="card"><h3>1 · Deterministic checks</h3><p>Hard facts we can measure in code: is it HD, does it have audio, is the JSON valid, are the seating constraints satisfied? Fail a gate and you're capped.</p></div>
+      <div class="card"><h3>2 · Rubric judge</h3><p>A <i>different</i> model scores named criteria from 1 to 5 and explains why. The criteria are public; the weights and prompts stay secret until the finale.</p></div>
+      <div class="card"><h3>3 · Human panel</h3><p>For the Hall of Fame, the hosts pick the funniest, most creative and most useful dishes. The score gets you shortlisted; the humans decide.</p></div>
+    </div>
+
+    <h2>🧭 Picking the right model</h2>
+    <p class="muted">The real lesson behind the memes: WHAT a model can do, HOW to drive it, and WHEN it's worth it.</p>
+    {Object.entries(byMedium).map(([m, list]) => (
+      <div class="card group">
+        <h3>{labels[m] ?? m}</h3>
+        {list!.map((c) => (
+          <p><a href={`${base}/challenges/${c.id}/`}>{c.emoji} {c.title}</a> · <code>{c.model}</code><br /><span class="muted">WHEN: <span set:html={c.learn.when} /></span></p>
+        ))}
+      </div>
+    ))}
+
+    <h2>🤝 House rules</h2>
+    <div class="card">
+      <ul>
+        <li>Punch at situations, never at people.</li>
+        <li>No real people's likenesses or cloned voices, no religious iconography, no copyrighted characters, songs or choreography.</li>
+        <li>Dietary needs and fasting are constraints to solve, never punchlines.</li>
+        <li>Keep animals outdoors and away from the food. 🦩</li>
+      </ul>
+      <p class="muted">Questions? <a href={`${GITHUB}/issues`}>Open an issue</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .lead { font-size: 1.2rem; max-width: 760px; }
+  .group { margin-bottom: 1rem; } .group h3 { margin-top: 0; }
+</style>

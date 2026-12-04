@@ -153,7 +153,7 @@ const DAYS = [
   [1, "The Knitwear Nobody Asked For", "🧶", "MAI-Image-2.7-Flash → 2.7", "image", 'mai.generate(SWEATER, "sweater",\n    model="MAI-Image-2.7", size=(1024, 1280))', "pun_spelled ✓ · ugliness 5/5"],
   [2, "Pinterest vs. Reality: Potluck Edition", "🍰", "MAI-Image-2.7 (edits)", "image", 'mai.edit(REALITY, [promised],\n    "reality", model="MAI-Image-2.7")', "scene_consistency 0.91"],
   [3, "The Family Photo Where Someone Always Blinks", "📸", "MAI-Image-2.7", "image", 'panels = [mai.edit(beat, [cast], f"panel-{i}",\n    model="MAI-Image-2.7") for i, beat in ...]', "4 panels · 1 blinker"],
-  [4, "Animal × Dance Meme × Dinner Party", "🦙", "Fal-LTX-2.5-Fast → Pro", "video", 'fal.run("capybara-final", "text-to-video/pro",\n    prompt=DANCE, duration=6, resolution="1080p")', "audio ✓ · physics 4/5"],
+  [4, "The Backyard Dance-Off", "🦩", "Fal-LTX-2.5-Fast → Pro", "video", 'fal.run("dance-final-pro", "text-to-video/pro",\n    prompt=DANCE, duration=6, resolution="1080p")', "audio ✓ · 82.5"],
   [5, "The Leftovers Escape", "🥡", "Fal-MiniMax-H3-Max", "video", 'fal.run("heist", "reference-to-video",\n    reference_image_urls=CAST, duration=8)', "cast match 4/5"],
   [6, "Stump the Transcriber: The Loudest Kitchen", "🔊", "MAI-Transcribe-2 + MAI-Voice-2.1", "next", 'transcribe(mix(recipe, blender, snr_db=0))', "WER at 0 dB"],
   [7, "Grandma Measures With Her Heart", "👵", "MAI-Realtime-1 → GPT-6.2 Sol → MAI-Image-2.7", "next", 'hotline.ask("How big is your handful?")', "faithfulness"],

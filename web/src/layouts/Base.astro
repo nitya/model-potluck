@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import { GITHUB } from '../lib/potluck';
+interface Props { title: string; description: string; image?: string; }
+const { title, description, image } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = new URL(image ?? `${base}/media/banner.png`, Astro.site);
+const fullTitle = title.includes('#ModelPotluck') ? title : `${title} · #ModelPotluck`;
+const nav = [
+  ['Challenges', `${base}/#menu`],
+  ['How to play', `${base}/guide/`],
+  ['Social posts', `${base}/social/`],
+  ['Hall of Fame', `${base}/hall-of-fame/`],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <meta name="theme-color" content="#C8362B" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap bar-inner">
+        <a class="logo" href={`${base}/`}>🍲 <span>#Model<b>Potluck</b></span></a>
+        <nav>{nav.map(([label, href]) => <a href={href}>{label}</a>)}<a href={GITHUB} class="gh">GitHub ↗</a></nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <p class="display">Everyone brings a dish · every model brings a skill</p>
+        <p class="muted">12 days of food, family &amp; friends with the latest Microsoft Foundry models. Results come from our saved runs and will vary. Punch at situations, never at people.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(255,246,233,.88); backdrop-filter: blur(10px); border-bottom: 2px solid var(--sesame); }
+  .bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .7rem; padding-bottom: .7rem; flex-wrap: wrap; }
+  .logo { font: 600 1.35rem Fredoka, sans-serif; text-decoration: none; color: var(--sesame); }
+  .logo b { color: var(--chili); font-weight: 600; }
+  nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  nav a { color: var(--sesame); text-decoration: none; font-weight: 800; font-size: .95rem; }
+  nav a:hover { color: var(--chili); }
+  .foot { margin-top: 5rem; padding: 2.5rem 0; border-top: 2px solid var(--sesame); background: var(--surface); }
+  .foot .display { font-size: 1.3rem; margin: 0 0 .3rem; }
+</style>

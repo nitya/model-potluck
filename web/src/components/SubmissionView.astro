@@ -1,0 +1,85 @@
+---
+import type { Submission } from '../lib/potluck';
+import { pretty } from '../lib/potluck';
+interface Props { s: Submission; open?: boolean; }
+const { s, open = false } = Astro.props;
+const media = s.files.filter((f) => ['image', 'video', 'audio'].includes(f.kind));
+const docs = s.files.filter((f) => !['image', 'video', 'audio'].includes(f.kind));
+---
+<article class="sub card">
+  <header>
+    <div>
+      <div class="eyebrow">{s.submitter} · {s.created}</div>
+      <h3>{s.models.join(' → ') || 'Entry'}</h3>
+      {s.verdict && <p class="verdict">“{s.verdict}”</p>}
+    </div>
+    {s.score != null && (
+      <div class="sc">
+        <div class="score">{s.score.toFixed(1)}</div>
+        <span class={`chip ${s.passed ? 'cardamom' : 'chili'}`}>{s.passed ? 'PASS' : 'FAIL'}</span>
+        {s.seconds && <div class="muted small">⏱ {s.seconds}s judged</div>}
+      </div>
+    )}
+  </header>
+
+  {media.length > 0 && (
+    <div class="media">
+      {media.map((f) => (
+        <figure>
+          {f.kind === 'image' && <a href={f.url} target="_blank"><img src={f.url} alt={`${f.key} output`} loading="lazy" /></a>}
+          {f.kind === 'video' && <video src={f.url} poster={`${f.url}.jpg`} controls playsinline preload="metadata" />}
+          {f.kind === 'audio' && <audio src={f.url} controls preload="none" />}
+          <figcaption>{f.key}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+
+  {(Object.keys(s.judge).length > 0 || Object.keys(s.checks).length > 0) && (
+    <div class="scores">
+      {Object.entries(s.judge).map(([k, v]) => (
+        <div class="row">
+          <span>{pretty(k)}</span><div class="bar"><i style={`width:${(v / 5) * 100}%`} /></div><b>{v}/5</b>
+          {s.reasons[k] && <p class="muted reason">{s.reasons[k]}</p>}
+        </div>
+      ))}
+      {Object.keys(s.checks).length > 0 && (
+        <p class="checks">{Object.entries(s.checks).map(([k, v]) => <span class="chip">{v >= 1 ? '✅' : v > 0 ? '🟡' : '❌'} {pretty(k)}</span>)}</p>
+      )}
+    </div>
+  )}
+
+  {s.prompt && <details open={open}><summary>🧾 The prompt</summary><p class="prompt">{s.prompt}</p></details>}
+
+  {docs.map((f) => (
+    <details open={open && f.kind === 'markdown'}>
+      <summary>📄 {f.name}</summary>
+      {f.kind === 'markdown' && <div class="md" set:html={f.html} />}
+      {(f.kind === 'json' || f.kind === 'code') && <pre>{f.text}</pre>}
+      {f.kind === 'html' && <p><a href={f.url} target="_blank">View {f.name} on GitHub ↗</a></p>}
+    </details>
+  ))}
+</article>
+<style>
+  .sub { margin: 1.2rem 0; }
+  header { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+  header h3 { margin: .3rem 0; }
+  .verdict { font: 500 1.15rem/1.4 Fredoka, sans-serif; color: var(--ube); margin: .2rem 0 0; }
+  .sc { text-align: right; display: grid; gap: .3rem; justify-items: end; }
+  .small { font-size: .8rem; }
+  .media { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1rem 0; }
+  figure { margin: 0; }
+  figure img, figure video { border-radius: 12px; border: 2px solid var(--sesame); width: 100%; background: var(--surface); }
+  audio { width: 100%; }
+  figcaption { font-size: .8rem; font-weight: 800; color: var(--muted); margin-top: .25rem; text-transform: uppercase; letter-spacing: .08em; }
+  .scores { display: grid; gap: .55rem; margin: 1rem 0; }
+  .row { display: grid; grid-template-columns: 160px 1fr 44px; gap: .7rem; align-items: center; font-weight: 700; }
+  .reason { grid-column: 1 / -1; margin: -.2rem 0 .2rem; font-size: .88rem; font-weight: 400; }
+  .checks { display: flex; gap: .4rem; flex-wrap: wrap; margin: .3rem 0 0; }
+  details { border-top: 1.5px dashed var(--border); padding: .6rem 0; }
+  summary { cursor: pointer; font-weight: 800; }
+  .prompt { font-style: italic; }
+  .md { overflow: auto; }
+  .md :global(img) { border-radius: 8px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 110px 1fr 40px; } }
+</style>
