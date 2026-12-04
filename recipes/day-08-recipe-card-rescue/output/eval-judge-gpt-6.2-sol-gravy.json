@@ -1,0 +1,19 @@
+{
+  "result": {
+    "scores": {
+      "would_cook_from_it": 4
+    },
+    "reasons": {
+      "would_cook_from_it": "Quantities and timings are clear; the last step just needs to say to turn off the heat, add the peas, and cover again for the rest."
+    },
+    "verdict": "Tía Rosa knows one cousin is a person, but five cousins are a reason to double the rice."
+  },
+  "meter": {
+    "model": "gpt-6.2-astra",
+    "input_tokens": 290,
+    "output_tokens": 101,
+    "reasoning_tokens": 0,
+    "seconds": 3.43,
+    "name": "eval-judge-gpt-6.2-sol-gravy"
+  }
+}

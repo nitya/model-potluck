@@ -1,0 +1,19 @@
+{
+  "result": {
+    "scores": {
+      "would_cook_from_it": 4
+    },
+    "reasons": {
+      "would_cook_from_it": "Quantities and timings are clear; just say to turn off the heat, scatter the peas on top, and cover again for the 10-minute rest."
+    },
+    "verdict": "“Serves 8 (so, 5 cousins)” is the most honest serving size on any recipe card."
+  },
+  "meter": {
+    "model": "gpt-6.2-astra",
+    "input_tokens": 290,
+    "output_tokens": 96,
+    "reasoning_tokens": 0,
+    "seconds": 3.24,
+    "name": "eval-judge-gpt-6.2-sol-disaster"
+  }
+}

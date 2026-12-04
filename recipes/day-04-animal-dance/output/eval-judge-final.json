@@ -1,0 +1,25 @@
+{
+  "result": {
+    "scores": {
+      "subject_identity": 5,
+      "dance_recognizable": 3,
+      "funny_physics": 5,
+      "setting_match": 5
+    },
+    "reasons": {
+      "subject_identity": "The same brown capybara and tiny striped apron stay consistent across all six frames.",
+      "dance_recognizable": "The footwork hints at a shuffle and both paws go up for the finale, but a full spin is hard to see.",
+      "funny_physics": "The upright bounce and big two-paw cheer are delightfully goofy without looking distorted.",
+      "setting_match": "Warm kitchen lighting, trays of dumplings, and a crowd of clapping friends nail the party setting."
+    },
+    "verdict": "The dumplings came for the folding party and stayed for the capybara’s encore."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 887,
+    "output_tokens": 191,
+    "reasoning_tokens": 0,
+    "seconds": 4.67,
+    "name": "eval-judge-final"
+  }
+}

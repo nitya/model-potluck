@@ -1,0 +1,81 @@
+{
+  "retrieved": {
+    "pierogi": [
+      "pelmeni",
+      "empanada",
+      "khinkali",
+      "manti",
+      "curry-puff",
+      "ravioli",
+      "mandu",
+      "jiaozi"
+    ],
+    "beef-patties": [
+      "jamaican-patty",
+      "empanada",
+      "fatayer",
+      "manti",
+      "khinkali",
+      "jiaozi",
+      "pastel",
+      "pasteles-pr"
+    ],
+    "tamal-de-hoja": [
+      "zongzi",
+      "pasteles-pr",
+      "suman",
+      "tamale",
+      "jiaozi",
+      "gyoza",
+      "jamaican-patty",
+      "plov"
+    ],
+    "jollof-twin": [
+      "jollof",
+      "arroz-con-pollo",
+      "plov",
+      "paella",
+      "biryani",
+      "risotto",
+      "suman",
+      "ravioli"
+    ],
+    "sweet-syrup": [
+      "gulab-jamun",
+      "loukoumades",
+      "churros",
+      "pelmeni",
+      "khinkali",
+      "samosa",
+      "suman",
+      "gyoza"
+    ]
+  },
+  "reranked": {
+    "pierogi": [
+      "empanada",
+      "curry-puff",
+      "pelmeni"
+    ],
+    "beef-patties": [
+      "jamaican-patty",
+      "empanada",
+      "fatayer"
+    ],
+    "tamal-de-hoja": [
+      "zongzi",
+      "tamale",
+      "pasteles-pr"
+    ],
+    "jollof-twin": [
+      "jollof",
+      "arroz-con-pollo",
+      "plov"
+    ],
+    "sweet-syrup": [
+      "loukoumades",
+      "gulab-jamun",
+      "churros"
+    ]
+  }
+}

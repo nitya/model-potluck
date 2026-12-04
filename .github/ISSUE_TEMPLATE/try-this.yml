@@ -1,0 +1,41 @@
+name: 💡 Try this! (suggest a prompt for us to cook)
+description: No Azure account? Suggest a prompt and we'll run it on the day's model, score it, and post the result.
+title: "[try-this] <challenge>: <your idea>"
+labels: ["prompt-suggestion"]
+body:
+  - type: dropdown
+    id: challenge
+    attributes:
+      label: Challenge
+      options:
+        - day-01-knitwear
+        - day-02-pinterest-vs-reality
+        - day-03-family-photo
+        - day-04-animal-dance
+        - day-05-leftovers-escape
+        - day-06-loudest-kitchen
+        - day-07-grandma-hotline
+        - day-08-recipe-card-rescue
+        - day-09-food-court
+        - day-10-flight-cancelled
+        - day-11-seating-chart
+        - day-12-dish-twins
+        - day-13-potluck-app
+    validations: {required: true}
+  - type: textarea
+    id: prompt
+    attributes: {label: Your prompt, description: "Be specific and be weird. Which detail will stump the model?", render: text}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why will this be funny (or hard)?, description: "Tell us what you think will happen: the WHAT, HOW and WHEN of the model."}
+  - type: input
+    id: handle
+    attributes: {label: Credit me as}
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: House rules
+      options:
+        - label: No real people's likenesses, cloned voices, copyrighted songs or dances, or religious iconography.
+          required: true

@@ -1,0 +1,27 @@
+{
+  "result": {
+    "scores": {
+      "character_consistency": 5,
+      "pet_consistency": 5,
+      "prop_continuity": 3,
+      "storytelling": 5,
+      "someone_blinks": 5
+    },
+    "reasons": {
+      "character_consistency": "The faces, hairstyles, and signature outfits stay recognizable across all four panels.",
+      "pet_consistency": "The same fluffy orange-and-white corgi sports its blue bandana in every panel.",
+      "prop_continuity": "Grandma’s floral apron is easy to track, but the dish and camera are harder to follow.",
+      "storytelling": "The strip moves clearly from doorstep welcome to flour storm, couch crash, and a perfectly mistimed photo.",
+      "someone_blinks": "Dad is the only one caught mid-sneeze in the final photo."
+    },
+    "verdict": "Frame it: everyone said cheese, and Dad said achoo."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 679,
+    "output_tokens": 341,
+    "reasoning_tokens": 125,
+    "seconds": 5.7,
+    "name": "eval-judge"
+  }
+}

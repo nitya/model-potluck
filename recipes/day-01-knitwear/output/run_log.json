@@ -1,0 +1,12 @@
+{
+  "sweater-draft-flash": {
+    "model": "MAI-Image-2.7-Flash",
+    "seconds": 16.8,
+    "size": "1024×1024"
+  },
+  "sweater-final": {
+    "model": "MAI-Image-2.7",
+    "seconds": 32.2,
+    "size": "1024×1024"
+  }
+}

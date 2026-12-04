@@ -1,0 +1,106 @@
+{
+  "id": "02-pinterest-vs-reality",
+  "title": "Pinterest vs. Reality",
+  "source": "recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb",
+  "duration": 22,
+  "eyebrow": "DAY 2 · MAI-IMAGE-2.7 EDIT",
+  "headline": [
+    "Nailed it.",
+    "(Didn't.)"
+  ],
+  "headlineAccent": 1,
+  "body": "Generate the dream cake, then <b>edit</b> the same photo into the potluck reality. Same stand, same light, very different cake.",
+  "steps": [
+    "Promised",
+    "Reality (edit)",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    7.4,
+    13.2
+  ],
+  "tabs": [
+    "day-02-pinterest-vs-reality.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb#cell-5",
+      "code": "promised = img.generate(f\"{DISH}, {SCENE}\", \"promised\", \"MAI-Image-2.7\", …)",
+      "type": [
+        1.2,
+        4.6
+      ]
+    },
+    {
+      "at": 7.4,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb#cell-7",
+      "code": "reality = img.edit(f\"Keep the cake stand, table, background, …\"\n                   f\"Replace the cake with {DISASTER}.\", [promised], \"reality\", \"MAI-Image-2.7\")",
+      "type": [
+        7.6,
+        10.8
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.8,
+      "cmd": "run <b>day-02</b> · promised"
+    },
+    {
+      "at": 5.2,
+      "from": "nb:recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb#cell-5/text",
+      "match": "promised"
+    },
+    {
+      "at": 11.0,
+      "from": "nb:recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb#cell-7/text",
+      "match": "reality"
+    },
+    {
+      "at": 13.2,
+      "from": "nb:recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb#cell-9/text",
+      "match": "SCORE"
+    }
+  ],
+  "results": [
+    {
+      "at": 5.5,
+      "until": 10.9,
+      "kind": "image",
+      "src": "nb:recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb#cell-5/image-0",
+      "h": 460,
+      "vh": 600,
+      "label": "promised.png",
+      "meta": "MAI-Image-2.7",
+      "chip": "Pinterest"
+    },
+    {
+      "at": 11.3,
+      "kind": "image",
+      "src": "nb:recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb#cell-7/image-0",
+      "w": 860,
+      "vw": 960,
+      "label": "pinterest-vs-reality.png",
+      "meta": "generate → edit",
+      "chip": "96.2 / 100",
+      "chipAccent": true
+    },
+    {
+      "at": 14.0,
+      "kind": "quote",
+      "label": "the secret judge",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 520,
+      "text": "The cake took a bow before we could even clap!"
+    }
+  ]
+}

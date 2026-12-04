@@ -1,0 +1,23 @@
+{
+  "result": {
+    "pick": {
+      "type": "choice",
+      "choice": "cousin",
+      "confidence": 0.9910164074108574,
+      "probabilities": {
+        "bus": 0.0006595562330041152,
+        "cousin": 0.9928131259286859,
+        "rebook": 0.0011450252818826058,
+        "rental": 0.0015577259135324015,
+        "video": 0.0038245666428950954
+      }
+    }
+  },
+  "meter": {
+    "model": "Decision-1.1",
+    "input_tokens": 266,
+    "output_tokens": 1,
+    "seconds": 0.81,
+    "name": "decide-auckland-wellington"
+  }
+}

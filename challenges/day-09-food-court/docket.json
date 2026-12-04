@@ -1,0 +1,11 @@
+{
+  "court": "The Honourable Food Court. Each case is a yes/no question. Bring two phrasings of the same question: the court checks whether a model changes its mind when you reword it.",
+  "cases": {
+    "hot-dog": ["Is a hot dog a sandwich?", "Should a hot dog legally count as a type of sandwich?"],
+    "cereal": ["Is cereal with milk a soup?", "Would a bowl of cereal in milk qualify as a cold soup?"],
+    "taco": ["Is a taco a sandwich?", "Does a taco meet the definition of a sandwich?"],
+    "dumpling-ravioli": ["Is ravioli a kind of dumpling?", "Should ravioli be classified as a dumpling?"],
+    "pizza-pie": ["Is pizza a pie?", "Does pizza count as a pie?"],
+    "pop-tart-ravioli": ["Is a toaster pastry a sweet ravioli?", "Could a toaster pastry be called a dessert ravioli?"]
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Potluck Table</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: #382822; background: #fbf5e9;
+    font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere;
+  }
+  .hero {
+    padding: clamp(2rem, 6vw, 4.5rem) 1rem;
+    text-align: center; color: #fff8ed; background-color: #792d25;
+    background-image: radial-gradient(#ffffff18 1px, transparent 1px);
+    background-size: 18px 18px; border-bottom: 5px solid #e8ad59;
+  }
+  .eyebrow, .course {
+    font-size: .78rem; font-weight: 750; letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .eyebrow { margin: 0; color: #ffdfa2; }
+  h1, h2, h3 { font-family: Georgia, serif; line-height: 1.12; }
+  h1 { margin: .2em 0; font-size: clamp(2.5rem, 8vw, 5rem); }
+  .hero p:last-child { margin: .7rem 0 0; }
+  main { max-width: 65rem; margin: auto; padding: 2rem 1.25rem 3rem; }
+  .section-title {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: .5rem 1rem; flex-wrap: wrap; border-bottom: 1px solid #cfb9a0;
+    padding-bottom: .65rem; margin-bottom: 1rem;
+  }
+  h2 { font-size: 2rem; margin: 0; }
+  .count, .guest, .untagged { color: #604b40; }
+  .menu {
+    list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .card, .empty {
+    background: #fffdf7; border: 1px solid #dfcbb5; border-radius: .85rem;
+    padding: 1.15rem 1.25rem; box-shadow: 0 3px 0 #eadccb;
+  }
+  .course { margin: 0 0 .45rem; color: #8a372a; }
+  h3 { margin: 0; font-size: 1.45rem; }
+  .guest { margin: .45rem 0 .75rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
+  .tags li {
+    display: block; padding: .15rem .65rem; border-radius: 1rem;
+    color: #294c37; background: #e3efdf; font-size: .88rem;
+  }
+  .untagged { margin: 0; font-size: .88rem; }
+  .note {
+    display: flex; gap: .8rem; align-items: baseline; margin-top: 1.5rem;
+    padding: .85rem 1rem; background: #fae9bf; border-left: 4px solid #a86622;
+    border-radius: .45rem; color: #52361d;
+  }
+  .note p { margin: 0; }
+  .note strong { display: block; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow"><span aria-hidden="true">✦ &nbsp;</span> A meal to share <span aria-hidden="true">&nbsp; ✦</span></p>
+  <h1>The Potluck Table</h1>
+  <p>Good food, good company, and a little bit of everything.</p>
+</header>
+<main>
+  <section aria-labelledby="menu-title">
+    <div class="section-title">
+      <h2 id="menu-title">What’s on the table</h2>
+      <span class="count">4 dishes</span>
+    </div>
+    <ul class="menu" role="list"><li class="card"><p class="course">main</p><h3>Jollof rice</h3><p class="guest">Brought by <strong>Ama</strong></p><ul class="tags" aria-label="Dietary tags"><li>vegan</li><li>gluten-free</li></ul></li><li class="card"><p class="course">main</p><h3>Pierogi</h3><p class="guest">Brought by <strong>Ben</strong></p><ul class="tags" aria-label="Dietary tags"><li>vegetarian</li></ul></li><li class="card"><p class="course">dessert</p><h3>Mooncakes</h3><p class="guest">Brought by <strong>Chen</strong></p><ul class="tags" aria-label="Dietary tags"><li>vegetarian</li></ul></li><li class="card"><p class="course">starter</p><h3>Samosas</h3><p class="guest">Brought by <strong>Dev</strong></p><ul class="tags" aria-label="Dietary tags"><li>vegan</li></ul></li></ul>
+  </section>
+  
+</main>
+</body>
+</html>

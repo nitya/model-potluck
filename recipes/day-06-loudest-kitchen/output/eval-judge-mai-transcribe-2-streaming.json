@@ -1,0 +1,19 @@
+{
+  "result": {
+    "scores": {
+      "kitchen_chaos": 5
+    },
+    "reasons": {
+      "kitchen_chaos": "Chatter leads the mix, with blender bursts, cooker hiss, sizzle, and dish clatter making it feel like a real holiday kitchen."
+    },
+    "verdict": "Forty family holidays in, I can confirm: if you can hear the blender but still follow two conversations, dinner is right on schedule."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 347,
+    "output_tokens": 99,
+    "reasoning_tokens": 0,
+    "seconds": 2.53,
+    "name": "eval-judge-mai-transcribe-2-streaming"
+  }
+}

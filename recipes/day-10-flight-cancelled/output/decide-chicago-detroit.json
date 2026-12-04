@@ -1,0 +1,23 @@
+{
+  "result": {
+    "pick": {
+      "type": "choice",
+      "choice": "train",
+      "confidence": 0.9167347454129935,
+      "probabilities": {
+        "cousin": 0.0014303525440856623,
+        "rebook": 0.003279284416459259,
+        "rental": 0.055149161325065636,
+        "train": 0.9333877963303948,
+        "video": 0.006753405383994644
+      }
+    }
+  },
+  "meter": {
+    "model": "Decision-1.1",
+    "input_tokens": 250,
+    "output_tokens": 1,
+    "seconds": 0.83,
+    "name": "decide-chicago-detroit"
+  }
+}

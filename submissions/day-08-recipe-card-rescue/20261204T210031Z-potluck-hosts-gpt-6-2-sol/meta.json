@@ -1,0 +1,178 @@
+{
+  "submission_id": "day-08-recipe-card-rescue--20261204T210031Z--potluck-hosts-gpt-6-2-sol",
+  "challenge_id": "day-08-recipe-card-rescue",
+  "submitter": "potluck-hosts-gpt-6-2-sol",
+  "created_utc": "20261204T210031Z",
+  "files": {
+    "rescued": "rescued.md",
+    "disaster-card": "disaster-card.jpg"
+  },
+  "model": "gpt-6.2-sol",
+  "levels": [
+    "clean",
+    "gravy",
+    "disaster"
+  ],
+  "seconds": {
+    "clean": 4.52,
+    "gravy": 4.47,
+    "disaster": 5.06
+  },
+  "usage": [
+    {
+      "model": "mistral-ocr-4-0",
+      "pages": 1,
+      "seconds": 2.38,
+      "name": "ocr-clean"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 663,
+      "output_tokens": 170,
+      "reasoning_tokens": 0,
+      "seconds": 4.52,
+      "name": "vision-clean"
+    },
+    {
+      "model": "mistral-ocr-4-0",
+      "pages": 1,
+      "seconds": 2.45,
+      "name": "ocr-gravy"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 663,
+      "output_tokens": 170,
+      "reasoning_tokens": 0,
+      "seconds": 4.47,
+      "name": "vision-gravy"
+    },
+    {
+      "model": "mistral-ocr-4-0",
+      "pages": 1,
+      "seconds": 70.22,
+      "name": "ocr-disaster"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 663,
+      "output_tokens": 251,
+      "reasoning_tokens": 75,
+      "seconds": 5.06,
+      "name": "vision-disaster"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "input_tokens": 293,
+      "output_tokens": 84,
+      "reasoning_tokens": 0,
+      "seconds": 3.67,
+      "name": "eval-judge-mistral-ocr-4-0-clean"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "input_tokens": 290,
+      "output_tokens": 83,
+      "reasoning_tokens": 0,
+      "seconds": 3.6,
+      "name": "eval-judge-gpt-6.2-sol-clean"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "input_tokens": 293,
+      "output_tokens": 98,
+      "reasoning_tokens": 0,
+      "seconds": 3.85,
+      "name": "eval-judge-mistral-ocr-4-0-gravy"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "input_tokens": 290,
+      "output_tokens": 101,
+      "reasoning_tokens": 0,
+      "seconds": 3.43,
+      "name": "eval-judge-gpt-6.2-sol-gravy"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "input_tokens": 302,
+      "output_tokens": 90,
+      "reasoning_tokens": 0,
+      "seconds": 3.67,
+      "name": "eval-judge-mistral-ocr-4-0-disaster"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "input_tokens": 290,
+      "output_tokens": 96,
+      "reasoning_tokens": 0,
+      "seconds": 3.24,
+      "name": "eval-judge-gpt-6.2-sol-disaster"
+    }
+  ],
+  "evaluation": {
+    "score": 97.5,
+    "passed": true,
+    "failed_gates": [],
+    "by_card": {
+      "clean": {
+        "score": 97.5,
+        "passed": true,
+        "failed_gates": [],
+        "checks": {
+          "character_accuracy": 1.0,
+          "ingredient_f1": 1.0,
+          "step_f1": 1.0,
+          "units_preserved": 1.0
+        },
+        "judge": {
+          "would_cook_from_it": 4
+        },
+        "lost_units": [],
+        "verdict": "Tía Rosa knows the secret to feeding eight: cook for sixteen.",
+        "reasons": {
+          "would_cook_from_it": "The quantities and timings are clear; just specify when to turn off the heat and when to lift the lid briefly to add the peas."
+        }
+      },
+      "gravy": {
+        "score": 97.4,
+        "passed": true,
+        "failed_gates": [],
+        "checks": {
+          "character_accuracy": 0.997,
+          "ingredient_f1": 1.0,
+          "step_f1": 1.0,
+          "units_preserved": 1.0
+        },
+        "judge": {
+          "would_cook_from_it": 4
+        },
+        "lost_units": [],
+        "verdict": "Tía Rosa knows one cousin is a person, but five cousins are a reason to double the rice.",
+        "reasons": {
+          "would_cook_from_it": "Quantities and timings are clear; the last step just needs to say to turn off the heat, add the peas, and cover again for the rest."
+        }
+      },
+      "disaster": {
+        "score": 97.5,
+        "passed": true,
+        "failed_gates": [],
+        "checks": {
+          "character_accuracy": 1.0,
+          "ingredient_f1": 1.0,
+          "step_f1": 1.0,
+          "units_preserved": 1.0
+        },
+        "judge": {
+          "would_cook_from_it": 4
+        },
+        "lost_units": [],
+        "verdict": "“Serves 8 (so, 5 cousins)” is the most honest serving size on any recipe card.",
+        "reasons": {
+          "would_cook_from_it": "Quantities and timings are clear; just say to turn off the heat, scatter the peas on top, and cover again for the 10-minute rest."
+        }
+      }
+    },
+    "verdict": "“Serves 8 (so, 5 cousins)” is the most honest serving size on any recipe card."
+  }
+}

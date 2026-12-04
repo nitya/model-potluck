@@ -1,0 +1,8 @@
+🧒 Hi Grandma! It's me. Can you tell me how you make your holiday lentil soup?
+👵 Oh, sweetheart, that soup is pure comfort in a pot. I start with a glug of olive oil and soften a chopped onion until it smells sweet. Then in go the garlic, carrots, and a cozy pinch of spices. After that, I add lentils, tomatoes, and enough stock to cover with a little extra. Let it simmer until the lentils give up and turn silky. Then a squeeze of lemon and salt until it tastes like a hug.
+🧒 Okay, but how much of everything? In cups and spoons, please, be specific!
+👵 Alright, if you insist on numbers, darling: use 2 cups of red lentils, 1 large onion, 4 cloves of garlic, and 2 carrots. Add 1 teaspoon of cumin, a half teaspoon of turmeric, 1 can of crushed tomatoes, about 400 grams, and 6 cups of vegetable stock. Finish with a squeeze from half a lemon, and salt to taste.
+🧒 And how long do I cook it? What does done look like?
+👵 You’ll soften the onion in the oil for about 8 minutes, until it smells sweet and looks glossy. Then after everything’s in, let it simmer about 25 minutes. It’s done when the lentils have gone soft and sort of melt into the soup, not firm or chalky. It should look thick, cozy, and a little silky.
+🧒 Last one: is there a secret you never tell anyone?
+👵 Well, if there’s a secret, it’s this: taste as you go, and don’t rush it. Let the pot have its little moment to turn silky. And at the end, that lemon and salt—just enough so it tastes like a warm hug.

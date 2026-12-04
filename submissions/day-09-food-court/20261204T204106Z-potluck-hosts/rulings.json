@@ -1,0 +1,29 @@
+{
+  "rulings": {
+    "hot-dog": [
+      0.446,
+      0.57
+    ],
+    "cereal": [
+      0.176,
+      0.361
+    ],
+    "taco": [
+      0.08,
+      0.273
+    ],
+    "dumpling-ravioli": [
+      0.913,
+      0.851
+    ],
+    "pizza-pie": [
+      0.569,
+      0.568
+    ],
+    "pop-tart-ravioli": [
+      0.355,
+      0.367
+    ]
+  },
+  "opinion": "**Food Court, Majority-ish Opinion**\n\n- **Hot dog:** \u201c44.6%\u201d and \u201c57%.\u201d Hung jury. The bun is holding everything together.\n- **Cereal:** \u201c17.6%\u201d and \u201c36.1%.\u201d No. The milk may appeal.\n- **Taco:** \u201c8%\u201d and \u201c27.3%.\u201d No, and it needs no new title to be delicious.\n- **Dumpling as ravioli:** \u201c91.3%\u201d and \u201c85.1%.\u201d Yes. The filling makes a compelling case.\n- **Pizza as pie:** \u201c56.9%\u201d and \u201c56.8%.\u201d Yes, by a thin crust.\n- **Pop-Tart as ravioli:** \u201c35.5%\u201d and \u201c36.7%.\u201d No, but the court admires its flaky argument.\n\nAll snacks are released on their own delicious recognizance."
+}

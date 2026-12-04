@@ -1,0 +1,21 @@
+{
+  "result": {
+    "turns": [
+      {
+        "user": "Read this aloud: Grandma's potluck plan: two cups of jollof rice, a dozen pierogi, gulab jamun soaking in warm syrup, a pan of shakshuka, bibimbap for the cousins, and tamales wrapped the night before.",
+        "reply": "Grandma's potluck plan: two cups of jollof rice, a dozen pierogi, gulab jamun soaking in warm syrup, a pan of shakshuka, bibimbap for the cousins, and tamales wrapped the night before.",
+        "audio": "voice-recipe-0.wav"
+      }
+    ],
+    "audio": "voice-recipe.wav"
+  },
+  "meter": {
+    "model": "gpt-realtime-2.1",
+    "input_tokens": 84,
+    "output_tokens": 348,
+    "audio_tokens": 260,
+    "audio_seconds": 13.5,
+    "seconds": 4.43,
+    "name": "voice-recipe"
+  }
+}

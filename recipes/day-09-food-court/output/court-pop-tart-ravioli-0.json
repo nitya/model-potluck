@@ -1,0 +1,15 @@
+{
+  "result": {
+    "ruling": {
+      "type": "noul",
+      "noul": 0.3554662386112052
+    }
+  },
+  "meter": {
+    "model": "Decision-1.1",
+    "input_tokens": 58,
+    "output_tokens": 1,
+    "seconds": 0.84,
+    "name": "court-pop-tart-ravioli-0"
+  }
+}

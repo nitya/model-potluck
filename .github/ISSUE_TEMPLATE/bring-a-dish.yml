@@ -1,0 +1,56 @@
+name: 🍲 Bring a dish (submit your creation)
+description: Share what you made for a #ModelPotluck challenge. We run the secret evaluator and add the score to the Hall of Fame.
+title: "[dish] <challenge>: <one-line description>"
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for bringing a dish! 🍲 Fill this in and a host will score it with the day's secret evaluator.
+        Keep it kind, keep it inclusive: no real people's likenesses, cloned voices, copyrighted songs or religious iconography.
+  - type: dropdown
+    id: challenge
+    attributes:
+      label: Challenge
+      options:
+        - day-01-knitwear
+        - day-02-pinterest-vs-reality
+        - day-03-family-photo
+        - day-04-animal-dance
+        - day-05-leftovers-escape
+        - day-06-loudest-kitchen
+        - day-07-grandma-hotline
+        - day-08-recipe-card-rescue
+        - day-09-food-court
+        - day-10-flight-cancelled
+        - day-11-seating-chart
+        - day-12-dish-twins
+        - day-13-potluck-app
+    validations: {required: true}
+  - type: input
+    id: model
+    attributes: {label: Model(s) used, placeholder: "MAI-Image-2.7, Fal-LTX-2.5-Pro, Decision-1.1, …"}
+    validations: {required: true}
+  - type: textarea
+    id: prompt
+    attributes: {label: Prompt(s), description: Paste the exact prompt(s). Settings in the next box., render: text}
+    validations: {required: true}
+  - type: textarea
+    id: settings
+    attributes: {label: Settings, description: "Size, seed, duration, temperature, reasoning effort… whatever you changed.", render: yaml}
+  - type: textarea
+    id: output
+    attributes: {label: Your creation, description: Drag in the image, video or audio, or paste the text output.}
+    validations: {required: true}
+  - type: input
+    id: handle
+    attributes: {label: Credit me as, description: Name or handle for the Hall of Fame (blank = your GitHub username).}
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: House rules
+      options:
+        - label: I made this myself and it follows the house rules above.
+          required: true
+        - label: The hosts may score it, feature it on social and save it under submissions/.
+          required: true

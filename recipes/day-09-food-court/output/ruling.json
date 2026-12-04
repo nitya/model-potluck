@@ -1,0 +1,11 @@
+{
+  "result": "**Food Court, Majority-ish Opinion**\n\n- **Hot dog:** “44.6%” and “57%.” Hung jury. The bun is holding everything together.\n- **Cereal:** “17.6%” and “36.1%.” No. The milk may appeal.\n- **Taco:** “8%” and “27.3%.” No, and it needs no new title to be delicious.\n- **Dumpling as ravioli:** “91.3%” and “85.1%.” Yes. The filling makes a compelling case.\n- **Pizza as pie:** “56.9%” and “56.8%.” Yes, by a thin crust.\n- **Pop-Tart as ravioli:** “35.5%” and “36.7%.” No, but the court admires its flaky argument.\n\nAll snacks are released on their own delicious recognizance.",
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 145,
+    "output_tokens": 230,
+    "reasoning_tokens": 32,
+    "seconds": 3.88,
+    "name": "ruling"
+  }
+}

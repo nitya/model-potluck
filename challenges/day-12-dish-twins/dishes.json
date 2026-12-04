@@ -1,0 +1,43 @@
+{
+  "corpus": {
+    "jiaozi": "Jiaozi (China): thin wheat-dough wrappers folded around minced pork or vegetables, boiled or pan-fried, dipped in vinegar.",
+    "gyoza": "Gyoza (Japan): thin wheat wrappers pleated around pork and cabbage, pan-fried crisp on one side then steamed.",
+    "mandu": "Mandu (Korea): wheat dumplings filled with tofu, glass noodles, kimchi or meat; steamed, boiled or fried.",
+    "momo": "Momo (Nepal and Tibet): pleated wheat-dough dumplings filled with spiced meat or vegetables, steamed, served with tomato chutney.",
+    "manti": "Manti (Turkey and Central Asia): tiny meat-filled dough parcels, boiled or baked, topped with garlic yogurt and chili butter.",
+    "pelmeni": "Pelmeni (Russia): small round dough dumplings stuffed with ground meat, boiled and served with sour cream.",
+    "ravioli": "Ravioli (Italy): square pasta pillows sealed around ricotta, spinach or meat, boiled and sauced.",
+    "khinkali": "Khinkali (Georgia): large twisted dough dumplings filled with spiced meat and broth, eaten by hand.",
+    "empanada": "Empanada (Latin America and Spain): half-moon pastry turnovers with crimped edges, filled with meat, cheese or vegetables, baked or fried.",
+    "samosa": "Samosa (South Asia): crisp triangular fried pastry filled with spiced potato and peas.",
+    "pastel": "Pastel (Brazil): thin rectangular fried pastry with a crisp shell, filled with cheese, ground meat or palm hearts.",
+    "curry-puff": "Curry puff (Malaysia and Singapore): flaky spiral pastry half-moons filled with curried potato and chicken, fried or baked.",
+    "jamaican-patty": "Jamaican patty: golden turmeric pastry turnover filled with spiced minced beef or vegetables, baked.",
+    "fatayer": "Fatayer (Levant): baked triangular dough pies filled with spinach, cheese or spiced meat.",
+    "jollof": "Jollof rice (West Africa): rice cooked in a spiced tomato and pepper sauce until smoky, served at every celebration.",
+    "paella": "Paella (Spain): saffron rice cooked in a wide shallow pan with vegetables, seafood or meat, prized for its crispy bottom.",
+    "biryani": "Biryani (South Asia): layered rice and marinated meat or vegetables, perfumed with whole spices and saffron, cooked sealed.",
+    "plov": "Plov (Uzbekistan): rice cooked in one big pot with carrots, onions and lamb, seasoned with cumin.",
+    "arroz-con-pollo": "Arroz con pollo (Latin America): rice and chicken simmered together in a pot with tomato, peppers and annatto.",
+    "risotto": "Risotto (Italy): short-grain rice stirred slowly with stock until creamy, finished with butter and cheese.",
+    "pancake-jianbing": "Jianbing (China): thin street crepe cooked with egg, scallions and a crisp cracker, folded and brushed with sauce.",
+    "crepe": "Crêpe (France): very thin wheat pancake cooked on a griddle, filled sweet or savory and folded.",
+    "dosa": "Dosa (South India): thin crisp crepe made from fermented rice and lentil batter, often filled with spiced potato.",
+    "injera": "Injera (Ethiopia and Eritrea): spongy, slightly sour flatbread from fermented teff batter, used to scoop stews.",
+    "tamale": "Tamale (Mesoamerica): corn masa dough spread on a husk, filled, wrapped and steamed.",
+    "zongzi": "Zongzi (China): sticky rice with fillings wrapped in bamboo leaves and steamed or boiled.",
+    "suman": "Suman (Philippines): sticky rice cooked in coconut milk, wrapped in banana or palm leaves and steamed.",
+    "pasteles-pr": "Pasteles (Puerto Rico): green-banana and root-vegetable masa filled with stewed meat, wrapped in plantain leaves and boiled.",
+    "baklava": "Baklava (Türkiye, Levant and Balkans): layers of thin pastry with chopped nuts, baked and soaked in syrup or honey.",
+    "gulab-jamun": "Gulab jamun (South Asia): soft fried milk-dough balls soaked in rose and cardamom syrup.",
+    "loukoumades": "Loukoumades (Greece): small fried dough puffs drenched in honey syrup and sprinkled with cinnamon and nuts.",
+    "churros": "Churros (Spain and Latin America): fried ridged dough sticks rolled in cinnamon sugar, dipped in chocolate."
+  },
+  "queries": {
+    "pierogi": "My family dish is pierogi: half-moon dumplings of soft dough filled with potato and cheese, boiled and then fried in butter with onions.",
+    "beef-patties": "We always bring hand pies: flaky pastry folded over spiced beef, crimped with a fork and baked golden.",
+    "tamal-de-hoja": "Grandma wraps seasoned dough with a filling inside leaves and steams a giant pot of them every holiday.",
+    "jollof-twin": "Our party rice is cooked right in the sauce in one pot, with tomatoes, peppers and spices, until the bottom gets a little smoky.",
+    "sweet-syrup": "Our sweet is little fried dough balls soaked in fragrant syrup. You eat way too many."
+  }
+}

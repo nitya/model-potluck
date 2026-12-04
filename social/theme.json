@@ -1,0 +1,43 @@
+{
+  "extends": "neutral",
+  "name": "model-potluck",
+  "label": "#ModelPotluck (festive, inclusive)",
+  "inspiredBy": "The #ModelPotluck README banner (brand/banner.png, made with MAI-Image-2.7) and a spice-cupboard palette from many cuisines",
+  "sources": [
+    {"what": "Rice #FFF6E9, Black Sesame #2A1A2E, Chili #C8362B, Saffron #FFC145, Cardamom #1F9E8C, Ube #6E3FA8, Pomegranate #D2245B", "where": "brand/palette.md, the colours requested in brand/make_banner.py and visible in brand/banner.png"},
+    {"what": "Fredoka (rounded, sticker-like headlines), Nunito (friendly body), JetBrains Mono (code)", "where": "https://github.com/google/fonts/tree/main/ofl (SIL OFL 1.1)"}
+  ],
+  "notes": [
+    "No holiday-specific red/green pairing, no religious motifs: colours are named after spices and foods shared across cultures.",
+    "Cardamom is 3.1:1 on Rice, so it is used only for dots and decoration; code strings use the darker Pandan #13786A."
+  ],
+  "colors": {
+    "canvas": "#FFF6E9", "surface": "#FBE6C8", "paper": "#FFFFFF", "text": "#2A1A2E", "muted": "#6B5560",
+    "border": "#F1D3A8", "accent": "#C8362B", "onAccent": "#FFFFFF", "highlight": "#FFC145", "dot": "#1F9E8C",
+    "alt": "#6E3FA8", "grid": "rgba(200, 54, 43, 0.05)", "frame": "rgba(42, 26, 46, 0.14)", "chipBg": "rgba(255, 255, 255, 0.95)",
+    "codeKeyword": "#C8362B", "codeString": "#13786A", "codeComment": "#8A7580", "codeNumber": "#6E3FA8", "codeFunction": "#D2245B",
+    "terminalBg": "#2A1A2E", "terminalFg": "#FFF6E9", "terminalCmd": "#FFC145", "terminalOut": "#9EE6DA", "shadow": "#2A1A2E"
+  },
+  "fonts": {
+    "display": {"family": "Fredoka", "fallbacks": ["Nunito", "Arial Rounded MT Bold", "sans-serif"],
+      "files": [{"url": "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/Fredoka%5Bwdth,wght%5D.ttf", "file": "Fredoka.ttf", "weight": "300 700"}],
+      "license": {"name": "SIL Open Font License 1.1", "url": "https://openfontlicense.org", "files": [{"url": "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/OFL.txt", "file": "OFL-Fredoka.txt"}]}},
+    "body": {"family": "Nunito", "fallbacks": ["Helvetica Neue", "Arial", "sans-serif"],
+      "files": [{"url": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf", "file": "Nunito.ttf", "weight": "200 1000"}],
+      "license": {"name": "SIL Open Font License 1.1", "url": "https://openfontlicense.org", "files": [{"url": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/OFL.txt", "file": "OFL-Nunito.txt"}]}},
+    "mono": {"family": "JetBrains Mono", "fallbacks": ["Menlo", "monospace"],
+      "files": [{"url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf", "file": "JetBrainsMono.ttf", "weight": "100 800"}],
+      "license": {"name": "SIL Open Font License 1.1", "url": "https://openfontlicense.org", "files": [{"url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt", "file": "OFL-JetBrainsMono.txt"}]}}
+  },
+  "type": {"headlineSize": 72, "headlineWeight": 600, "headlineTracking": "-0.01em", "bodySize": 27, "eyebrowTracking": "0.14em", "codeSize": 20, "codeLineHeight": 33},
+  "layout": {
+    "grid": {"on": false},
+    "background": "radial-gradient(520px 380px at 96% 6%, rgba(255, 193, 69, 0.55), transparent 65%), radial-gradient(560px 420px at 2% 96%, rgba(31, 158, 140, 0.28), transparent 62%), radial-gradient(420px 320px at 88% 98%, rgba(210, 36, 91, 0.22), transparent 60%), radial-gradient(380px 300px at 4% 4%, rgba(110, 63, 168, 0.18), transparent 60%)",
+    "frame": {"on": true, "inset": 26},
+    "radius": 22, "cardRadius": 18, "pillRadius": 999,
+    "shadow": "6px 6px 0 #2A1A2E",
+    "lights": true, "dotShape": "round"
+  },
+  "motion": {"easing": "back", "typingCps": 32, "enter": 26, "caretHz": 2},
+  "defaults": {"eyebrow": "#MODELPOTLUCK", "footer": "EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL", "notice": "From our saved run. Results vary."}
+}

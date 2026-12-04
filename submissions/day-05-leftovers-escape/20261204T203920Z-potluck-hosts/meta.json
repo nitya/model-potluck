@@ -1,0 +1,54 @@
+{
+  "submission_id": "day-05-leftovers-escape--20261204T203920Z--potluck-hosts",
+  "challenge_id": "day-05-leftovers-escape",
+  "submitter": "potluck-hosts",
+  "created_utc": "20261204T203920Z",
+  "files": {
+    "heist": "heist.mp4",
+    "cast": "cast.png",
+    "frames": "frames.png"
+  },
+  "cast": "three cute leftover characters standing side by side on a plain white background, character lineup: a plump dumpling wearing a tiny black beret (the planner), a slice of pizza wearing sunglasses (the muscle), and a tamale wrapped in its corn husk like a trench coat (the lookout). Cartoon 3D style, big expressive eyes",
+  "beats": [
+    "Inside a glowing fridge at night, the three leftovers from Image 1 huddle over a map drawn on a napkin.",
+    "The fridge door cracks open; they freeze as a sleepy hand grabs the milk right above them.",
+    "They slide down a sauce bottle and tiptoe across the kitchen counter past a sleeping cat.",
+    "They escape out of an open window into the moonlight, high-fiving."
+  ],
+  "models": [
+    "MAI-Image-2.7",
+    "Fal-MiniMax-H3-Max"
+  ],
+  "usage": [
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 1809,
+      "output_tokens": 223,
+      "reasoning_tokens": 0,
+      "seconds": 5.9,
+      "name": "eval-judge"
+    }
+  ],
+  "evaluation": {
+    "score": 85.0,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "length_ok": 1.0,
+      "has_audio": 1.0
+    },
+    "judge": {
+      "cast_matches_references": 5,
+      "storyboard_adherence": 4,
+      "comedic_timing": 4,
+      "heist_energy": 4
+    },
+    "verdict": "Come for the tiny napkin map, stay for the getaway in which the cat sleeps through its entire security shift.",
+    "reasons": {
+      "cast_matches_references": "The beret-wearing dumpling, shades-sporting pizza, and husk-coated tamale all match the reference cast.",
+      "storyboard_adherence": "The map huddle, milk grab, sleeping cat, and moonlit window appear in order, but the sauce-bottle slide and final high-five aren't clear.",
+      "comedic_timing": "The crew's dead-serious planning pays off when the looming hand just wants milk.",
+      "heist_energy": "The map, fridge-door near miss, and moonlit getaway sell the caper, though the sneak past the cat feels rushed."
+    }
+  }
+}

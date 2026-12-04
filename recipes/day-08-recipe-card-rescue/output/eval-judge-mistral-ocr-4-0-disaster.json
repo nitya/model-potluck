@@ -1,0 +1,19 @@
+{
+  "result": {
+    "scores": {
+      "would_cook_from_it": 4
+    },
+    "reasons": {
+      "would_cook_from_it": "The quantities and timings are clear; the main guess is whether the peas go on straight from the freezer or need thawing first."
+    },
+    "verdict": "“Always make double” is the kind of kitchen math that counts the friend who hasn’t been invited yet."
+  },
+  "meter": {
+    "model": "gpt-6.2-astra",
+    "input_tokens": 302,
+    "output_tokens": 90,
+    "reasoning_tokens": 0,
+    "seconds": 3.67,
+    "name": "eval-judge-mistral-ocr-4-0-disaster"
+  }
+}

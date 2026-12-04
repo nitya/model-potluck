@@ -1,0 +1,83 @@
+<p align="center"><img src="brand/banner.png" alt="#ModelPotluck banner: a long table of dishes from many cuisines with friends of all ages, made with MAI-Image-2.7" width="100%"></p>
+
+# 🍲 #ModelPotluck: 12 Days of Food, Family & Friends
+
+**Everyone brings a dish. Every model brings a skill.**
+
+A festive, inclusive social challenge series. Each day pairs a quirky, meme-able challenge with one of the latest
+[Microsoft Foundry](https://ai.azure.com) models from [Model Mondays Season 4](https://aka.ms/model-mondays),
+[model-releases](https://aka.ms/model-releases) and [mai-samples](https://aka.ms/mai-samples).
+The goal: think about **WHAT** a model can do, **HOW** to prompt it, and **WHEN** to pick it over another.
+
+Every challenge has a **secret evaluator** (part rule checks, part LLM judge) and a **🏆 [Hall of Fame](HALL_OF_FAME.md)**.
+
+## The menu
+
+| Day | Challenge | Model(s) | Starter recipe | Host score |
+| --- | --- | --- | --- | --- |
+| 1 | [🧶 The Knitwear Nobody Asked For](challenges/day-01-knitwear/challenge.md) | MAI-Image-2.7-Flash → MAI-Image-2.7 | [notebook](recipes/day-01-knitwear/day-01-knitwear.ipynb) | **96.2** |
+| 2 | [🍰 Pinterest vs. Reality](challenges/day-02-pinterest-vs-reality/challenge.md) | MAI-Image-2.7 (edit) | [notebook](recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb) | **96.2** |
+| 3 | [📸 Someone Always Blinks](challenges/day-03-family-photo/challenge.md) | MAI-Image-2.7 | [notebook](recipes/day-03-family-photo/day-03-family-photo.ipynb) | **95.0** |
+| 4 | [🦙 Animal × Dance × Dinner](challenges/day-04-animal-dance/challenge.md) | Fal-LTX-2.5-Fast → Pro | [notebook](recipes/day-04-animal-dance/day-04-animal-dance.ipynb) | **87.5** |
+| 5 | [🥡 The Leftovers Escape](challenges/day-05-leftovers-escape/challenge.md) | Fal-MiniMax-H3-Max | [notebook](recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb) | **85.0** |
+| 6 | [🔊 The Loudest Kitchen](challenges/day-06-loudest-kitchen/challenge.md) | MAI-Transcribe-2-Streaming vs gpt-transcribe | [notebook](recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb) | **65.0** |
+| 7 | [👵 Grandma Measures With Her Heart](challenges/day-07-grandma-hotline/challenge.md) | gpt-realtime-2.1 → GPT-6.2 Sol → MAI-Image-2.7 | [notebook](recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb) | **83.2** |
+| 8 | [🧾 Stained Recipe Card Rescue](challenges/day-08-recipe-card-rescue/challenge.md) | Mistral OCR vs GPT-6.2 Sol vision | [notebook](recipes/day-08-recipe-card-rescue/day-08-recipe-card-rescue.ipynb) | **97.5** |
+| 9 | [⚖️ Food Court: Is It A Sandwich?](challenges/day-09-food-court/challenge.md) | Decision-1.1 + GPT-6.2 Sol | [notebook](recipes/day-09-food-court/day-09-food-court.ipynb) | **90.9** |
+| 10 | [✈️ Flight Cancelled](challenges/day-10-flight-cancelled/challenge.md) | Decision-1.1 → GPT-6.2 Astra | [notebook](recipes/day-10-flight-cancelled/day-10-flight-cancelled.ipynb) | **95.0** |
+| 11 | [🪑 Seating Chart Sudoku](challenges/day-11-seating-chart/challenge.md) | GPT-6.2 Sol vs Astra | [notebook](recipes/day-11-seating-chart/day-11-seating-chart.ipynb) | **99.9** |
+| 12 | [🌍 Dish Twins Around The World](challenges/day-12-dish-twins/challenge.md) | Cohere Embed v4 + Rerank v5 Pro + Command A | [notebook](recipes/day-12-dish-twins/day-12-dish-twins.ipynb) | **73.6** |
+| 🎁 | [💻 The Potluck App](challenges/day-13-potluck-app/challenge.md) | MAI-Code-1.1-Flash vs GPT-6.2 Sol | [notebook](recipes/day-13-potluck-app/day-13-potluck-app.ipynb) | **94.2** |
+
+## How to play
+
+1. **🍲 Bring a dish.** Run a starter recipe (or your own code), make something, and
+   [open a *Bring a dish* issue](https://github.com/nitya/model-potluck/issues/new?template=bring-a-dish.yml).
+   We score it with the secret evaluator and add it to the Hall of Fame.
+2. **💡 Try this!** No Azure? [Suggest a prompt](https://github.com/nitya/model-potluck/issues/new?template=try-this.yml)
+   and we'll cook it live, score it and post the result.
+
+**House rules:** be kind, celebrate every table. No real people's likenesses, cloned voices, copyrighted songs or
+dances, or religious iconography. Food, family and friendship are for everyone.
+
+## What's in the kitchen
+
+```text
+challenges/<day>/challenge.md   the public brief: task, constraints, how it's scored
+challenges/<day>/evaluator.py   the secret evaluator (rule checks + LLM judge → score /100 + verdict)
+challenges/evaluator_kit.py     shared judge / scoring helpers
+recipes/<day>/<day>.ipynb       starter recipe: cook → evaluate → save a submission (saved outputs included)
+recipes/<day>/output/           images, videos and JSON from the hosts' run
+recipes/lib/                    Kitchen (chat, decide, cache, submit), MAI image + fal video clients
+submissions/<day>/<UTC>-<submitter>/meta.json   every scored entry; id = <day>--<UTC>--<submitter>
+social/                         social video posts (skill config, posts, captions) + preview pages
+brand/                          banner, palette, brand board (brand/index.html)
+tools/                          build_recipes.py · cook.sh · hall_of_fame.py
+PLAN.md                         the campaign plan of action
+```
+
+## Run the recipes
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env          # set MICROSOFT_FOUNDRY_ENDPOINT
+az login                      # Entra ID auth, no keys
+tools/cook.sh day-01-knitwear # execute a notebook in place
+python tools/hall_of_fame.py  # rebuild the leaderboard
+```
+
+- `DEMO_MODE=replay` reuses saved outputs (no Azure calls); `DEMO_MODE=live` calls the models.
+- Notebooks are generated from `tools/build_recipes.py`. Edit there, then `python tools/build_recipes.py`.
+- Each notebook ends with a scorecard and a saved submission, so they can move to
+  [model-releases](https://aka.ms/model-releases) as-is.
+
+## Social amplification
+
+- `social/posts/*.json` + `social/captions/*.md`: one short video post per recipe, built with the
+  `social-video-posts` skill from [nitya/my-skills](https://github.com/nitya/my-skills) using **saved outputs only**.
+  Render: `node <skill>/engine/cli.mjs render --project social` → `social/output/*.mp4` (16:9 + 9:16) and an index page.
+- `social/theme.json`: the #ModelPotluck theme (Rice, Black Sesame, Chili, Saffron, Cardamom, Ube, Pomegranate;
+  Fredoka, Nunito, JetBrains Mono). See `brand/index.html`.
+- `social/preview/day-01-knitwear.html`: an interactive one-challenge reference (brief → outcome → 9:16 storyboard → CTA).
+
+*Results vary run to run. Scores are from our saved runs. Some models are in preview.*

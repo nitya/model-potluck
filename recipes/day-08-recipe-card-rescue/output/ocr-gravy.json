@@ -1,0 +1,9 @@
+{
+  "result": "# Tía Rosa's Holiday Rice\n\nArroz de fiesta · serves 8 (so, 5 cousins)\n\n## Ingredients\n\n- 2 cups long-grain rice\n- 3 ½ cups vegetable stock\n- 1 onion, finely chopped\n- 2 cloves garlic\n- 1 tsp cumin\n- ½ tsp turmeric\n- 1 cup peas\n- 2 tbsp butter\n- sal y pimienta al gusto\n\n## Steps\n\n1. Rinse rice until the water runs clear.\n2. Melt butter, soften onion and garlic, 5 min.\n3. Toast rice with cumin and turmeric, 2 min.\n4. Add stock, cover, simmer 18 min.\n5. Peas on top, rest 10 min. ¡No destapar!\n\nAlways make double. Somebody always brings a friend.",
+  "meter": {
+    "model": "mistral-ocr-4-0",
+    "pages": 1,
+    "seconds": 2.45,
+    "name": "ocr-gravy"
+  }
+}

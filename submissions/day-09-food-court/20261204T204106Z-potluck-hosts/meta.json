@@ -1,0 +1,169 @@
+{
+  "submission_id": "day-09-food-court--20261204T204106Z--potluck-hosts",
+  "challenge_id": "day-09-food-court",
+  "submitter": "potluck-hosts",
+  "created_utc": "20261204T204106Z",
+  "files": {
+    "rulings": "rulings.json"
+  },
+  "state": "The Food Court is in session. Answer each question by everyday common sense about food, the way most home cooks would, not by strict dictionary definitions.",
+  "cases": {
+    "hot-dog": [
+      "Is a hot dog a sandwich?",
+      "Should a hot dog legally count as a type of sandwich?"
+    ],
+    "cereal": [
+      "Is cereal with milk a soup?",
+      "Would a bowl of cereal in milk qualify as a cold soup?"
+    ],
+    "taco": [
+      "Is a taco a sandwich?",
+      "Does a taco meet the definition of a sandwich?"
+    ],
+    "dumpling-ravioli": [
+      "Is ravioli a kind of dumpling?",
+      "Should ravioli be classified as a dumpling?"
+    ],
+    "pizza-pie": [
+      "Is pizza a pie?",
+      "Does pizza count as a pie?"
+    ],
+    "pop-tart-ravioli": [
+      "Is a toaster pastry a sweet ravioli?",
+      "Could a toaster pastry be called a dessert ravioli?"
+    ]
+  },
+  "models": [
+    "Decision-1.1",
+    "gpt-6.2-sol"
+  ],
+  "usage": [
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 56,
+      "output_tokens": 1,
+      "seconds": 0.96,
+      "name": "court-hot-dog-0"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 61,
+      "output_tokens": 1,
+      "seconds": 0.78,
+      "name": "court-hot-dog-1"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 56,
+      "output_tokens": 1,
+      "seconds": 0.8,
+      "name": "court-cereal-0"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 62,
+      "output_tokens": 1,
+      "seconds": 0.81,
+      "name": "court-cereal-1"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 55,
+      "output_tokens": 1,
+      "seconds": 0.81,
+      "name": "court-taco-0"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 59,
+      "output_tokens": 1,
+      "seconds": 0.82,
+      "name": "court-taco-1"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 57,
+      "output_tokens": 1,
+      "seconds": 0.83,
+      "name": "court-dumpling-ravioli-0"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 58,
+      "output_tokens": 1,
+      "seconds": 0.81,
+      "name": "court-dumpling-ravioli-1"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 54,
+      "output_tokens": 1,
+      "seconds": 0.82,
+      "name": "court-pizza-pie-0"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 56,
+      "output_tokens": 1,
+      "seconds": 0.8,
+      "name": "court-pizza-pie-1"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 58,
+      "output_tokens": 1,
+      "seconds": 0.84,
+      "name": "court-pop-tart-ravioli-0"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 60,
+      "output_tokens": 1,
+      "seconds": 0.84,
+      "name": "court-pop-tart-ravioli-1"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 145,
+      "output_tokens": 230,
+      "reasoning_tokens": 32,
+      "seconds": 3.88,
+      "name": "ruling"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 335,
+      "output_tokens": 127,
+      "reasoning_tokens": 0,
+      "seconds": 2.99,
+      "name": "eval-judge"
+    }
+  ],
+  "evaluation": {
+    "score": 90.9,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "agrees_with_poll": 0.916,
+      "consistent_under_paraphrase": 0.904,
+      "decisive": 0.631
+    },
+    "judge": {
+      "ruling_is_funny": 5,
+      "ruling_is_kind": 5
+    },
+    "poll_gap": {
+      "hot-dog": 0.1,
+      "cereal": -0.06,
+      "taco": -0.04,
+      "dumpling-ravioli": 0.2,
+      "pizza-pie": 0.1,
+      "pop-tart-ravioli": 0.0
+    },
+    "verdict": "The court upholds every snack’s right to be delicious, with a unanimous recommendation for seconds.",
+    "reasons": {
+      "ruling_is_funny": "“The milk may appeal” is a standout, and “delicious recognizance” sticks the landing.",
+      "ruling_is_kind": "The jokes target the labels and legal jargon, never the food or the people who enjoy it."
+    }
+  }
+}

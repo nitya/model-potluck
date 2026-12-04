@@ -1,0 +1,21 @@
+{
+  "result": {
+    "scores": {
+      "plan_clear": 4,
+      "plan_funny": 5
+    },
+    "reasons": {
+      "plan_clear": "The times and costs match the options, but the Chicago and Wellington plans leave only 10–15 minutes to get from arrival to dinner.",
+      "plan_funny": "The texts are warm and personal, and the rolls and VIP pavlova make for playful family updates."
+    },
+    "verdict": "The flights may be grounded, but the family group chat is cleared for takeoff."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 1153,
+    "output_tokens": 125,
+    "reasoning_tokens": 0,
+    "seconds": 3.33,
+    "name": "eval-judge"
+  }
+}

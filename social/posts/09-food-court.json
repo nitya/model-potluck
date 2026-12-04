@@ -1,0 +1,108 @@
+{
+  "id": "09-food-court",
+  "title": "Food Court: Is It A Sandwich?",
+  "source": "recipes/day-09-food-court/day-09-food-court.ipynb",
+  "duration": 22,
+  "eyebrow": "DAY 9 · DECISION-1.1",
+  "headline": [
+    "Is a hot dog",
+    "a sandwich?"
+  ],
+  "headlineAccent": 1,
+  "body": "<b>Decision-1.1</b> answers yes/no with a probability. Put the case in the <i>state</i>, ask one question at a time.",
+  "steps": [
+    "Ask the court",
+    "Read the odds",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    8.6,
+    13.6
+  ],
+  "tabs": [
+    "day-09-food-court.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-09-food-court/day-09-food-court.ipynb#cell-5",
+      "code": "answer = k.decide(\"Decision-1.1\", f\"{STATE} Today's case: {q}\", {\"ruling\": {\"type\": \"noul\", \"question\": q}},\n                  name=f\"court-{case}-{i}\")",
+      "type": [
+        1.2,
+        6.2
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 6.4,
+      "cmd": "run <b>day-09</b> · the docket"
+    },
+    {
+      "at": 6.8,
+      "from": "nb:recipes/day-09-food-court/day-09-food-court.ipynb#cell-5/text",
+      "match": "hot-dog"
+    },
+    {
+      "at": 13.6,
+      "from": "nb:recipes/day-09-food-court/day-09-food-court.ipynb#cell-9/text",
+      "match": "SCORE"
+    }
+  ],
+  "results": [
+    {
+      "at": 7.2,
+      "kind": "stats",
+      "title": "% yes (first phrasing)",
+      "unit": "%",
+      "rows": [
+        {
+          "label": "hot-dog",
+          "from": "nb:recipes/day-09-food-court/day-09-food-court.ipynb#cell-5/text",
+          "match": "hot-dog",
+          "pattern": "yes: (\\d+)%"
+        },
+        {
+          "label": "cereal",
+          "from": "nb:recipes/day-09-food-court/day-09-food-court.ipynb#cell-5/text",
+          "match": "cereal",
+          "pattern": "yes: (\\d+)%"
+        },
+        {
+          "label": "taco",
+          "from": "nb:recipes/day-09-food-court/day-09-food-court.ipynb#cell-5/text",
+          "match": "taco",
+          "pattern": "yes: (\\d+)%"
+        },
+        {
+          "label": "dumpling-ravioli",
+          "from": "nb:recipes/day-09-food-court/day-09-food-court.ipynb#cell-5/text",
+          "match": "dumpling-ravioli",
+          "pattern": "yes: (\\d+)%"
+        },
+        {
+          "label": "pizza-pie",
+          "from": "nb:recipes/day-09-food-court/day-09-food-court.ipynb#cell-5/text",
+          "match": "pizza-pie",
+          "pattern": "yes: (\\d+)%"
+        }
+      ],
+      "w": 720,
+      "vw": 900
+    },
+    {
+      "at": 14.4,
+      "kind": "quote",
+      "label": "the secret judge · 90.9 / 100",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 600,
+      "text": "The court upholds every snack’s right to be delicious, with a unanimous recommendation for seconds."
+    }
+  ]
+}

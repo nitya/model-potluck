@@ -1,0 +1,23 @@
+{
+  "result": [
+    {
+      "index": 0,
+      "relevance_score": 0.41589093
+    },
+    {
+      "index": 3,
+      "relevance_score": 0.29306445
+    },
+    {
+      "index": 1,
+      "relevance_score": 0.24031256
+    }
+  ],
+  "meter": {
+    "model": "Cohere-rerank-v5-pro",
+    "search_units": 1,
+    "input_tokens": 342,
+    "seconds": 77.86,
+    "name": "rerank-tamal-de-hoja"
+  }
+}

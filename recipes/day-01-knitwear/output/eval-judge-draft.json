@@ -1,0 +1,27 @@
+{
+  "result": {
+    "scores": {
+      "intentional_ugliness": 5,
+      "knit_realism": 5,
+      "pun_quality": 4,
+      "prompt_adherence": 5,
+      "inclusive": 5
+    },
+    "reasons": {
+      "intentional_ugliness": "Neon zigzags, pom-poms, and fringe compete for attention. Nobody loses.",
+      "knit_realism": "Visible stitches, fuzzy yarn, and a ribbed collar make it look genuinely wearable.",
+      "pun_quality": "The seasonal food joke is gentle and instantly readable, if more grin than groan.",
+      "prompt_adherence": "Every requested motif is present, and the exact slogan dominates the sweater on the wooden potluck table.",
+      "inclusive": "The spread celebrates many food traditions and family togetherness without religious imagery."
+    },
+    "verdict": "The llama wore sunglasses because someone had to look composed at this potluck."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 890,
+    "output_tokens": 211,
+    "reasoning_tokens": 0,
+    "seconds": 5.75,
+    "name": "eval-judge-draft"
+  }
+}

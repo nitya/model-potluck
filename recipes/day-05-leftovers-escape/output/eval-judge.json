@@ -1,0 +1,25 @@
+{
+  "result": {
+    "scores": {
+      "cast_matches_references": 5,
+      "storyboard_adherence": 4,
+      "comedic_timing": 4,
+      "heist_energy": 4
+    },
+    "reasons": {
+      "cast_matches_references": "The beret-wearing dumpling, shades-sporting pizza, and husk-coated tamale all match the reference cast.",
+      "storyboard_adherence": "The map huddle, milk grab, sleeping cat, and moonlit window appear in order, but the sauce-bottle slide and final high-five aren't clear.",
+      "comedic_timing": "The crew's dead-serious planning pays off when the looming hand just wants milk.",
+      "heist_energy": "The map, fridge-door near miss, and moonlit getaway sell the caper, though the sneak past the cat feels rushed."
+    },
+    "verdict": "Come for the tiny napkin map, stay for the getaway in which the cat sleeps through its entire security shift."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 1809,
+    "output_tokens": 223,
+    "reasoning_tokens": 0,
+    "seconds": 5.9,
+    "name": "eval-judge"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "06-loudest-kitchen",
+  "title": "The Loudest Kitchen",
+  "source": "recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb",
+  "duration": 22,
+  "eyebrow": "DAY 6 · MAI-TRANSCRIBE-2",
+  "headline": [
+    "Blender on.",
+    "Aunties talking.",
+    "Still hear grandma?"
+  ],
+  "headlineAccent": 2,
+  "body": "We bury a potluck plan under kitchen chaos, from <b>+20 dB</b> to <b>−10 dB</b>. <b>MAI-Transcribe-2-Streaming</b> vs <b>gpt-transcribe</b>.",
+  "steps": [
+    "Mix the chaos",
+    "Transcribe",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    7.0,
+    13.4
+  ],
+  "tabs": [
+    "day-06-loudest-kitchen.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-7",
+      "code": "noise = kitchen(len(speech), NOISE, …)\nclips = {snr: save_wav(…, mix_at(speech, noise, snr)) …}",
+      "type": [
+        1.2,
+        4.6
+      ]
+    },
+    {
+      "at": 7.0,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-9",
+      "code": "for snr, clip in clips.items():\n    mai[snr] = k.stream_transcribe(\"MAI-Transcribe-2-Streaming\", clip, …)\n    gpt[snr] = k.transcribe(\"gpt-transcribe\", clip, …, prompt=HINTS)",
+      "type": [
+        7.2,
+        10.6
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.8,
+      "cmd": "run <b>day-06</b> · chaos mix"
+    },
+    {
+      "at": 10.8,
+      "from": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-11/text",
+      "match": "-5dB"
+    },
+    {
+      "at": 13.4,
+      "from": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-11/text",
+      "match": "SCORE 65.0"
+    }
+  ],
+  "results": [
+    {
+      "at": 5.1,
+      "until": 10.9,
+      "kind": "wave",
+      "w": 760,
+      "vw": 900,
+      "label": "chaos.wav",
+      "meta": "−10 dB · blender + chatter",
+      "chip": "Kitchen",
+      "clip": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-7/audio-1"
+    },
+    {
+      "at": 11.1,
+      "kind": "stats",
+      "title": "MAI dish names heard",
+      "unit": "%",
+      "rows": [
+        {
+          "label": "+10",
+          "from": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-11/text",
+          "match": "+10dB",
+          "pattern": "dishes (\\d+)%"
+        },
+        {
+          "label": "+5",
+          "from": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-11/text",
+          "match": "+5dB",
+          "pattern": "dishes (\\d+)%"
+        },
+        {
+          "label": "+0",
+          "from": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-11/text",
+          "match": "+0dB",
+          "pattern": "dishes (\\d+)%"
+        },
+        {
+          "label": "-5",
+          "from": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-11/text",
+          "match": "-5dB",
+          "pattern": "dishes (\\d+)%"
+        },
+        {
+          "label": "-10",
+          "from": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-11/text",
+          "match": "-10dB",
+          "pattern": "dishes (\\d+)%"
+        }
+      ],
+      "w": 720,
+      "vw": 900,
+      "chip": "65.0 / 100",
+      "chipAccent": true
+    },
+    {
+      "at": 14.2,
+      "kind": "quote",
+      "label": "the secret judge",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 640,
+      "text": "Forty family holidays in, I can confirm: if you can hear the blender but still follow two conversations, dinner is right on schedule."
+    }
+  ],
+  "audio": {
+    "clip": "nb:recipes/day-06-loudest-kitchen/day-06-loudest-kitchen.ipynb#cell-7/audio-1",
+    "at": 5.1,
+    "volume": 0.8
+  }
+}

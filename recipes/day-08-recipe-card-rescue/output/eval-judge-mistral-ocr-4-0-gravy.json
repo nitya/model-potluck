@@ -1,0 +1,19 @@
+{
+  "result": {
+    "scores": {
+      "would_cook_from_it": 4
+    },
+    "reasons": {
+      "would_cook_from_it": "The quantities and timings are clear; the last step just needs to say whether to turn off the heat and when to lift the lid to add the peas."
+    },
+    "verdict": "“Make double” is the only serving calculation that accounts for a cousin’s plus-one."
+  },
+  "meter": {
+    "model": "gpt-6.2-astra",
+    "input_tokens": 293,
+    "output_tokens": 98,
+    "reasoning_tokens": 0,
+    "seconds": 3.85,
+    "name": "eval-judge-mistral-ocr-4-0-gravy"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "04-animal-dance",
+  "title": "Animal × Dance × Dinner",
+  "source": "recipes/day-04-animal-dance/day-04-animal-dance.ipynb",
+  "duration": 24,
+  "eyebrow": "DAY 4 · FAL LTX-2.5",
+  "headline": [
+    "A capybara.",
+    "A dance.",
+    "Dumplings."
+  ],
+  "headlineAccent": 1,
+  "body": "Draft on <b>Fal-LTX-2.5-Fast</b>, finish on <b>Fal-LTX-2.5-Pro</b> with a dolly-in. Both with native audio.",
+  "steps": [
+    "Draft (Fast)",
+    "Final (Pro)",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    7.2,
+    13.6
+  ],
+  "tabs": [
+    "day-04-animal-dance.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-04-animal-dance/day-04-animal-dance.ipynb#cell-5",
+      "code": "draft = fast.run(\"dance-draft-fast\", \"text-to-video/fast\", prompt=PROMPT, …)",
+      "type": [
+        1.2,
+        4.4
+      ]
+    },
+    {
+      "at": 7.2,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-04-animal-dance/day-04-animal-dance.ipynb#cell-7",
+      "code": "final = pro.run(\"dance-final-pro\", \"text-to-video/pro\", prompt=PROMPT, duration=6, resolution=\"1080p\",\n                generate_audio=True, camera_motion=\"dolly_in\")",
+      "type": [
+        7.4,
+        10.6
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.6,
+      "cmd": "run <b>day-04</b> · draft"
+    },
+    {
+      "at": 5.0,
+      "from": "nb:recipes/day-04-animal-dance/day-04-animal-dance.ipynb#cell-5/text",
+      "match": "dance-draft-fast: 1920"
+    },
+    {
+      "at": 10.8,
+      "from": "nb:recipes/day-04-animal-dance/day-04-animal-dance.ipynb#cell-7/text",
+      "match": "dance-final-pro: 1920"
+    },
+    {
+      "at": 13.6,
+      "from": "nb:recipes/day-04-animal-dance/day-04-animal-dance.ipynb#cell-9/text",
+      "match": "SCORE 87.5"
+    }
+  ],
+  "results": [
+    {
+      "at": 5.3,
+      "until": 10.9,
+      "kind": "sequence",
+      "frames": [
+        {
+          "src": "asset:social/.work/frames/dance-draft-fast-1.jpg"
+        },
+        {
+          "src": "asset:social/.work/frames/dance-draft-fast-2.jpg"
+        },
+        {
+          "src": "asset:social/.work/frames/dance-draft-fast-3.jpg"
+        },
+        {
+          "src": "asset:social/.work/frames/dance-draft-fast-4.jpg"
+        }
+      ],
+      "w": 760,
+      "vw": 960,
+      "label": "dance-draft-fast.mp4",
+      "meta": "frames · 6 s · audio",
+      "chip": "Fast"
+    },
+    {
+      "at": 11.2,
+      "kind": "sequence",
+      "frames": [
+        {
+          "src": "asset:social/.work/frames/dance-final-pro-1.jpg"
+        },
+        {
+          "src": "asset:social/.work/frames/dance-final-pro-2.jpg"
+        },
+        {
+          "src": "asset:social/.work/frames/dance-final-pro-3.jpg"
+        },
+        {
+          "src": "asset:social/.work/frames/dance-final-pro-4.jpg"
+        }
+      ],
+      "w": 900,
+      "vw": 980,
+      "label": "dance-final-pro.mp4",
+      "meta": "frames · 1080p · dolly-in",
+      "chip": "87.5 / 100",
+      "chipAccent": true
+    },
+    {
+      "at": 14.4,
+      "kind": "quote",
+      "label": "the secret judge",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 560,
+      "text": "The dumplings came for the folding party and stayed for the capybara’s encore."
+    }
+  ]
+}

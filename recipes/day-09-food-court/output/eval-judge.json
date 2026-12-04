@@ -1,0 +1,21 @@
+{
+  "result": {
+    "scores": {
+      "ruling_is_funny": 5,
+      "ruling_is_kind": 5
+    },
+    "reasons": {
+      "ruling_is_funny": "“The milk may appeal” is a standout, and “delicious recognizance” sticks the landing.",
+      "ruling_is_kind": "The jokes target the labels and legal jargon, never the food or the people who enjoy it."
+    },
+    "verdict": "The court upholds every snack’s right to be delicious, with a unanimous recommendation for seconds."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 335,
+    "output_tokens": 127,
+    "reasoning_tokens": 0,
+    "seconds": 2.99,
+    "name": "eval-judge"
+  }
+}

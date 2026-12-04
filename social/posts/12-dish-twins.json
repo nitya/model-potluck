@@ -1,0 +1,94 @@
+{
+  "id": "12-dish-twins",
+  "title": "Dish Twins Around The World",
+  "source": "recipes/day-12-dish-twins/day-12-dish-twins.ipynb",
+  "duration": 22,
+  "eyebrow": "DAY 12 · COHERE EMBED + RERANK",
+  "headline": [
+    "Pierogi?",
+    "Meet your",
+    "cousin."
+  ],
+  "headlineAccent": 2,
+  "body": "<b>Embed v4</b> finds candidates, <b>Rerank v5 Pro</b> orders them, <b>Command A</b> writes the family story.",
+  "steps": [
+    "Embed",
+    "Rerank",
+    "Twin stories"
+  ],
+  "stepAt": [
+    0.9,
+    6.4,
+    11.8
+  ],
+  "tabs": [
+    "day-12-dish-twins.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-12-dish-twins/day-12-dish-twins.ipynb#cell-5",
+      "code": "doc_vecs = np.array(k.embed(\"embed-v-4-0\", docs, …))\nq_vecs = np.array(k.embed(\"embed-v-4-0\", list(QUERIES.values()), …))",
+      "type": [
+        1.2,
+        3.8
+      ]
+    },
+    {
+      "at": 6.4,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-12-dish-twins/day-12-dish-twins.ipynb#cell-7",
+      "code": "for q, top in retrieved.items():\n    results = k.rerank(\"Cohere-rerank-v5-pro\", QUERIES[q], …, top_n=3)",
+      "type": [
+        6.6,
+        9.0
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.0,
+      "cmd": "run <b>day-12</b> · embed"
+    },
+    {
+      "at": 4.4,
+      "from": "nb:recipes/day-12-dish-twins/day-12-dish-twins.ipynb#cell-5/text",
+      "match": "pierogi"
+    },
+    {
+      "at": 9.2,
+      "cmd": "rerank <b>5 family dishes</b> · top 3"
+    },
+    {
+      "at": 12.6,
+      "from": "nb:recipes/day-12-dish-twins/day-12-dish-twins.ipynb#cell-11/text",
+      "match": "SCORE 73.6"
+    }
+  ],
+  "results": [
+    {
+      "at": 9.5,
+      "until": 13.0,
+      "kind": "lines",
+      "max": 5,
+      "w": 860,
+      "vw": 960,
+      "title": "reranked twins",
+      "text": "pierogi       → empanada · curry puff · pelmeni\nhand pies     → jamaican patty · empanada · fatayer\ntamal de hoja → zongzi · tamale · pasteles\njollof twin   → jollof · arroz con pollo · plov\nsweet syrup   → loukoumades · gulab jamun · churros"
+    },
+    {
+      "at": 13.2,
+      "kind": "quote",
+      "label": "the secret judge · 73.6 / 100",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 600,
+      "text": "These cousins are welcome at the family table—just let Grandma run the steamer."
+    }
+  ]
+}

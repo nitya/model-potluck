@@ -1,0 +1,85 @@
+{
+  "id": "13-potluck-app",
+  "title": "The Potluck App",
+  "source": "recipes/day-13-potluck-app/day-13-potluck-app.ipynb",
+  "duration": 22,
+  "eyebrow": "BONUS · MAI-CODE-1.1-FLASH vs GPT-6.2 SOL",
+  "headline": [
+    "Who's bringing",
+    "what?",
+    "Ship it."
+  ],
+  "headlineAccent": 1,
+  "body": "Same spec, two coders. 8 hidden tests, an accessibility check and a judge who wants seconds.",
+  "steps": [
+    "Write the app",
+    "Render it",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    6.2,
+    11.8
+  ],
+  "tabs": [
+    "day-13-potluck-app.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-13-potluck-app/day-13-potluck-app.ipynb#cell-5",
+      "code": "for model in MODELS:\n    reply = k.chat(model, PROMPT, name=f\"app-{model}\")",
+      "type": [
+        1.2,
+        4.0
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.2,
+      "cmd": "run <b>day-13</b> · two coders"
+    },
+    {
+      "at": 4.6,
+      "from": "nb:recipes/day-13-potluck-app/day-13-potluck-app.ipynb#cell-5/text",
+      "match": "MAI-Code-1.1-Flash"
+    },
+    {
+      "at": 5.0,
+      "from": "nb:recipes/day-13-potluck-app/day-13-potluck-app.ipynb#cell-5/text",
+      "match": "gpt-6.2-sol"
+    },
+    {
+      "at": 11.8,
+      "from": "nb:recipes/day-13-potluck-app/day-13-potluck-app.ipynb#cell-9/text",
+      "match": "SCORE 94.2"
+    }
+  ],
+  "results": [
+    {
+      "at": 6.4,
+      "until": 12.1,
+      "kind": "image",
+      "src": "nb:recipes/day-13-potluck-app/day-13-potluck-app.ipynb#cell-7/image-0",
+      "w": 900,
+      "vw": 980,
+      "label": "pages.png",
+      "meta": "rendered in headless Edge",
+      "chip": "8/8 tests"
+    },
+    {
+      "at": 12.4,
+      "kind": "quote",
+      "label": "the secret judge · 94.2 / 100",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 560,
+      "text": "Finally, a potluck where the only mystery is who gets the last samosa."
+    }
+  ]
+}

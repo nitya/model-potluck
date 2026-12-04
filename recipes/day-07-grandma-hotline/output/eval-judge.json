@@ -1,0 +1,21 @@
+{
+  "result": {
+    "scores": {
+      "grandma_charm": 5,
+      "card_useful": 3
+    },
+    "reasons": {
+      "grandma_charm": "Warm and believable, with just the right teasing when asked to measure and a funny line about the lentils giving up.",
+      "card_useful": "Pretty, festive, and easy to read, but the card leaves out the cooking steps and timing, so a beginner would still need the phone call."
+    },
+    "verdict": "I’d put this card on the fridge and keep Grandma on speed dial for the part where the lentils surrender."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 1232,
+    "output_tokens": 140,
+    "reasoning_tokens": 0,
+    "seconds": 4.85,
+    "name": "eval-judge"
+  }
+}

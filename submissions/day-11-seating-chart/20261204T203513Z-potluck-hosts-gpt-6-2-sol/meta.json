@@ -1,0 +1,55 @@
+{
+  "submission_id": "day-11-seating-chart--20261204T203513Z--potluck-hosts-gpt-6-2-sol",
+  "challenge_id": "day-11-seating-chart",
+  "submitter": "potluck-hosts-gpt-6-2-sol",
+  "created_utc": "20261204T203513Z",
+  "files": {
+    "seats": "seats.json"
+  },
+  "model": "gpt-6.2-sol",
+  "tokens": 319,
+  "seconds": 4.98,
+  "usage": [
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 619,
+      "output_tokens": 319,
+      "reasoning_tokens": 187,
+      "seconds": 4.98,
+      "name": "seats-gpt-6.2-sol"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "input_tokens": 619,
+      "output_tokens": 183,
+      "reasoning_tokens": 51,
+      "seconds": 4.14,
+      "name": "seats-gpt-6.2-astra"
+    }
+  ],
+  "evaluation": {
+    "score": 99.8,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "constraints_met": 1.0,
+      "everyone_seated": 1.0,
+      "efficiency": 0.989
+    },
+    "judge": {},
+    "constraint_results": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "C4": true,
+      "C5": true,
+      "C6": true,
+      "C7": true,
+      "C8": true,
+      "C9": true,
+      "C10": true,
+      "C11": true,
+      "C12": true
+    }
+  }
+}

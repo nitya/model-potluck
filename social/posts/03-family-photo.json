@@ -1,0 +1,107 @@
+{
+  "id": "03-family-photo",
+  "title": "Someone Always Blinks",
+  "source": "recipes/day-03-family-photo/day-03-family-photo.ipynb",
+  "duration": 22,
+  "eyebrow": "DAY 3 · MAI-IMAGE-2.7",
+  "headline": [
+    "Same family.",
+    "Four photos.",
+    "One blink."
+  ],
+  "headlineAccent": 1,
+  "body": "Panel 1 sets the cast. Panels 2 to 4 are <b>edits</b> of it, so faces, outfits and the corgi stay the same.",
+  "steps": [
+    "Cast panel",
+    "Edit 3 more",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    6.6,
+    13.4
+  ],
+  "tabs": [
+    "day-03-family-photo.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-03-family-photo/day-03-family-photo.ipynb#cell-5",
+      "code": "panels = [img.generate(f\"{STYLE}. Cast: {CAST}. Scene: {BEATS[0]}.\", \"panel-1\", …)]",
+      "type": [
+        1.2,
+        4.6
+      ]
+    },
+    {
+      "at": 6.6,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-03-family-photo/day-03-family-photo.ipynb#cell-7",
+      "code": "for i, beat in enumerate(BEATS[1:], start=2):\n    panels.append(img.edit(f\"Same family and the same corgi as the reference picture, …\"\n                           f\"New scene: {beat}.\", [panels[0]], f\"panel-{i}\", \"MAI-Image-2.7\"))",
+      "type": [
+        6.8,
+        10.6
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.8,
+      "cmd": "run <b>day-03</b> · cast"
+    },
+    {
+      "at": 5.1,
+      "from": "nb:recipes/day-03-family-photo/day-03-family-photo.ipynb#cell-5/text",
+      "match": "panel-1"
+    },
+    {
+      "at": 10.8,
+      "from": "nb:recipes/day-03-family-photo/day-03-family-photo.ipynb#cell-7/text",
+      "match": "panel-4"
+    },
+    {
+      "at": 13.4,
+      "from": "nb:recipes/day-03-family-photo/day-03-family-photo.ipynb#cell-9/text",
+      "match": "SCORE"
+    }
+  ],
+  "results": [
+    {
+      "at": 5.4,
+      "until": 10.7,
+      "kind": "image",
+      "src": "nb:recipes/day-03-family-photo/day-03-family-photo.ipynb#cell-5/image-0",
+      "h": 440,
+      "vh": 580,
+      "label": "panel-1.png",
+      "meta": "the cast",
+      "chip": "MAI-Image-2.7"
+    },
+    {
+      "at": 11.2,
+      "kind": "image",
+      "src": "nb:recipes/day-03-family-photo/day-03-family-photo.ipynb#cell-7/image-0",
+      "w": 900,
+      "vw": 980,
+      "label": "strip.png",
+      "meta": "4 panels · 1 reference",
+      "chip": "95.0 / 100",
+      "chipAccent": true
+    },
+    {
+      "at": 14.2,
+      "kind": "quote",
+      "label": "the secret judge",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 520,
+      "text": "Frame it: everyone said cheese, and Dad said achoo."
+    }
+  ]
+}

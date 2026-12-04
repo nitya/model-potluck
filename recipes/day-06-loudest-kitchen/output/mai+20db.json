@@ -1,0 +1,13 @@
+{
+  "result": {
+    "text": "Grandma's potluck plan. Two cups of jollof rice, a dozen pierogi, gulab jamun soaking in warm syrup, a pan of shakshuka, bibimbap for the cousins, and tamales wrapped the night before.",
+    "first_text_s": 0.44,
+    "final_after_end_s": 0.26
+  },
+  "meter": {
+    "model": "MAI-Transcribe-2-Streaming",
+    "audio_seconds": 13.5,
+    "seconds": 15.31,
+    "name": "mai+20db"
+  }
+}

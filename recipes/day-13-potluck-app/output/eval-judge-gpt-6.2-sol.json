@@ -1,0 +1,21 @@
+{
+  "result": {
+    "scores": {
+      "usability": 4,
+      "readable_code": 4
+    },
+    "reasons": {
+      "usability": "Warm, scannable cards make it easy to see who’s bringing what and spot dietary tags. The nudge is correctly absent for this menu, but it could be missed below a longer list when it does appear.",
+      "readable_code": "Clear names and small methods make the potluck logic easy to follow. The long inline HTML and CSS make the renderer harder to skim."
+    },
+    "verdict": "The menu is so easy to scan, the hardest part is pretending you’re not already planning seconds."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 3738,
+    "output_tokens": 150,
+    "reasoning_tokens": 0,
+    "seconds": 4.21,
+    "name": "eval-judge-gpt-6.2-sol"
+  }
+}

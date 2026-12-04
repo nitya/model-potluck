@@ -1,0 +1,72 @@
+{
+  "id": "11-seating-chart",
+  "title": "Seating Chart Sudoku",
+  "source": "recipes/day-11-seating-chart/day-11-seating-chart.ipynb",
+  "duration": 22,
+  "eyebrow": "DAY 11 · GPT-6.2 SOL VS ASTRA",
+  "headline": [
+    "14 guests.",
+    "12 rules.",
+    "Zero drama."
+  ],
+  "headlineAccent": 1,
+  "body": "Same puzzle, two reasoning models. <b>GPT-6.2 Sol</b> vs <b>GPT-6.2 Astra</b>: who seats everyone in fewer tokens?",
+  "steps": [
+    "Ask both",
+    "Check 12 rules",
+    "Pick a winner"
+  ],
+  "stepAt": [
+    0.9,
+    7.4,
+    12.4
+  ],
+  "tabs": [
+    "day-11-seating-chart.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-11-seating-chart/day-11-seating-chart.ipynb#cell-5",
+      "code": "for model in MODELS:\n    answer = k.chat(model, PROMPT, name=f\"seats-{model}\", as_json=True)\n…\n                      \"score\": judge.evaluate(k, {\"seats\": answer[\"seats\"], \"tokens\": tokens})}",
+      "type": [
+        1.2,
+        6.6
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 7.0,
+      "cmd": "run <b>day-11</b> · Sol vs Astra"
+    },
+    {
+      "at": 7.4,
+      "from": "nb:recipes/day-11-seating-chart/day-11-seating-chart.ipynb#cell-5/text",
+      "match": "gpt-6.2-sol"
+    },
+    {
+      "at": 8.2,
+      "from": "nb:recipes/day-11-seating-chart/day-11-seating-chart.ipynb#cell-5/text",
+      "match": "gpt-6.2-astra"
+    },
+    {
+      "at": 12.4,
+      "from": "nb:recipes/day-11-seating-chart/day-11-seating-chart.ipynb#cell-7/text",
+      "match": "Best:"
+    }
+  ],
+  "results": [
+    {
+      "at": 12.8,
+      "kind": "lines",
+      "from": "nb:recipes/day-11-seating-chart/day-11-seating-chart.ipynb#cell-7/text",
+      "max": 8,
+      "w": 680,
+      "vw": 900,
+      "title": "the winning seating chart"
+    }
+  ]
+}

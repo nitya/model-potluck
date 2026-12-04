@@ -1,0 +1,22 @@
+{
+  "panel-1": {
+    "model": "MAI-Image-2.7",
+    "seconds": 29.8,
+    "size": "1024×1024"
+  },
+  "panel-2": {
+    "model": "MAI-Image-2.7",
+    "seconds": 36.5,
+    "size": "1024×1024"
+  },
+  "panel-3": {
+    "model": "MAI-Image-2.7",
+    "seconds": 32.4,
+    "size": "1024×1024"
+  },
+  "panel-4": {
+    "model": "MAI-Image-2.7",
+    "seconds": 30.7,
+    "size": "1024×1024"
+  }
+}

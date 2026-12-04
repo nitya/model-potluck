@@ -1,0 +1,21 @@
+{
+  "result": {
+    "scores": {
+      "usability": 5,
+      "readable_code": 4
+    },
+    "reasons": {
+      "usability": "Bold dish names, clear guest bylines, and distinct dietary badges make the cards easy to scan, and the friendly status banner is right at the top.",
+      "readable_code": "Descriptive helpers and straightforward loops make the logic easy to follow, but repeated dish-copying code and a long inline HTML/CSS template add bulk."
+    },
+    "verdict": "Finally, a potluck where the only mystery is who gets the last samosa."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 3430,
+    "output_tokens": 137,
+    "reasoning_tokens": 0,
+    "seconds": 4.25,
+    "name": "eval-judge-MAI-Code-1.1-Flash"
+  }
+}

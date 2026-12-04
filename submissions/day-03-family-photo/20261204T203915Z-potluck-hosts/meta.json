@@ -1,0 +1,58 @@
+{
+  "submission_id": "day-03-family-photo--20261204T203915Z--potluck-hosts",
+  "challenge_id": "day-03-family-photo",
+  "submitter": "potluck-hosts",
+  "created_utc": "20261204T203915Z",
+  "files": {
+    "panel-1": "panel-1.png",
+    "panel-2": "panel-2.png",
+    "panel-3": "panel-3.png",
+    "panel-4": "panel-4.png",
+    "strip": "strip.png"
+  },
+  "cast": "a grandmother with silver curls and round red glasses, a dad in a mustard cardigan, a teenager with teal box braids and big headphones, a toddler in a green dinosaur onesie, and a fluffy corgi with a blue bandana",
+  "style": "warm, bright illustrated comic panel, clean outlines, cosy home, same art style in every panel",
+  "beats": [
+    "arriving at the front door, arms full of covered dishes, the corgi already sniffing the food",
+    "cooking chaos in a small kitchen: steam, flour everywhere, the toddler 'helping', the corgi under everyone's feet",
+    "food coma on the sofa after the meal, everyone slumped, the corgi asleep upside down",
+    "the group photo on the sofa, everyone smiling at the camera except the dad, who is blinking mid-sneeze"
+  ],
+  "models": [
+    "MAI-Image-2.7"
+  ],
+  "usage": [
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 679,
+      "output_tokens": 341,
+      "reasoning_tokens": 125,
+      "seconds": 5.7,
+      "name": "eval-judge"
+    }
+  ],
+  "evaluation": {
+    "score": 95.0,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "four_panels": 1.0,
+      "distinct_panels": 1.0
+    },
+    "judge": {
+      "character_consistency": 5,
+      "pet_consistency": 5,
+      "prop_continuity": 3,
+      "storytelling": 5,
+      "someone_blinks": 5
+    },
+    "verdict": "Frame it: everyone said cheese, and Dad said achoo.",
+    "reasons": {
+      "character_consistency": "The faces, hairstyles, and signature outfits stay recognizable across all four panels.",
+      "pet_consistency": "The same fluffy orange-and-white corgi sports its blue bandana in every panel.",
+      "prop_continuity": "Grandma’s floral apron is easy to track, but the dish and camera are harder to follow.",
+      "storytelling": "The strip moves clearly from doorstep welcome to flour storm, couch crash, and a perfectly mistimed photo.",
+      "someone_blinks": "Dad is the only one caught mid-sneeze in the final photo."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "result": {
+    "scores": {
+      "kitchen_chaos": 5
+    },
+    "reasons": {
+      "kitchen_chaos": "Chatter leads the mix, while sizzling, clinking dishes, and dueling appliances make it feel like a real holiday kitchen."
+    },
+    "verdict": "The blender has the floor, the pressure cooker has notes, and somehow everyone’s still invited back next year."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 333,
+    "output_tokens": 90,
+    "reasoning_tokens": 0,
+    "seconds": 2.85,
+    "name": "eval-judge-gpt-transcribe-hints"
+  }
+}

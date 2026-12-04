@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Potluck Party</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --warm-cream: #fffaf2;
+      --warm-gold: #f4c979;
+      --gold-deep: #d07a1d;
+      --cinnamon: #7a3d1c;
+      --berry: #7c2d3b;
+      --sage: #eaf6ee;
+      --sage-deep: #2e6c46;
+      --ink: #3e2e22;
+      --card: rgba(255,255,255,0.85);
+      --border: #efcf9b;
+      --tag-bg: #f3efe8;
+      --tag-ink: #524536;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #fff7ee 0%, #ffe7be 100%);
+      color: var(--ink);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem 3rem;
+    }
+
+    .header {
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.5rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.1;
+    }
+
+    .nudge {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-left: 5px solid var(--gold-deep);
+      border-radius: 0.8rem;
+      background: #fff2cf;
+      color: #52331b;
+      box-shadow: 0 4px 10px rgba(122, 61, 28, 0.06);
+    }
+
+    .nudge.ok {
+      border-left-color: var(--sage-deep);
+      background: var(--sage);
+      color: #224d33;
+    }
+
+    section {
+      margin-top: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.5rem;
+    }
+
+    .cards {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 8px 22px rgba(122, 61, 28, 0.08);
+    }
+
+    .course {
+      display: inline-block;
+      margin: 0 0 0.65rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #f7ddaa;
+      color: #724910;
+    }
+
+    h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.4rem;
+      line-height: 1.25;
+    }
+
+    .byline {
+      margin: 0 0 0.8rem;
+      color: #5f4724;
+    }
+
+    .tags {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tags li {
+      display: inline-block;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      border: 1px solid #ebd5af;
+      color: var(--tag-ink);
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .empty {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border-radius: 0.8rem;
+      border: 1px dashed #d6b67b;
+      background: rgba(255,255,255,0.7);
+      color: #5b3a25;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding-top: 2rem;
+      }
+
+      .card {
+        padding: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <p class="eyebrow">Potluck party</p>
+      <h1>Who is bringing what?</h1>
+      <div class="nudge ok" role="status" aria-live="polite">Everything looks balanced — bring on the feast!</div>
+    </header>
+
+    <section aria-labelledby="table-heading">
+      <h2 id="table-heading">On the table</h2>
+      <ul class="cards">
+                <li class="card">
+                  <p class="course">main</p>
+                  <h3>Jollof rice</h3>
+                  <p class="byline">Bringing: <strong>Ama</strong></p>
+                  <ul class="tags" aria-label="Dietary tags for Jollof rice">
+                    <li>vegan</li><li>gluten-free</li>
+                  </ul>
+                </li>
+                
+                <li class="card">
+                  <p class="course">main</p>
+                  <h3>Pierogi</h3>
+                  <p class="byline">Bringing: <strong>Ben</strong></p>
+                  <ul class="tags" aria-label="Dietary tags for Pierogi">
+                    <li>vegetarian</li>
+                  </ul>
+                </li>
+                
+                <li class="card">
+                  <p class="course">dessert</p>
+                  <h3>Mooncakes</h3>
+                  <p class="byline">Bringing: <strong>Chen</strong></p>
+                  <ul class="tags" aria-label="Dietary tags for Mooncakes">
+                    <li>vegetarian</li>
+                  </ul>
+                </li>
+                
+                <li class="card">
+                  <p class="course">starter</p>
+                  <h3>Samosas</h3>
+                  <p class="byline">Bringing: <strong>Dev</strong></p>
+                  <ul class="tags" aria-label="Dietary tags for Samosas">
+                    <li>vegan</li>
+                  </ul>
+                </li>
+                </ul>
+    </section>
+  </main>
+</body>
+</html>

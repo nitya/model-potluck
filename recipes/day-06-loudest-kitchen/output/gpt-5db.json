@@ -1,0 +1,9 @@
+{
+  "result": "",
+  "meter": {
+    "model": "gpt-transcribe",
+    "audio_seconds": 14,
+    "seconds": 2.3,
+    "name": "gpt-5db"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "05-leftovers-escape",
+  "title": "The Leftovers Escape",
+  "source": "recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb",
+  "duration": 24,
+  "eyebrow": "DAY 5 · FAL MINIMAX H3",
+  "headline": [
+    "The leftovers",
+    "are making",
+    "a run for it."
+  ],
+  "headlineAccent": 1,
+  "body": "<b>MAI-Image-2.7</b> draws the cast. <b>Fal-MiniMax-H3-Max</b> turns that one picture into an 8-second heist.",
+  "steps": [
+    "Cast sheet",
+    "Reference → video",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    6.8,
+    13.6
+  ],
+  "tabs": [
+    "day-05-leftovers-escape.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb#cell-5",
+      "code": "cast = img.generate(CAST, \"cast\", \"MAI-Image-2.7\", size=(1536, 1024))",
+      "type": [
+        1.2,
+        4.0
+      ]
+    },
+    {
+      "at": 6.8,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb#cell-7",
+      "code": "heist = minimax.run(\"leftovers-heist\", \"reference-to-video\", prompt=PROMPT, reference_image_urls=[as_url(cast)],\n                    prompt_expansion_mode=\"disabled\", seed=2026, duration=8, …)",
+      "type": [
+        7.0,
+        10.6
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.2,
+      "cmd": "run <b>day-05</b> · cast"
+    },
+    {
+      "at": 4.6,
+      "from": "nb:recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb#cell-5/text",
+      "match": "cast:"
+    },
+    {
+      "at": 10.8,
+      "from": "nb:recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb#cell-7/text",
+      "match": "leftovers-heist: 1344"
+    },
+    {
+      "at": 13.6,
+      "from": "nb:recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb#cell-9/text",
+      "match": "SCORE"
+    }
+  ],
+  "results": [
+    {
+      "at": 4.9,
+      "until": 10.9,
+      "kind": "image",
+      "src": "nb:recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb#cell-5/image-0",
+      "w": 760,
+      "vw": 960,
+      "label": "cast.png",
+      "meta": "MAI-Image-2.7 · 1536 × 1024",
+      "chip": "Image 1"
+    },
+    {
+      "at": 11.2,
+      "kind": "sequence",
+      "frames": [
+        {
+          "src": "asset:social/.work/frames/leftovers-heist-1.jpg"
+        },
+        {
+          "src": "asset:social/.work/frames/leftovers-heist-2.jpg"
+        },
+        {
+          "src": "asset:social/.work/frames/leftovers-heist-3.jpg"
+        },
+        {
+          "src": "asset:social/.work/frames/leftovers-heist-4.jpg"
+        }
+      ],
+      "w": 900,
+      "vw": 980,
+      "label": "leftovers-heist.mp4",
+      "meta": "frames · 8 s · audio",
+      "chip": "85.0 / 100",
+      "chipAccent": true
+    },
+    {
+      "at": 14.4,
+      "kind": "quote",
+      "label": "the secret judge",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 600,
+      "text": "Come for the tiny napkin map, stay for the getaway in which the cat sleeps through its entire security shift."
+    }
+  ]
+}

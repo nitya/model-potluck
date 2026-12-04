@@ -1,0 +1,15 @@
+{
+  "result": {
+    "ruling": {
+      "type": "noul",
+      "noul": 0.4459962408699091
+    }
+  },
+  "meter": {
+    "model": "Decision-1.1",
+    "input_tokens": 56,
+    "output_tokens": 1,
+    "seconds": 0.96,
+    "name": "court-hot-dog-0"
+  }
+}

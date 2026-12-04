@@ -1,0 +1,38 @@
+{
+  "rules": "Your flight is cancelled. Get to the family dinner on time if you can, and spend as little as you reasonably can. Arriving after dinner starts counts as missing it.",
+  "scenarios": {
+    "chicago-detroit": {
+      "story": "Your 11:00 Chicago to Detroit flight is cancelled. It's 11:00 now. Dinner at your aunt's in Detroit starts at 18:00.",
+      "dinner": "18:00",
+      "options": {
+        "rebook": {"what": "Next flight with a free seat", "leaves": "16:30", "arrives": "18:45", "cost": 0},
+        "train": {"what": "Train from downtown", "leaves": "12:45", "arrives": "17:50", "cost": 65},
+        "rental": {"what": "One-way rental car, 4.5 hours", "leaves": "11:45", "arrives": "17:15", "cost": 140},
+        "cousin": {"what": "Cousin's carpool after their shift", "leaves": "14:00", "arrives": "19:30", "cost": 0},
+        "video": {"what": "Join by video call and eat noodles at the gate", "leaves": "-", "arrives": "never", "cost": 0}
+      }
+    },
+    "nairobi-mombasa": {
+      "story": "Your 09:00 Nairobi to Mombasa flight is cancelled. It's 09:00 now. The family beach dinner starts at 19:00.",
+      "dinner": "19:00",
+      "options": {
+        "rebook": {"what": "Same airline, 13:00 flight", "leaves": "13:00", "arrives": "14:00", "cost": 0},
+        "train": {"what": "Express train", "leaves": "15:00", "arrives": "20:00", "cost": 15},
+        "bus": {"what": "Coach", "leaves": "10:00", "arrives": "18:30", "cost": 12},
+        "rental": {"what": "Car with driver", "leaves": "09:45", "arrives": "17:30", "cost": 160},
+        "video": {"what": "Join by video call", "leaves": "-", "arrives": "never", "cost": 0}
+      }
+    },
+    "auckland-wellington": {
+      "story": "It's a December summer heatwave. Your 09:30 Auckland to Wellington flight is cancelled; the next free seat is tomorrow. It's 09:30. The family barbecue starts at 19:00.",
+      "dinner": "19:00",
+      "options": {
+        "rebook": {"what": "Tomorrow's 08:00 flight", "leaves": "08:00 (tomorrow)", "arrives": "09:05 (tomorrow)", "cost": 0},
+        "bus": {"what": "Intercity bus", "leaves": "10:30", "arrives": "21:30", "cost": 40},
+        "rental": {"what": "One-way rental car, 8 hours", "leaves": "10:00", "arrives": "18:30", "cost": 180},
+        "cousin": {"what": "Cousin driving down with a chilly bin of pavlova (fuel share)", "leaves": "10:15", "arrives": "18:45", "cost": 30},
+        "video": {"what": "Join by video call", "leaves": "-", "arrives": "never", "cost": 0}
+      }
+    }
+  }
+}

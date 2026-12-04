@@ -1,0 +1,91 @@
+{
+  "title": "Grandma’s Holiday Lentil Soup",
+  "servings": null,
+  "ingredients": [
+    {
+      "item": "olive oil",
+      "amount": 1,
+      "unit": "glug",
+      "grandma_said": "a glug of olive oil",
+      "vague": true
+    },
+    {
+      "item": "large onion",
+      "amount": 1,
+      "unit": "whole",
+      "grandma_said": "1 large onion",
+      "vague": false
+    },
+    {
+      "item": "garlic",
+      "amount": 4,
+      "unit": "cloves",
+      "grandma_said": "4 cloves of garlic",
+      "vague": false
+    },
+    {
+      "item": "carrots",
+      "amount": 2,
+      "unit": "whole",
+      "grandma_said": "2 carrots",
+      "vague": false
+    },
+    {
+      "item": "cumin",
+      "amount": 1,
+      "unit": "teaspoon",
+      "grandma_said": "a cozy pinch of spices",
+      "vague": true
+    },
+    {
+      "item": "turmeric",
+      "amount": 0.5,
+      "unit": "teaspoon",
+      "grandma_said": "a cozy pinch of spices",
+      "vague": true
+    },
+    {
+      "item": "red lentils",
+      "amount": 2,
+      "unit": "cups",
+      "grandma_said": "2 cups of red lentils",
+      "vague": false
+    },
+    {
+      "item": "crushed tomatoes",
+      "amount": 1,
+      "unit": "can",
+      "grandma_said": "1 can of crushed tomatoes, about 400 grams",
+      "vague": false
+    },
+    {
+      "item": "vegetable stock",
+      "amount": 6,
+      "unit": "cups",
+      "grandma_said": "enough stock to cover with a little extra",
+      "vague": true
+    },
+    {
+      "item": "lemon",
+      "amount": 0.5,
+      "unit": "whole",
+      "grandma_said": "a squeeze of lemon",
+      "vague": true
+    },
+    {
+      "item": "salt",
+      "amount": null,
+      "unit": "to taste",
+      "grandma_said": "salt until it tastes like a hug",
+      "vague": true
+    }
+  ],
+  "steps": [
+    "Heat a glug of olive oil in a pot. Add the chopped onion and cook for about 8 minutes, until it looks glossy and smells sweet.",
+    "Add the chopped garlic and carrots, then stir in the cumin and turmeric.",
+    "Add the red lentils, the can of crushed tomatoes (about 400 grams), and the vegetable stock.",
+    "Simmer for about 25 minutes, until the lentils are soft and melt into the soup rather than tasting firm or chalky. The soup should be thick and a little silky.",
+    "Squeeze in the juice of half a lemon and add salt to taste."
+  ],
+  "grandma_tip": "Taste as you go, and don’t rush it. Give the soup time to turn silky, then add just enough lemon and salt to make it taste like a warm hug."
+}

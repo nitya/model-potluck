@@ -1,0 +1,21 @@
+{
+  "result": {
+    "scores": {
+      "grounded": 3,
+      "home_cook_would_agree": 4
+    },
+    "reasons": {
+      "grounded": "Most details match the sources, but Grandma’s parcels are steamed, not boiled, the tamale source specifies a husk, and the empanada source never says its pastry is flaky.",
+      "home_cook_would_agree": "The comparisons feel warm and respectful, and most cousins are easy to recognize, but Grandma would notice the switch from steaming to boiling."
+    },
+    "verdict": "These cousins are welcome at the family table—just let Grandma run the steamer."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 1945,
+    "output_tokens": 148,
+    "reasoning_tokens": 0,
+    "seconds": 2.94,
+    "name": "eval-judge"
+  }
+}

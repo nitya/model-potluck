@@ -1,0 +1,15 @@
+{
+  "result": {
+    "ruling": {
+      "type": "noul",
+      "noul": 0.9129009258218219
+    }
+  },
+  "meter": {
+    "model": "Decision-1.1",
+    "input_tokens": 57,
+    "output_tokens": 1,
+    "seconds": 0.83,
+    "name": "court-dumpling-ravioli-0"
+  }
+}

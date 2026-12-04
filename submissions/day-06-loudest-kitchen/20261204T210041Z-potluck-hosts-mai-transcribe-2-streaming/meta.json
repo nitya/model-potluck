@@ -1,0 +1,187 @@
+{
+  "submission_id": "day-06-loudest-kitchen--20261204T210041Z--potluck-hosts-mai-transcribe-2-streaming",
+  "challenge_id": "day-06-loudest-kitchen",
+  "submitter": "potluck-hosts-mai-transcribe-2-streaming",
+  "created_utc": "20261204T210041Z",
+  "files": {
+    "transcripts": "transcripts.json",
+    "loudest-kitchen": "loudest-kitchen.wav"
+  },
+  "model": "MAI-Transcribe-2-Streaming",
+  "noise": {
+    "blender": 1.0,
+    "pressure_cooker": 0.6,
+    "sizzle": 0.8,
+    "dishes": 0.5
+  },
+  "ladder_db": [
+    20,
+    10,
+    5,
+    0,
+    -5,
+    -10
+  ],
+  "latency_s": 0.44,
+  "usage": [
+    {
+      "model": "gpt-realtime-2.1",
+      "input_tokens": 84,
+      "output_tokens": 348,
+      "audio_tokens": 260,
+      "audio_seconds": 13.5,
+      "seconds": 4.43,
+      "name": "voice-recipe"
+    },
+    {
+      "model": "gpt-realtime-2.1",
+      "input_tokens": 50,
+      "output_tokens": 127,
+      "audio_tokens": 84,
+      "audio_seconds": 4.7,
+      "seconds": 3.28,
+      "name": "voice-chatter-0"
+    },
+    {
+      "model": "gpt-realtime-2.1",
+      "input_tokens": 49,
+      "output_tokens": 125,
+      "audio_tokens": 87,
+      "audio_seconds": 4.8,
+      "seconds": 2.48,
+      "name": "voice-chatter-1"
+    },
+    {
+      "model": "MAI-Transcribe-2-Streaming",
+      "audio_seconds": 13.5,
+      "seconds": 15.31,
+      "name": "mai+20db"
+    },
+    {
+      "model": "gpt-transcribe",
+      "audio_seconds": 14,
+      "seconds": 1.95,
+      "name": "gpt+20db"
+    },
+    {
+      "model": "MAI-Transcribe-2-Streaming",
+      "audio_seconds": 13.5,
+      "seconds": 15.39,
+      "name": "mai+10db"
+    },
+    {
+      "model": "gpt-transcribe",
+      "audio_seconds": 14,
+      "seconds": 3.03,
+      "name": "gpt+10db"
+    },
+    {
+      "model": "MAI-Transcribe-2-Streaming",
+      "audio_seconds": 13.5,
+      "seconds": 15.32,
+      "name": "mai+5db"
+    },
+    {
+      "model": "gpt-transcribe",
+      "audio_seconds": 14,
+      "seconds": 2.05,
+      "name": "gpt+5db"
+    },
+    {
+      "model": "MAI-Transcribe-2-Streaming",
+      "audio_seconds": 13.5,
+      "seconds": 15.25,
+      "name": "mai+0db"
+    },
+    {
+      "model": "gpt-transcribe",
+      "audio_seconds": 14,
+      "seconds": 2.44,
+      "name": "gpt+0db"
+    },
+    {
+      "model": "MAI-Transcribe-2-Streaming",
+      "audio_seconds": 13.5,
+      "seconds": 15.38,
+      "name": "mai-5db"
+    },
+    {
+      "model": "gpt-transcribe",
+      "audio_seconds": 14,
+      "seconds": 2.3,
+      "name": "gpt-5db"
+    },
+    {
+      "model": "MAI-Transcribe-2-Streaming",
+      "audio_seconds": 13.5,
+      "seconds": 15.4,
+      "name": "mai-10db"
+    },
+    {
+      "model": "gpt-transcribe",
+      "audio_seconds": 14,
+      "seconds": 2.17,
+      "name": "gpt-10db"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 347,
+      "output_tokens": 99,
+      "reasoning_tokens": 0,
+      "seconds": 2.53,
+      "name": "eval-judge-mai-transcribe-2-streaming"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 333,
+      "output_tokens": 90,
+      "reasoning_tokens": 0,
+      "seconds": 2.85,
+      "name": "eval-judge-gpt-transcribe-hints"
+    }
+  ],
+  "evaluation": {
+    "score": 65.0,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "word_accuracy": 0.672,
+      "dish_name_accuracy": 0.694,
+      "loudest_kitchen_that_passed": 0.5
+    },
+    "judge": {
+      "kitchen_chaos": 5
+    },
+    "ladder": {
+      "20.0": {
+        "wer": 0.0,
+        "dishes": 1.0
+      },
+      "10.0": {
+        "wer": 0.0,
+        "dishes": 1.0
+      },
+      "5.0": {
+        "wer": 0.0,
+        "dishes": 1.0
+      },
+      "0.0": {
+        "wer": 0.161,
+        "dishes": 0.83
+      },
+      "-5.0": {
+        "wer": 0.806,
+        "dishes": 0.33
+      },
+      "-10.0": {
+        "wer": 1.032,
+        "dishes": 0.0
+      }
+    },
+    "loudest_passed_db": 5.0,
+    "verdict": "Forty family holidays in, I can confirm: if you can hear the blender but still follow two conversations, dinner is right on schedule.",
+    "reasons": {
+      "kitchen_chaos": "Chatter leads the mix, with blender bursts, cooker hiss, sizzle, and dish clatter making it feel like a real holiday kitchen."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "result": {
+    "scores": {
+      "intentional_ugliness": 5,
+      "knit_realism": 5,
+      "pun_quality": 4,
+      "prompt_adherence": 5,
+      "inclusive": 5
+    },
+    "reasons": {
+      "intentional_ugliness": "Clashing neon, competing motifs, and fringe that refuses to be the quiet part.",
+      "knit_realism": "Visible yarn loops, chunky cables, and a convincing ribbed collar and hem.",
+      "pun_quality": "Bold and instantly readable; more charming seasonal slogan than punchline.",
+      "prompt_adherence": "Exact chest text, every requested motif, and a wooden table already crowded with food.",
+      "inclusive": "A shared table celebrates several food traditions without religious imagery."
+    },
+    "verdict": "The llama wore a party hat, so the rest of us were clearly underdressed."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 890,
+    "output_tokens": 201,
+    "reasoning_tokens": 0,
+    "seconds": 5.59,
+    "name": "eval-judge-final"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "result": {
+    "pick": {
+      "type": "choice",
+      "choice": "rebook",
+      "confidence": 0.9265183674561639,
+      "probabilities": {
+        "bus": 0.04931823712696674,
+        "rebook": 0.9412146939649311,
+        "rental": 0.0016447503282525334,
+        "train": 0.0012731336041118446,
+        "video": 0.006549184975737716
+      }
+    }
+  },
+  "meter": {
+    "model": "Decision-1.1",
+    "input_tokens": 226,
+    "output_tokens": 1,
+    "seconds": 0.8,
+    "name": "decide-nairobi-mombasa"
+  }
+}

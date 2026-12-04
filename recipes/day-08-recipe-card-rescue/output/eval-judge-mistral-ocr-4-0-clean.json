@@ -1,0 +1,19 @@
+{
+  "result": {
+    "scores": {
+      "would_cook_from_it": 4
+    },
+    "reasons": {
+      "would_cook_from_it": "Quantities and timings are clear; the main guess is whether to turn off the heat after adding the peas for the covered rest."
+    },
+    "verdict": "The most reliable measurement on this card is one extra friend per pot of rice."
+  },
+  "meter": {
+    "model": "gpt-6.2-astra",
+    "input_tokens": 293,
+    "output_tokens": 84,
+    "reasoning_tokens": 0,
+    "seconds": 3.67,
+    "name": "eval-judge-mistral-ocr-4-0-clean"
+  }
+}

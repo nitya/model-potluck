@@ -1,0 +1,61 @@
+{
+  "submission_id": "day-04-animal-dance--20261204T203806Z--potluck-hosts",
+  "challenge_id": "day-04-animal-dance",
+  "submitter": "potluck-hosts",
+  "created_utc": "20261204T203806Z",
+  "files": {
+    "final": "final.mp4",
+    "draft": "draft.mp4",
+    "frames": "frames.png"
+  },
+  "animal": "a chubby capybara wearing a tiny striped apron",
+  "dance": "a side-to-side shuffle, then a spin, then both arms waving overhead",
+  "setting": "a crowded, warmly lit kitchen at a dumpling-folding party, trays of dumplings on the counter, friends clapping along",
+  "prompt": "a chubby capybara wearing a tiny striped apron dances a side-to-side shuffle, then a spin, then both arms waving overhead in a crowded, warmly lit kitchen at a dumpling-folding party, trays of dumplings on the counter, friends clapping along. Comedic, joyful, smooth motion. Audio: upbeat hand-claps, laughter, a sizzling pan.",
+  "models": [
+    "Fal-LTX-2.5-Fast",
+    "Fal-LTX-2.5-Pro"
+  ],
+  "draft_score": 93.8,
+  "usage": [
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 887,
+      "output_tokens": 193,
+      "reasoning_tokens": 0,
+      "seconds": 4.29,
+      "name": "eval-judge-draft"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 887,
+      "output_tokens": 191,
+      "reasoning_tokens": 0,
+      "seconds": 4.67,
+      "name": "eval-judge-final"
+    }
+  ],
+  "evaluation": {
+    "score": 87.5,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "length_ok": 1.0,
+      "has_audio": 1.0,
+      "hd": 1.0
+    },
+    "judge": {
+      "subject_identity": 5,
+      "dance_recognizable": 3,
+      "funny_physics": 5,
+      "setting_match": 5
+    },
+    "verdict": "The dumplings came for the folding party and stayed for the capybara’s encore.",
+    "reasons": {
+      "subject_identity": "The same brown capybara and tiny striped apron stay consistent across all six frames.",
+      "dance_recognizable": "The footwork hints at a shuffle and both paws go up for the finale, but a full spin is hard to see.",
+      "funny_physics": "The upright bounce and big two-paw cheer are delightfully goofy without looking distorted.",
+      "setting_match": "Warm kitchen lighting, trays of dumplings, and a crowd of clapping friends nail the party setting."
+    }
+  }
+}

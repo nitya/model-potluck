@@ -1,0 +1,15 @@
+{
+  "result": {
+    "ruling": {
+      "type": "noul",
+      "noul": 0.07975763319463997
+    }
+  },
+  "meter": {
+    "model": "Decision-1.1",
+    "input_tokens": 55,
+    "output_tokens": 1,
+    "seconds": 0.81,
+    "name": "court-taco-0"
+  }
+}

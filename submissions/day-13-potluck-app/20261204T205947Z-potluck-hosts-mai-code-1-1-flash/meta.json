@@ -1,0 +1,79 @@
+{
+  "submission_id": "day-13-potluck-app--20261204T205947Z--potluck-hosts-mai-code-1-1-flash",
+  "challenge_id": "day-13-potluck-app",
+  "submitter": "potluck-hosts-mai-code-1-1-flash",
+  "created_utc": "20261204T205947Z",
+  "files": {
+    "potluck_app": "potluck-app.py",
+    "page": "page.html",
+    "screenshot": "screenshot.png"
+  },
+  "model": "MAI-Code-1.1-Flash",
+  "prompt": "Implement this spec. Reply with ONLY the complete contents of potluck_app.py in one ```python block. Make render_html() warm, festive and accessible.\n\n# The Potluck App: public spec\n\nWrite **one Python file**, `potluck_app.py`, using only the standard library.\n\n```python\nclass DuplicateDish(Exception): ...\n\nclass Potluck:\n    def add(self, guest: str, dish: str, tags: list[str], course: str) -> None:\n        \"\"\"course is one of \"starter\", \"main\", \"side\", \"dessert\", \"drink\".\n        Raise DuplicateDish if the same dish is already coming (ignore case and extra spaces).\"\"\"\n    def dishes(self) -> list[dict]:          # [{\"guest\", \"dish\", \"tags\", \"course\"}] in the order added\n    def dishes_for(self, diet: str, include_stricter: bool = False) -> list[dict]:\n        \"\"\"Dishes tagged with `diet`. With include_stricter=True, \"vegan\" dishes also count as \"vegetarian\".\"\"\"\n    def who_brings(self, dish: str) -> str | None:\n    def nudge(self) -> str | None:\n        \"\"\"A friendly one-line nudge when something is missing: no dessert yet, or nothing but dessert (no main).\n        Return None when the table is balanced.\"\"\"\n    def render_html(self) -> str:\n        \"\"\"A complete, accessible HTML page: who brings what, dietary tags, and the nudge.\"\"\"\n```\n\nHidden tests check the behavior above; a screenshot judge scores the page. Keep it small and friendly.\n",
+  "usage": [
+    {
+      "model": "MAI-Code-1.1-Flash",
+      "input_tokens": 339,
+      "output_tokens": 14177,
+      "reasoning_tokens": 11840,
+      "seconds": 41.71,
+      "name": "app-MAI-Code-1.1-Flash"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 339,
+      "output_tokens": 1910,
+      "reasoning_tokens": 67,
+      "seconds": 12.11,
+      "name": "app-gpt-6.2-sol"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 3430,
+      "output_tokens": 137,
+      "reasoning_tokens": 0,
+      "seconds": 4.25,
+      "name": "eval-judge-MAI-Code-1.1-Flash"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 3738,
+      "output_tokens": 150,
+      "reasoning_tokens": 0,
+      "seconds": 4.21,
+      "name": "eval-judge-gpt-6.2-sol"
+    }
+  ],
+  "evaluation": {
+    "score": 94.2,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "hidden_tests_pass": 1.0,
+      "accessible": 0.833
+    },
+    "judge": {
+      "usability": 5,
+      "readable_code": 4
+    },
+    "tests": {
+      "passed": 8,
+      "total": 8,
+      "failed": 0,
+      "log": "\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                                 [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m8 passed\u001b[0m\u001b[32m in 0.01s\u001b[0m\u001b[0m\n"
+    },
+    "a11y": {
+      "lang attribute": true,
+      "page title": true,
+      "a heading": true,
+      "table or list semantics": true,
+      "table headers or labels": false,
+      "no images without alt": true
+    },
+    "verdict": "Finally, a potluck where the only mystery is who gets the last samosa.",
+    "reasons": {
+      "usability": "Bold dish names, clear guest bylines, and distinct dietary badges make the cards easy to scan, and the friendly status banner is right at the top.",
+      "readable_code": "Descriptive helpers and straightforward loops make the logic easy to follow, but repeated dish-copying code and a long inline HTML/CSS template add bulk."
+    }
+  }
+}

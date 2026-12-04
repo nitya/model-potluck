@@ -1,0 +1,21 @@
+{
+  "result": {
+    "turns": [
+      {
+        "user": "Read this aloud, a little stressed: Who keeps opening the oven? It was almost done!",
+        "reply": "Who keeps opening the oven? It was almost done!",
+        "audio": "voice-chatter-1-0.wav"
+      }
+    ],
+    "audio": "voice-chatter-1.wav"
+  },
+  "meter": {
+    "model": "gpt-realtime-2.1",
+    "input_tokens": 49,
+    "output_tokens": 125,
+    "audio_tokens": 87,
+    "audio_seconds": 4.8,
+    "seconds": 2.48,
+    "name": "voice-chatter-1"
+  }
+}

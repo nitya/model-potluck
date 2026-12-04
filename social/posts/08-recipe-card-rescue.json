@@ -1,0 +1,101 @@
+{
+  "id": "08-recipe-card-rescue",
+  "title": "Stained Recipe Card Rescue",
+  "source": "recipes/day-08-recipe-card-rescue/day-08-recipe-card-rescue.ipynb",
+  "duration": 22,
+  "eyebrow": "DAY 8 · MISTRAL OCR vs GPT-6.2 SOL",
+  "headline": [
+    "Gravy.",
+    "Coffee rings.",
+    "Read it anyway."
+  ],
+  "headlineAccent": 2,
+  "body": "Three cards, from clean to <b>disaster</b>. <b>Mistral OCR</b> vs <b>GPT-6.2 Sol</b> vision. Did anyone lose the ½ tsp?",
+  "steps": [
+    "Stain the cards",
+    "Read them",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    6.6,
+    12.6
+  ],
+  "tabs": [
+    "day-08-recipe-card-rescue.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-08-recipe-card-rescue/day-08-recipe-card-rescue.ipynb#cell-5",
+      "code": "cards = {lvl: draw_card(CARD, …, lvl) for lvl in LEVELS}",
+      "type": [
+        1.2,
+        4.0
+      ]
+    },
+    {
+      "at": 6.6,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-08-recipe-card-rescue/day-08-recipe-card-rescue.ipynb#cell-7",
+      "code": "for lvl, path in cards.items():\n    reads[(\"mistral-ocr-4-0\", lvl)] = k.ocr(\"mistral-ocr-4-0\", path, …)\n    reads[(\"gpt-6.2-sol\", lvl)] = k.chat(\"gpt-6.2-sol\", ASK, …)",
+      "type": [
+        6.8,
+        9.8
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.2,
+      "cmd": "run <b>day-08</b> · stain cards"
+    },
+    {
+      "at": 10.0,
+      "from": "nb:recipes/day-08-recipe-card-rescue/day-08-recipe-card-rescue.ipynb#cell-9/text",
+      "match": "disaster"
+    },
+    {
+      "at": 12.6,
+      "from": "nb:recipes/day-08-recipe-card-rescue/day-08-recipe-card-rescue.ipynb#cell-9/text",
+      "match": "Best rescue"
+    }
+  ],
+  "results": [
+    {
+      "at": 4.5,
+      "until": 10.1,
+      "kind": "image",
+      "src": "nb:recipes/day-08-recipe-card-rescue/day-08-recipe-card-rescue.ipynb#cell-5/image-0",
+      "w": 900,
+      "vw": 980,
+      "label": "cards.jpg",
+      "meta": "clean · gravy · disaster",
+      "chip": "Tía Rosa"
+    },
+    {
+      "at": 10.3,
+      "until": 14.6,
+      "kind": "lines",
+      "max": 4,
+      "w": 820,
+      "vw": 960,
+      "title": "score · OCR vs vision",
+      "text": "card       Mistral OCR   GPT-6.2 Sol\nclean      97.5 · 2.4 s  97.5 · 4.5 s\ngravy      97.5 · 2.5 s  97.4 · 4.5 s\ndisaster   93.0 · lost ½ tsp  97.5 · 5.1 s"
+    },
+    {
+      "at": 14.8,
+      "kind": "quote",
+      "label": "the secret judge · 97.5 / 100",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 620,
+      "text": "“Always make double” is the kind of kitchen math that counts the friend who hasn’t been invited yet."
+    }
+  ]
+}

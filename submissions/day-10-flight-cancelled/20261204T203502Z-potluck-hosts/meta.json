@@ -1,0 +1,80 @@
+{
+  "submission_id": "day-10-flight-cancelled--20261204T203502Z--potluck-hosts",
+  "challenge_id": "day-10-flight-cancelled",
+  "submitter": "potluck-hosts",
+  "created_utc": "20261204T203502Z",
+  "files": {
+    "plans": "plans.md"
+  },
+  "picks": {
+    "chicago-detroit": "train",
+    "nairobi-mombasa": "rebook",
+    "auckland-wellington": "cousin"
+  },
+  "escalated": [],
+  "threshold": 0.75,
+  "models": [
+    "Decision-1.1",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+  ],
+  "usage": [
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 250,
+      "output_tokens": 1,
+      "seconds": 0.83,
+      "name": "decide-chicago-detroit"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 226,
+      "output_tokens": 1,
+      "seconds": 0.8,
+      "name": "decide-nairobi-mombasa"
+    },
+    {
+      "model": "Decision-1.1",
+      "input_tokens": 266,
+      "output_tokens": 1,
+      "seconds": 0.81,
+      "name": "decide-auckland-wellington"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 338,
+      "output_tokens": 263,
+      "reasoning_tokens": 0,
+      "seconds": 4.05,
+      "name": "plans"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 1153,
+      "output_tokens": 125,
+      "reasoning_tokens": 0,
+      "seconds": 3.33,
+      "name": "eval-judge"
+    }
+  ],
+  "evaluation": {
+    "score": 95.0,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "picked_best": 1.0,
+      "on_time": 1.0,
+      "escalation_budget": 1.0
+    },
+    "judge": {
+      "plan_clear": 4,
+      "plan_funny": 5
+    },
+    "misses": {},
+    "verdict": "The flights may be grounded, but the family group chat is cleared for takeoff.",
+    "reasons": {
+      "plan_clear": "The times and costs match the options, but the Chicago and Wellington plans leave only 10–15 minutes to get from arrival to dinner.",
+      "plan_funny": "The texts are warm and personal, and the rolls and VIP pavlova make for playful family updates."
+    }
+  }
+}

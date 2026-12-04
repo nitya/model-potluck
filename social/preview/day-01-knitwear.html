@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>#ModelPotluck · Day 1 reference</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--rice:#FFF6E9;--masa:#FBE6C8;--ink:#2A1A2E;--chili:#C8362B;--saffron:#FFC145;--cardamom:#1F9E8C;--pandan:#13786A;--ube:#6E3FA8;--pom:#D2245B;--mint:#9EE6DA}
+*{box-sizing:border-box}body{margin:0;background:var(--rice) radial-gradient(circle at 10% 10%,#FFC14533 0 6px,transparent 7px) 0 0/48px 48px;color:var(--ink);font:16px/1.5 Nunito,sans-serif}
+h1,h2,h3{font-family:Fredoka,sans-serif;margin:.2em 0}.wrap{max-width:1100px;margin:auto;padding:24px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin:22px 0}
+.pill{display:inline-block;background:var(--saffron);border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-weight:800;font-size:13px;margin:2px}
+.pill.alt{background:var(--mint)}.pill.ube{background:var(--ube);color:#fff}
+.step{font-family:Fredoka;color:var(--chili);letter-spacing:.08em;font-size:14px}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+.wwh div{background:var(--masa);border-radius:16px;padding:12px;border:2px solid var(--ink)}.wwh b{font-family:Fredoka;color:var(--ube)}
+code,.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.prompt{background:var(--ink);color:var(--mint);border-radius:14px;padding:14px;white-space:pre-wrap}
+.cmp{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--ink);aspect-ratio:1}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cmp .top{clip-path:inset(0 50% 0 0)}
+.cmp input{position:absolute;bottom:10px;left:5%;width:90%}.cmp .lbl{position:absolute;top:10px;background:#fffd;border:2px solid var(--ink);border-radius:99px;padding:2px 10px;font-weight:800;font-size:12px}
+.bar{height:14px;background:var(--masa);border-radius:9px;border:2px solid var(--ink);overflow:hidden}.bar i{display:block;height:100%;background:var(--cardamom);transition:width 1s}
+.row{display:grid;grid-template-columns:170px 1fr 40px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.score{font:700 64px Fredoka;color:var(--chili);line-height:1}.verdict{font-style:italic;background:var(--masa);border-left:6px solid var(--pom);padding:10px 14px;border-radius:10px}
+/* phone */
+.stage{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:320px;aspect-ratio:9/16;border:4px solid var(--ink);border-radius:30px;overflow:hidden;position:relative;background:var(--rice);box-shadow:8px 8px 0 var(--ink);flex:none}
+.scene{position:absolute;inset:0;padding:22px 18px;display:flex;flex-direction:column;opacity:0;transition:opacity .4s}
+.scene.on{opacity:1}.eyebrow{font:700 11px Fredoka;letter-spacing:.12em;color:var(--chili)}
+.big{font:700 30px/1.1 Fredoka;margin:10px 0}.pop{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.shot{border:3px solid var(--ink);border-radius:16px;width:100%;box-shadow:5px 5px 0 var(--ink)}
+.tag{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:700 10px Fredoka;letter-spacing:.1em;opacity:.7}
+.term{background:var(--ink);color:var(--mint);border-radius:14px;padding:12px;font:12px/1.5 "JetBrains Mono";min-height:150px;white-space:pre-wrap}
+.term .c{color:var(--saffron)}
+.prog{position:absolute;top:8px;left:12px;right:12px;display:flex;gap:4px;z-index:3}.prog span{flex:1;height:4px;border-radius:3px;background:#2A1A2E33;overflow:hidden}.prog span i{display:block;height:100%;width:0;background:var(--ink)}
+.cta{background:var(--chili);color:#fff}.cta .eyebrow{color:var(--saffron)}
+.stickers span{display:inline-block;background:var(--saffron);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:6px 10px;margin:4px 0;font-weight:800;font-size:13px}
+.ctl button{font:700 14px Fredoka;background:var(--saffron);border:2px solid var(--ink);border-radius:12px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;margin:4px 4px 0 0}
+.beats li{margin:6px 0;cursor:pointer;padding:4px 8px;border-radius:8px}.beats li.on{background:var(--masa);font-weight:800}
+.copy{position:relative}.copy button{position:absolute;top:10px;right:10px}
+</style></head><body><div class="wrap">
+
+<p><span class="pill ube">#ModelPotluck</span><span class="pill">Day 1 of 12</span><span class="pill alt">Reference build · real outputs</span></p>
+<h1 style="font-size:44px">🧶 The Knitwear Nobody Asked For</h1>
+<p style="font-size:18px;max-width:760px">One challenge, end to end: <b>the brief</b> people get → <b>the outcome</b> our starter recipe produced (live, today) → <b>the social video</b> we'd post to get people playing.</p>
+
+<!-- 1 CHALLENGE -->
+<div class="card"><div class="step">① THE CHALLENGE</div>
+<h2>Design the most gloriously chaotic family-gathering sweater.</h2>
+<p>It <b>must</b> have a knitted food pun on it (“DUMPLING SEASON”, “I'M JUST HERE FOR THE JOLLOF”). Misspell the pun and the secret judge disqualifies you. 🧵</p>
+<p><span class="pill">🤖 MAI-Image-2.7-Flash → MAI-Image-2.7</span><span class="pill alt">challenges/day-01-knitwear</span></p>
+<div class="grid g3 wwh"><div><b>WHAT</b><br>Legible text <i>inside</i> an image</div><div><b>HOW</b><br>Draft cheap with Flash, re-render the winner with 2.7</div><div><b>WHEN</b><br>Flash for volume; 2.7 when spelling & detail matter</div></div>
+<h3 style="margin-top:16px">🕵️ Judged on (weights stay secret)</h3>
+<p><code>pun_spelled</code> (OCR gate) · <code>intentional_ugliness</code> · <code>knit_realism</code> · <code>pun_quality</code> · <code>prompt_adherence</code> · <code>inclusive</code></p>
+</div>
+
+<!-- 2 OUTCOME -->
+<div class="card"><div class="step">② THE OUTCOME · our starter recipe, run live</div>
+<div class="grid g2">
+ <div>
+  <div class="cmp" id="cmp"><img src="../../recipes/day-01-knitwear/output/sweater-final.png" alt="Final sweater"><img class="top" id="topimg" src="../../recipes/day-01-knitwear/output/sweater-draft-flash.png" alt="Flash draft sweater">
+  <span class="lbl" style="left:10px">⚡ Flash draft · 17.4 s</span><span class="lbl" style="right:10px">✨ 2.7 final · 32.8 s</span>
+  <input type="range" min="0" max="100" value="50" oninput="topimg.style.clipPath=`inset(0 ${100-this.value}% 0 0)`"></div>
+  <p class="mono" style="opacity:.7">Drag to compare. Same prompt, two models. Both spelled the pun right; 2.7 added extra detail (and a bonus “JOLLOF” label).</p>
+ </div>
+ <div>
+  <div style="display:flex;gap:16px;align-items:end"><div class="score" id="sc">0</div><div><b style="font-size:20px">/ 100 · PASS ✅</b><br><span class="mono">MAI-Image-2.7 final</span></div></div>
+  <div style="margin:12px 0" id="bars"></div>
+  <p class="mono">OCR read: “DUMPLING SEASON JOLLOF” → pun_spelled ✔</p>
+  <div class="verdict">“The llama wore a party hat, so the rest of us were clearly underdressed.”<br><small>— the secret judge (GPT-6.2 Sol, playing a deadpan fashion critic)</small></div>
+  <details style="margin-top:12px"><summary><b>Prompt used</b></summary><div class="prompt">A gloriously chaotic, intentionally ugly knitted family-gathering sweater laid flat on a wooden potluck table. Clashing neon yarn, too many motifs: dumplings, a pot of jollof, tamales, pierogi, mochi, a llama in a party hat, pom-poms and fringe. Big knitted letters across the chest read exactly "DUMPLING SEASON". Photo-real yarn texture, visible stitches.</div></details>
+  <p class="mono" style="margin-top:10px">💾 saved as <b>day-01-knitwear--20261204T203551Z--potluck-hosts</b><br>submissions/day-01-knitwear/20261204T202522Z-potluck-hosts/ (sweater.png, draft.png, meta.json)</p>
+ </div>
+</div></div>
+
+<!-- 3 SOCIAL -->
+<div class="card"><div class="step">③ THE SOCIAL VIDEO · 9:16, ~24 s storyboard</div>
+<div class="stage">
+ <div class="phone" id="phone">
+  <div class="prog" id="prog"></div>
+  <div class="scene" data-d="3500"><div class="eyebrow">#MODELPOTLUCK · DAY 1</div><div class="big pop" style="margin-top:60px">Rate my sweater<br>1–10.</div><div class="big pop" style="color:var(--chili);animation-delay:.6s">Be honest. 🧶</div><div style="font-size:70px;text-align:center;margin-top:30px" class="pop">🙈</div></div>
+  <div class="scene" data-d="4500"><div class="eyebrow">THE BRIEF</div><div class="big" style="font-size:22px">Chaotic sweater.<br>One knitted food pun.<br><span style="color:var(--chili)">Typos = disqualified.</span></div><div class="term" id="term"></div></div>
+  <div class="scene" data-d="3500"><div class="eyebrow">DRAFT · MAI-IMAGE-2.7-FLASH · 17 s</div><img class="shot pop" style="margin-top:16px" src="../../recipes/day-01-knitwear/output/sweater-draft-flash.png" alt=""><div class="big" style="font-size:20px;margin-top:14px">Fast draft. Pun spelled ✔</div></div>
+  <div class="scene" data-d="3500"><div class="eyebrow">FINAL · MAI-IMAGE-2.7 · 33 s</div><img class="shot pop" style="margin-top:16px" src="../../recipes/day-01-knitwear/output/sweater-final.png" alt=""><div class="big" style="font-size:20px;margin-top:14px">More pom-poms. More llama.<br>More everything.</div></div>
+  <div class="scene" data-d="4500"><div class="eyebrow">🕵️ THE SECRET JUDGE SAYS</div><div class="score pop" style="text-align:center;margin-top:40px;font-size:88px">96<span style="font-size:30px">/100</span></div><div class="verdict pop" style="animation-delay:.5s;font-size:15px;margin-top:20px">“The sweater has been asked to host next year.”</div><div class="stickers" style="margin-top:14px"><span>ugliness 5/5</span> <span>knit realism 5/5</span> <span>pun 4/5</span></div></div>
+  <div class="scene cta" data-d="5500"><div class="eyebrow">YOUR TURN 🍲</div><div class="big pop">Beat 96.</div><div style="font-size:16px;font-weight:700">Knit a pun that out-uglies ours.</div>
+   <div class="stickers" style="margin-top:14px"><span>🏆 Top 3 → Hall of Fame Friday</span><br><span>📺 Featured on Model Mondays</span><br><span>🧱 Fool the OCR → “Stumped the Model” badge</span></div>
+   <div style="position:relative;margin:12px auto 0;width:130px"><img class="shot pop" style="animation-delay:.4s;transform:rotate(-4deg)" src="../../recipes/day-01-knitwear/output/sweater-final.png" alt=""><span class="pop" style="position:absolute;top:-10px;right:-22px;background:var(--saffron);color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:50px;height:50px;display:grid;place-items:center;font:700 18px Fredoka;animation-delay:.8s">96</span></div>
+   <div style="margin-top:auto;margin-bottom:34px;font:700 13px Fredoka">No Azure? Drop a pun in our GitHub issue. We knit it &amp; score it for you.</div></div>
+  <div class="tag" id="foot">EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL</div>
+ </div>
+ <div style="flex:1;min-width:280px">
+  <div class="ctl"><button onclick="play()">▶ Replay</button><button onclick="paused=!paused;this.textContent=paused?'▶ Resume':'⏸ Pause'">⏸ Pause</button></div>
+  <h3 style="margin-top:14px">Beats (click to jump)</h3>
+  <ol class="beats" id="beats"><li>Hook: “Rate my sweater 1–10. Be honest.”</li><li>The brief + the prompt typing in</li><li>Flash draft lands (17 s)</li><li>2.7 final reveal (33 s)</li><li>Secret judge: 96/100 + verdict</li><li>Call to action: Beat 96 + prizes</li></ol>
+  <p class="mono" style="opacity:.7">HTML storyboard in the #ModelPotluck theme. The real MP4 comes from the social-video-posts skill using social/theme.json and these same saved outputs.</p>
+ </div>
+</div>
+<h3 style="margin-top:20px">📣 Post copy</h3>
+<div class="copy"><button class="ctl" onclick="navigator.clipboard.writeText(document.getElementById('post').innerText);this.textContent='Copied ✔'" style="font:700 13px Fredoka;background:var(--saffron);border:2px solid var(--ink);border-radius:10px;padding:4px 10px">Copy</button>
+<div class="prompt" id="post" style="background:var(--masa);color:var(--ink)">🍲 #ModelPotluck Day 1: The Knitwear Nobody Asked For 🧶
+
+Rate my sweater 1–10. Be honest. (Our secret judge said 96. We're unbearable now.)
+
+🤖 Today's guest: MAI-Image-2.7 (+ 2.7-Flash for drafts)
+🎯 Challenge: design the most gloriously chaotic family-gathering sweater with a knitted food pun. Typos = disqualified.
+🧠 Learn: legible text in images · draft with Flash, finish with 2.7 · when detail matters
+
+🏆 Beat our 96 → Hall of Fame Friday + a shout-out on Model Mondays
+🧱 Fool the OCR with a sneaky typo → "Stumped the Model" badge
+💡 No Azure? Drop your pun in the issue. We'll knit it and post the score.
+
+▶️ Notebook + submit: aka.ms/model-potluck (link TBD)
+
+#ModelPotluck #MicrosoftFoundry #ModelMondays</div></div>
+<p class="mono" style="margin-top:8px">Alt text: A neon knitted sweater on a potluck table covered in dumplings, jollof, tamales, pierogi, mochi and a llama in a party hat, with “DUMPLING SEASON” knitted across the chest.</p>
+</div>
+</div>
+<script>
+const crit={pun_spelled:1,intentional_ugliness:1,knit_realism:1,pun_quality:.75,prompt_adherence:1,inclusive:1};
+bars.innerHTML=Object.entries(crit).map(([k,v])=>`<div class="row"><code>${k}</code><div class="bar"><i style="width:0" data-w="${v*100}"></i></div><b>${k=='pun_spelled'?'✔':Math.round(v*4+1)+'/5'}</b></div>`).join('');
+setTimeout(()=>{document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');let n=0;const t=setInterval(()=>{n+=2.4;sc.textContent=Math.min(96.2,n).toFixed(n>=96.2?1:0);if(n>=96.2)clearInterval(t)},25)},300);
+const scenes=[...document.querySelectorAll('.scene')],lis=[...beats.children];
+prog.innerHTML=scenes.map(()=>'<span><i></i></span>').join('');const bars2=[...prog.querySelectorAll('i')];
+let idx=0,t0=0,paused=false,acc=0,last=performance.now();
+const code=['$ k.image("MAI-Image-2.7",\n  "chaotic sweater, llama,\n   dumplings, jollof...\n   reads DUMPLING SEASON")','\n✔ 17.4 s flash · 32.8 s final'];
+function show(i){idx=i;acc=0;scenes.forEach((s,j)=>{s.classList.toggle('on',j==i);if(j==i)s.querySelectorAll('.pop').forEach(p=>{p.style.animation='none';p.offsetWidth;p.style.animation=''})});lis.forEach((l,j)=>l.classList.toggle('on',j==i));bars2.forEach((b,j)=>b.style.width=j<i?'100%':'0');foot.style.color=i==5?'#fff':'';
+ if(i==1){term.innerHTML='';let s=code.join(''),k=0;const tt=setInterval(()=>{if(idx!=1){clearInterval(tt);return}k+=2;term.textContent=s.slice(0,k);if(k>=s.length)clearInterval(tt)},35)}}
+function play(){paused=false;show(0)}
+lis.forEach((l,j)=>l.onclick=()=>show(j));
+function tick(now){const dt=now-last;last=now;if(!paused){acc+=dt;const d=+scenes[idx].dataset.d;bars2[idx].style.width=Math.min(100,acc/d*100)+'%';if(acc>=d)show((idx+1)%scenes.length)}requestAnimationFrame(tick)}
+show(0);requestAnimationFrame(tick);
+</script></body></html>

@@ -1,0 +1,15 @@
+{
+  "result": {
+    "ruling": {
+      "type": "noul",
+      "noul": 0.5678871795901597
+    }
+  },
+  "meter": {
+    "model": "Decision-1.1",
+    "input_tokens": 56,
+    "output_tokens": 1,
+    "seconds": 0.8,
+    "name": "court-pizza-pie-1"
+  }
+}

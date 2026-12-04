@@ -1,0 +1,35 @@
+{
+  "table": "One round table with 14 seats numbered 0-13. Seat i is next to seats i-1 and i+1 (seat 13 is next to seat 0). Seat i is opposite seat i+7 (mod 14).",
+  "seat_features": {"0": "accessible, nearest the door", "1": "accessible, nearest the door", "2": "near the door", "13": "near the door", "7": "next to the kitchen hatch (hot dishes pass here)"},
+  "guests": {
+    "Amara": "the grill-master",
+    "Bao": "vegan, Amara's best friend; they lovingly argue about smoke",
+    "Chiara": "a toddler who only eats beige food",
+    "Dev": "Chiara's parent",
+    "Elif": "an auntie",
+    "Hana": "the other auntie",
+    "Farah": "fasting until sunset; wants the first plate when the sun goes down",
+    "Gustavo": "newly engaged to Leilani",
+    "Leilani": "newly engaged to Gustavo",
+    "Ivan": "cousin, has opinions",
+    "Kofi": "cousin, also has opinions",
+    "Jun": "uses a wheelchair",
+    "Mateo": "tells very long stories",
+    "Noor": "has an early train to catch"
+  },
+  "constraints": {
+    "C1": "Jun sits in an accessible seat (0 or 1).",
+    "C2": "The aunties Elif and Hana sit next to each other.",
+    "C3": "Cousins Ivan and Kofi are neither next to each other nor directly opposite each other.",
+    "C4": "Bao and Amara sit next to each other.",
+    "C5": "Chiara sits next to Dev.",
+    "C6": "Chiara is not in seat 7 or next to seat 7 (hot dishes).",
+    "C7": "Farah sits in seat 6, 7 or 8 (nearest the kitchen).",
+    "C8": "Gustavo and Leilani sit next to each other.",
+    "C9": "Noor sits in seat 2 or 13 (near the door).",
+    "C10": "Mateo does not sit next to Noor.",
+    "C11": "Mateo does not sit next to Farah (she needs her energy).",
+    "C12": "Amara (smoky) does not sit next to Chiara."
+  },
+  "answer_format": {"seats": {"0": "<guest>", "...": "...", "13": "<guest>"}}
+}

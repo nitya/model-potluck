@@ -1,0 +1,13 @@
+{
+  "result": {
+    "text": "Grandma and Ma see the other service flower. The good one doesn't hurt you. We are all seeing the big service. The good one isn't anyone seeing the big service. The good one.",
+    "first_text_s": 0.44,
+    "final_after_end_s": 0.25
+  },
+  "meter": {
+    "model": "MAI-Transcribe-2-Streaming",
+    "audio_seconds": 13.5,
+    "seconds": 15.4,
+    "name": "mai-10db"
+  }
+}

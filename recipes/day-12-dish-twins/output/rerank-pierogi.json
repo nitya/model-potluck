@@ -1,0 +1,23 @@
+{
+  "result": [
+    {
+      "index": 1,
+      "relevance_score": 0.13265303
+    },
+    {
+      "index": 4,
+      "relevance_score": 0.10995075
+    },
+    {
+      "index": 0,
+      "relevance_score": 0.09742993
+    }
+  ],
+  "meter": {
+    "model": "Cohere-rerank-v5-pro",
+    "search_units": 1,
+    "input_tokens": 418,
+    "seconds": 1.89,
+    "name": "rerank-pierogi"
+  }
+}

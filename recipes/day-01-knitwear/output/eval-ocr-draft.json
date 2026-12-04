@@ -1,0 +1,13 @@
+{
+  "result": {
+    "text": "DUMPLING SEASON"
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 603,
+    "output_tokens": 16,
+    "reasoning_tokens": 0,
+    "seconds": 4.35,
+    "name": "eval-ocr-draft"
+  }
+}

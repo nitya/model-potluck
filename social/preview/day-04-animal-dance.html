@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>#ModelPotluck · Day 4 video reference</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--rice:#FFF6E9;--masa:#FBE6C8;--ink:#2A1A2E;--chili:#C8362B;--saffron:#FFC145;--cardamom:#1F9E8C;--pandan:#13786A;--ube:#6E3FA8;--pom:#D2245B;--mint:#9EE6DA}
+*{box-sizing:border-box}body{margin:0;background:var(--rice) radial-gradient(circle at 10% 10%,#FFC14533 0 6px,transparent 7px) 0 0/48px 48px;color:var(--ink);font:16px/1.5 Nunito,sans-serif}
+h1,h2,h3{font-family:Fredoka,sans-serif;margin:.2em 0}.wrap{max-width:1100px;margin:auto;padding:24px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin:22px 0}
+.pill{display:inline-block;background:var(--saffron);border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-weight:800;font-size:13px;margin:2px}
+.pill.alt{background:var(--mint)}.pill.ube{background:var(--ube);color:#fff}
+.step{font-family:Fredoka;color:var(--chili);letter-spacing:.08em;font-size:14px}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+.wwh div{background:var(--masa);border-radius:16px;padding:12px;border:2px solid var(--ink)}.wwh b{font-family:Fredoka;color:var(--ube)}
+code,.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.prompt{background:var(--ink);color:var(--mint);border-radius:14px;padding:14px;white-space:pre-wrap}
+.cmp{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--ink);aspect-ratio:1}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cmp .top{clip-path:inset(0 50% 0 0)}
+.cmp input{position:absolute;bottom:10px;left:5%;width:90%}.cmp .lbl{position:absolute;top:10px;background:#fffd;border:2px solid var(--ink);border-radius:99px;padding:2px 10px;font-weight:800;font-size:12px}
+.bar{height:14px;background:var(--masa);border-radius:9px;border:2px solid var(--ink);overflow:hidden}.bar i{display:block;height:100%;background:var(--cardamom);transition:width 1s}
+.row{display:grid;grid-template-columns:170px 1fr 40px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.score{font:700 64px Fredoka;color:var(--chili);line-height:1}.verdict{font-style:italic;background:var(--masa);border-left:6px solid var(--pom);padding:10px 14px;border-radius:10px}
+/* phone */
+.stage{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:320px;aspect-ratio:9/16;border:4px solid var(--ink);border-radius:30px;overflow:hidden;position:relative;background:var(--rice);box-shadow:8px 8px 0 var(--ink);flex:none}
+.scene{position:absolute;inset:0;padding:22px 18px;display:flex;flex-direction:column;opacity:0;transition:opacity .4s}
+.scene.on{opacity:1}.eyebrow{font:700 11px Fredoka;letter-spacing:.12em;color:var(--chili)}
+.big{font:700 30px/1.1 Fredoka;margin:10px 0}.pop{animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.shot{border:3px solid var(--ink);border-radius:16px;width:100%;box-shadow:5px 5px 0 var(--ink)}
+.tag{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:700 10px Fredoka;letter-spacing:.1em;opacity:.7}
+.term{background:var(--ink);color:var(--mint);border-radius:14px;padding:12px;font:12px/1.5 "JetBrains Mono";min-height:150px;white-space:pre-wrap}
+.term .c{color:var(--saffron)}
+.prog{position:absolute;top:8px;left:12px;right:12px;display:flex;gap:4px;z-index:3}.prog span{flex:1;height:4px;border-radius:3px;background:#2A1A2E33;overflow:hidden}.prog span i{display:block;height:100%;width:0;background:var(--ink)}
+.cta{background:var(--chili);color:#fff}.cta .eyebrow{color:var(--saffron)}
+.stickers span{display:inline-block;background:var(--saffron);color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:6px 10px;margin:4px 0;font-weight:800;font-size:13px}
+.ctl button{font:700 14px Fredoka;background:var(--saffron);border:2px solid var(--ink);border-radius:12px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;margin:4px 4px 0 0}
+.beats li{margin:6px 0;cursor:pointer;padding:4px 8px;border-radius:8px}.beats li.on{background:var(--masa);font-weight:800}
+.copy{position:relative}.copy button{position:absolute;top:10px;right:10px}
+
+.vid{width:100%;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);display:block;background:#000}
+.phone video{width:100%;border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);margin-top:16px}
+.mix{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}.mix div{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px;font-weight:800;font-size:13px;text-align:center}
+</style></head><body><div class="wrap">
+<p><span class="pill ube">#ModelPotluck</span><span class="pill">Day 4 of 12</span><span class="pill alt">Video challenge · real outputs</span></p>
+<h1 style="font-size:44px">🦙 Animal × Dance Move × Dinner Party</h1>
+<p style="font-size:18px;max-width:760px">The video-model challenge, end to end: <b>the brief</b> → <b>the outcome</b> our starter recipe produced (live, with sound 🔊) → <b>the social video</b> that gets people playing.</p>
+
+<div class="card"><div class="step">① THE CHALLENGE</div>
+<h2>Pick an animal, a dance move, and a gathering. Go.</h2>
+<p>Describe the move in your own words (no song titles, no famous choreography). The secret judge has to <i>recognize the dance</i> from the frames alone. 🕺</p>
+<div class="mix"><div>🐾 a chubby capybara in a tiny striped apron</div><div>💃 shuffle → spin → both arms overhead</div><div>🥟 a dumpling-folding party</div></div>
+<p style="margin-top:12px"><span class="pill">🤖 Fal-LTX-2.5-Fast → Fal-LTX-2.5-Pro</span><span class="pill alt">challenges/day-04-animal-dance</span></p>
+<div class="grid g3 wwh"><div><b>WHAT</b><br>Text-to-video with native audio</div><div><b>HOW</b><br>Draft with Fast, then finish with Pro + a camera move</div><div><b>WHEN</b><br>Fast to explore ideas; Pro for the shareable cut</div></div>
+<h3 style="margin-top:16px">🕵️ Judged on (weights stay secret)</h3>
+<p><code>length_ok</code> · <code>has_audio</code> · <code>hd</code> (deterministic) · <code>subject_identity</code> · <code>dance_recognizable</code> · <code>funny_physics</code> · <code>setting_match</code> (judge reads 6 frames)</p>
+</div>
+
+<div class="card"><div class="step">② THE OUTCOME · our starter recipe, run live</div>
+<div class="grid g2">
+ <div><span class="pill">⚡ Fast draft · 68 s · judge 93.8</span><video class="vid" src="../../recipes/day-04-animal-dance/output/dance-draft-fast.mp4" controls loop muted playsinline></video></div>
+ <div><span class="pill alt">✨ Pro final · 107 s · dolly-in · 87.5</span><video class="vid" src="../../recipes/day-04-animal-dance/output/dance-final-pro.mp4" controls loop muted autoplay playsinline></video></div>
+</div>
+<p class="mono" style="opacity:.75">Both 6 s · 1080p · 25 fps · with generated audio (claps, laughter, sizzle). Unmute to hear it. Plot twist: the cheap draft out-scored the Pro cut on dance clarity. <b>That's the WHEN lesson.</b></p>
+<div class="grid g2" style="margin-top:10px">
+ <div><div style="display:flex;gap:16px;align-items:end"><div class="score" id="sc">0</div><div><b style="font-size:20px">/ 100 · PASS ✅</b><br><span class="mono">Fal-LTX-2.5-Pro final</span></div></div><div style="margin:12px 0" id="bars"></div></div>
+ <div><div class="verdict">“The dumplings came for the folding party and stayed for the capybara’s encore.”<br><small>— the secret judge (GPT-6.2 Sol)</small></div>
+ <ul style="font-size:14px"><li><b>dance 3/5:</b> shuffle and arms-up land, but the spin is hard to see.</li><li><b>funny physics 5/5:</b> upright bounce and two-paw cheer, no melting.</li><li><b>identity 5/5:</b> same capybara and apron in every frame.</li></ul>
+ <p class="mono">💾 submissions/day-04-animal-dance/20261204T203806Z-potluck-hosts/ (draft.mp4, final.mp4, frames.png, meta.json)</p></div>
+</div>
+<details><summary><b>Prompt used</b></summary><div class="prompt">a chubby capybara wearing a tiny striped apron dances a side-to-side shuffle, then a spin, then both arms waving overhead in a crowded, warmly lit kitchen at a dumpling-folding party, trays of dumplings on the counter, friends clapping along. Comedic, joyful, smooth motion. Audio: upbeat hand-claps, laughter, a sizzling pan.</div></details>
+</div>
+
+<div class="card"><div class="step">③ THE SOCIAL VIDEO · 9:16, ~24 s storyboard</div>
+<div class="stage">
+ <div class="phone" id="phone">
+  <div class="prog" id="prog"></div>
+  <div class="scene" data-d="3500"><div class="eyebrow">#MODELPOTLUCK · DAY 4</div><div class="big pop" style="margin-top:50px">A capybara.</div><div class="big pop" style="color:var(--chili);animation-delay:.4s">A dance.</div><div class="big pop" style="animation-delay:.8s">Dumplings.</div><div style="font-size:64px;text-align:center;margin-top:20px" class="pop">🦫💃🥟</div></div>
+  <div class="scene" data-d="4500"><div class="eyebrow">THE BRIEF</div><div class="big" style="font-size:22px">Animal + dance move + gathering.<br><span style="color:var(--chili)">Describe the moves. No song names.</span></div><div class="term" id="term"></div></div>
+  <div class="scene" data-d="5000"><div class="eyebrow">DRAFT · FAL-LTX-2.5-FAST · 68 s</div><video src="../../recipes/day-04-animal-dance/output/dance-draft-fast.mp4" muted loop playsinline></video><div class="big" style="font-size:20px;margin-top:14px">Rough cut. Already vibing.</div></div>
+  <div class="scene" data-d="5000"><div class="eyebrow">FINAL · FAL-LTX-2.5-PRO · DOLLY-IN</div><video src="../../recipes/day-04-animal-dance/output/dance-final-pro.mp4" muted loop playsinline></video><div class="big" style="font-size:20px;margin-top:14px">1080p. Claps. Sizzle.<br>Encore. 🎬</div></div>
+  <div class="scene" data-d="4500"><div class="eyebrow">🕵️ THE SECRET JUDGE SAYS</div><div class="score pop" style="text-align:center;margin-top:40px;font-size:88px">87.5<span style="font-size:26px">/100</span></div><div class="verdict pop" style="animation-delay:.5s;font-size:15px;margin-top:20px">“Stayed for the capybara’s encore.”</div><div class="stickers" style="margin-top:14px"><span>funny physics 5/5</span> <span>setting 5/5</span> <span>dance 3/5 😬</span></div></div>
+  <div class="scene cta" data-d="5500"><div class="eyebrow">YOUR TURN 🍲</div><div class="big pop">Land the spin.</div><div style="font-size:16px;font-weight:700">Make a dance the judge can actually name. Beat 87.5.</div>
+   <div class="stickers" style="margin-top:14px"><span>🏆 Top 3 → Hall of Fame Friday</span><br><span>📺 Featured on Model Mondays</span><br><span>🎯 5/5 on dance → “Got Moves” badge</span></div>
+   <div style="margin-top:auto;margin-bottom:34px;font:700 13px Fredoka">No Azure? Drop animal + move + party in our GitHub issue. We render it &amp; score it.</div></div>
+  <div class="tag" id="foot">EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL</div>
+ </div>
+ <div style="flex:1;min-width:280px">
+  <div class="ctl"><button onclick="play()">▶ Replay</button><button onclick="paused=!paused;this.textContent=paused?'▶ Resume':'⏸ Pause'">⏸ Pause</button></div>
+  <h3 style="margin-top:14px">Beats (click to jump)</h3>
+  <ol class="beats" id="beats"><li>Hook: “A capybara. A dance. Dumplings.”</li><li>The brief + the prompt typing in</li><li>Fast draft plays (68 s to render)</li><li>Pro final with dolly-in</li><li>Secret judge: 87.5 + the spin roast</li><li>Call to action: land the spin</li></ol>
+  <p class="mono" style="opacity:.7">The real MP4 comes from the social-video-posts skill (social/posts/04-animal-dance.json) using these same saved clips.</p>
+ </div>
+</div>
+<h3 style="margin-top:20px">📣 Post copy</h3>
+<div class="copy"><button onclick="navigator.clipboard.writeText(document.getElementById('post').innerText);this.textContent='Copied ✔'" style="font:700 13px Fredoka;background:var(--saffron);border:2px solid var(--ink);border-radius:10px;padding:4px 10px">Copy</button>
+<div class="prompt" id="post" style="background:var(--masa);color:var(--ink)">🍲 #ModelPotluck Day 4: Animal × Dance × Dinner 🦫💃
+
+We asked for a capybara in an apron dancing at a dumpling-folding party. We got an encore. The secret judge gave it 87.5 but said the spin was "hard to see." Rude. Accurate.
+
+🤖 Today's guests: Fal-LTX-2.5-Fast (draft) → Fal-LTX-2.5-Pro (final, with sound)
+🎯 Challenge: pick an animal, describe a dance move, pick a gathering. Go.
+🧠 Learn: text-to-video with native audio · draft fast, finish pro · when to spend the extra seconds
+
+🏆 Beat 87.5 → Hall of Fame Friday + a Model Mondays shout-out
+🎯 Get 5/5 on "dance recognizable" → "Got Moves" badge
+💡 No Azure? Drop your combo in the issue. We'll render it and post the score.
+
+▶️ Notebook + submit: aka.ms/model-potluck (link TBD)
+
+#ModelPotluck #MicrosoftFoundry #ModelMondays</div></div>
+<p class="mono" style="margin-top:8px">Alt text: A capybara in a tiny striped apron dances upright in a warm kitchen full of dumpling trays while friends clap.</p>
+</div>
+</div>
+<script>
+const crit={length_ok:1,has_audio:1,hd:1,subject_identity:1,dance_recognizable:.5,funny_physics:1,setting_match:1};
+const det=['length_ok','has_audio','hd'];
+bars.innerHTML=Object.entries(crit).map(([k,v])=>`<div class="row"><code>${k}</code><div class="bar"><i style="width:0" data-w="${v*100}"></i></div><b>${det.includes(k)?'✔':Math.round(v*4+1)+'/5'}</b></div>`).join('');
+setTimeout(()=>{document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%');let n=0;const t=setInterval(()=>{n+=2.2;sc.textContent=Math.min(87.5,n).toFixed(n>=87.5?1:0);if(n>=87.5)clearInterval(t)},25)},300);
+const scenes=[...document.querySelectorAll('.scene')],lis=[...beats.children];
+prog.innerHTML=scenes.map(()=>'<span><i></i></span>').join('');const bars2=[...prog.querySelectorAll('i')];
+let idx=0,paused=false,acc=0,last=performance.now();
+const code='$ pro.run("dance-final-pro",\n  prompt="capybara, apron,\n   shuffle → spin → arms up,\n   dumpling party",\n  camera_motion="dolly_in",\n  generate_audio=True)\n\n✔ 6 s · 1080p · audio';
+function show(i){idx=i;acc=0;scenes.forEach((s,j)=>{s.classList.toggle('on',j==i);s.querySelectorAll('video').forEach(v=>{if(j==i){v.currentTime=0;v.play()}else v.pause()});if(j==i)s.querySelectorAll('.pop').forEach(p=>{p.style.animation='none';p.offsetWidth;p.style.animation=''})});lis.forEach((l,j)=>l.classList.toggle('on',j==i));bars2.forEach((b,j)=>b.style.width=j<i?'100%':'0');foot.style.color=i==5?'#fff':'';
+ if(i==1){term.innerHTML='';let k=0;const tt=setInterval(()=>{if(idx!=1){clearInterval(tt);return}k+=2;term.textContent=code.slice(0,k);if(k>=code.length)clearInterval(tt)},30)}}
+function play(){paused=false;show(0)}
+lis.forEach((l,j)=>l.onclick=()=>show(j));
+function tick(now){const dt=now-last;last=now;if(!paused){acc+=dt;const d=+scenes[idx].dataset.d;bars2[idx].style.width=Math.min(100,acc/d*100)+'%';if(acc>=d)show((idx+1)%scenes.length)}requestAnimationFrame(tick)}
+show(0);requestAnimationFrame(tick);
+</script></body></html>

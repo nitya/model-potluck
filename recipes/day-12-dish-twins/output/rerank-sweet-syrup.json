@@ -1,0 +1,23 @@
+{
+  "result": [
+    {
+      "index": 1,
+      "relevance_score": 0.4998483
+    },
+    {
+      "index": 0,
+      "relevance_score": 0.4263726
+    },
+    {
+      "index": 2,
+      "relevance_score": 0.18200979
+    }
+  ],
+  "meter": {
+    "model": "Cohere-rerank-v5-pro",
+    "search_units": 1,
+    "input_tokens": 315,
+    "seconds": 34.22,
+    "name": "rerank-sweet-syrup"
+  }
+}

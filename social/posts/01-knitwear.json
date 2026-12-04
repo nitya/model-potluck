@@ -1,0 +1,106 @@
+{
+  "id": "01-knitwear",
+  "title": "The Knitwear Nobody Asked For",
+  "source": "recipes/day-01-knitwear/day-01-knitwear.ipynb",
+  "duration": 22,
+  "eyebrow": "DAY 1 · MAI-IMAGE-2.7",
+  "headline": [
+    "Ugliest sweater.",
+    "Highest score."
+  ],
+  "headlineAccent": 1,
+  "body": "Draft fast with <b>MAI-Image-2.7-Flash</b>, finish with <b>MAI-Image-2.7</b>. The secret judge reads the pun off the knit.",
+  "steps": [
+    "Draft (Flash)",
+    "Final (2.7)",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    7.0,
+    12.6
+  ],
+  "tabs": [
+    "day-01-knitwear.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-01-knitwear/day-01-knitwear.ipynb#cell-5",
+      "code": "draft = img.generate(BRIEF, \"sweater-draft-flash\", \"MAI-Image-2.7-Flash\", …)",
+      "type": [
+        1.2,
+        4.4
+      ]
+    },
+    {
+      "at": 7.0,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-01-knitwear/day-01-knitwear.ipynb#cell-7",
+      "code": "final = img.generate(BRIEF, \"sweater-final\", \"MAI-Image-2.7\", …)",
+      "type": [
+        7.2,
+        9.6
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.6,
+      "cmd": "run <b>day-01-knitwear.ipynb</b> · draft"
+    },
+    {
+      "at": 5.0,
+      "from": "nb:recipes/day-01-knitwear/day-01-knitwear.ipynb#cell-5/text",
+      "match": "sweater-draft-flash"
+    },
+    {
+      "at": 9.8,
+      "from": "nb:recipes/day-01-knitwear/day-01-knitwear.ipynb#cell-7/text",
+      "match": "sweater-final"
+    },
+    {
+      "at": 12.6,
+      "from": "nb:recipes/day-01-knitwear/day-01-knitwear.ipynb#cell-9/text",
+      "match": "SCORE 96.2"
+    }
+  ],
+  "results": [
+    {
+      "at": 5.3,
+      "until": 9.7,
+      "kind": "image",
+      "src": "nb:recipes/day-01-knitwear/day-01-knitwear.ipynb#cell-5/image-0",
+      "h": 420,
+      "vh": 560,
+      "label": "draft",
+      "meta": "MAI-Image-2.7-Flash",
+      "chip": "16.8 s"
+    },
+    {
+      "at": 10.1,
+      "kind": "image",
+      "src": "nb:recipes/day-01-knitwear/day-01-knitwear.ipynb#cell-7/image-0",
+      "h": 560,
+      "vh": 700,
+      "label": "sweater-final.png",
+      "meta": "MAI-Image-2.7 · 1024 × 1024",
+      "chip": "96.2 / 100",
+      "chipAccent": true
+    },
+    {
+      "at": 13.4,
+      "kind": "quote",
+      "label": "the secret judge",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 560,
+      "text": "The llama wore a party hat, so the rest of us were clearly underdressed."
+    }
+  ]
+}

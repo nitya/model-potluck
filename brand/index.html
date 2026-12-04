@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>#ModelPotluck · Brand board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rice:#FFF6E9; --masa:#FBE6C8; --sesame:#2A1A2E; --muted:#6B5560; --chili:#C8362B; --saffron:#FFC145;
+    --cardamom:#1F9E8C; --pandan:#13786A; --ube:#6E3FA8; --pomegranate:#D2245B; --mint:#9EE6DA;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--rice); color:var(--sesame); font:17px/1.5 Nunito, sans-serif; }
+  header { padding:28px 40px 8px; }
+  h1 { font:700 40px Fredoka, sans-serif; margin:0; }
+  h1 span { color:var(--chili); }
+  h2 { font:600 26px Fredoka, sans-serif; margin:0 0 12px; display:flex; gap:10px; align-items:center; }
+  .sub { color:var(--muted); margin:4px 0 0; }
+  main { padding:12px 40px 60px; display:grid; gap:28px; }
+  section { background:#fff; border:2px solid var(--sesame); border-radius:22px; padding:22px 24px; box-shadow:6px 6px 0 var(--sesame); }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .tab { font:700 14px Nunito; padding:8px 14px; border-radius:999px; border:2px solid var(--sesame); background:var(--rice); cursor:pointer; }
+  .tab[aria-selected=true] { background:var(--chili); color:#fff; }
+  .banner img { width:100%; border-radius:16px; border:2px solid var(--sesame); display:block; }
+  .meta { font:13px "JetBrains Mono", monospace; color:var(--muted); margin-top:8px; }
+  .pill { font:700 12px Nunito; padding:3px 10px; border-radius:999px; background:var(--saffron); }
+  .pill.ok { background:var(--mint); } .pill.warn { background:#FFD7D1; }
+  .swatches { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:14px; }
+  .sw { border:2px solid var(--sesame); border-radius:18px; overflow:hidden; cursor:pointer; background:#fff; transition:transform .15s; }
+  .sw:hover { transform:translateY(-3px) rotate(-1deg); }
+  .sw .chip { height:84px; display:flex; align-items:flex-end; padding:8px 10px; font:700 22px Fredoka; }
+  .sw .lbl { padding:8px 10px; font-size:13px; }
+  .sw .lbl b { display:block; font:600 16px Fredoka; }
+  .sw code { font:12px "JetBrains Mono"; }
+  .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--sesame); color:var(--rice); padding:10px 18px; border-radius:999px; opacity:0; transition:opacity .2s; font-weight:700; }
+  .toast.show { opacity:1; }
+  .controls { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  select, button.act { font:700 15px Nunito; padding:8px 12px; border-radius:12px; border:2px solid var(--sesame); background:var(--rice); }
+  button.act { cursor:pointer; background:var(--saffron); }
+  .stages { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  /* social frame preview (approximates the social-video-posts theme tokens) */
+  .frame { position:relative; overflow:hidden; background:var(--rice); border:2px solid var(--sesame); border-radius:18px; flex:none;
+    background-image: radial-gradient(260px 190px at 96% 6%, rgba(255,193,69,.55), transparent 65%), radial-gradient(280px 210px at 2% 96%, rgba(31,158,140,.28), transparent 62%),
+      radial-gradient(210px 160px at 88% 98%, rgba(210,36,91,.22), transparent 60%), radial-gradient(190px 150px at 4% 4%, rgba(110,63,168,.18), transparent 60%); }
+  .frame.wide { width:768px; height:432px; } .frame.tall { width:270px; height:480px; }
+  .frame .inset { position:absolute; inset:12px; border:1.5px solid rgba(42,26,46,.14); border-radius:14px; pointer-events:none; }
+  .frame .content { position:absolute; inset:26px 30px; display:flex; flex-direction:column; gap:10px; }
+  .eyebrow { font:900 11px Nunito; letter-spacing:.14em; color:var(--chili); display:flex; gap:8px; align-items:center; }
+  .eyebrow .dot { width:9px; height:9px; border-radius:50%; background:var(--cardamom); }
+  .headline { font:600 30px/1.08 Fredoka; letter-spacing:-.01em; }
+  .tall .headline { font-size:22px; }
+  .row { display:flex; gap:14px; flex:1; min-height:0; }
+  .tall .row { flex-direction:column; }
+  .term { flex:1.1; background:var(--sesame); color:var(--rice); border-radius:14px; box-shadow:4px 4px 0 var(--chili); padding:10px 12px; font:12px/1.55 "JetBrains Mono"; overflow:hidden; }
+  .tall .term { flex:none; height:130px; font-size:10px; }
+  .term .bar { display:flex; gap:5px; margin-bottom:8px; } .term .bar i { width:8px; height:8px; border-radius:50%; display:block; }
+  .k { color:#FF8A7A; } .s { color:var(--mint); } .c { color:#B9A6B1; } .cmd { color:var(--saffron); } .out { color:var(--mint); }
+  .caret { display:inline-block; width:7px; height:13px; background:var(--saffron); vertical-align:-2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .result { flex:1; background:#fff; border:2px solid var(--sesame); border-radius:14px; box-shadow:4px 4px 0 var(--sesame); padding:10px; display:flex; flex-direction:column; gap:8px;
+    opacity:0; transform:translateY(26px) scale(.96); transition:all .55s cubic-bezier(.34,1.56,.64,1); min-height:0; }
+  .result.on { opacity:1; transform:none; }
+  .result .img { flex:1; border-radius:10px; background:center/cover no-repeat; min-height:60px; }
+  .score { display:flex; gap:6px; align-items:center; font:700 12px Nunito; flex-wrap:wrap; }
+  .score .big { font:700 20px Fredoka; color:var(--chili); }
+  .footer { font:900 10px Nunito; letter-spacing:.14em; color:var(--muted); display:flex; justify-content:space-between; }
+  .tall .footer { font-size:8px; }
+  /* day grid */
+  .days { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+  .day { border:2px solid var(--sesame); border-radius:16px; padding:12px; cursor:pointer; background:var(--rice); transition:transform .15s; }
+  .day:hover { transform:translateY(-3px); } .day.sel { background:var(--saffron); }
+  .day .n { font:700 13px Nunito; color:var(--chili); } .day .t { font:600 17px/1.2 Fredoka; margin:2px 0 6px; } .day .m { font:12px "JetBrains Mono"; color:var(--muted); }
+  .status { font:800 11px Nunito; padding:2px 8px; border-radius:999px; background:#fff; border:1.5px solid var(--sesame); }
+  /* seating */
+  .seating { display:flex; gap:28px; flex-wrap:wrap; align-items:center; }
+  .table { position:relative; width:420px; height:420px; }
+  .table .top { position:absolute; inset:110px; border-radius:50%; background:var(--masa); border:3px solid var(--sesame); display:grid; place-items:center; text-align:center; font:600 18px Fredoka; }
+  .seat { position:absolute; width:78px; height:40px; margin:-20px 0 0 -39px; border-radius:999px; border:2px solid var(--sesame); background:#fff; display:grid; place-items:center; font:800 12px Nunito; cursor:grab; user-select:none; }
+  .seat small { position:absolute; top:-15px; font:10px "JetBrains Mono"; color:var(--muted); }
+  .seat.bad { background:#FFD7D1; } .seat.door { box-shadow:0 0 0 3px var(--cardamom); } .seat.kitchen { box-shadow:0 0 0 3px var(--saffron); }
+  .checks { display:grid; grid-template-columns:1fr; gap:4px; font-size:14px; min-width:360px; }
+  .checks div { padding:4px 10px; border-radius:10px; } .checks .y { background:#DFF6F1; } .checks .n { background:#FFE3DE; }
+  .big-score { font:700 44px Fredoka; color:var(--chili); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍲 <span>#Model</span>Potluck · Brand board</h1>
+  <p class="sub">Banner made with our own models (MAI-Image-2.7-Flash drafts → MAI-Image-2.7 final). Palette and theme for the <code>social-video-posts</code> skill. Click anything.</p>
+</header>
+<main>
+  <section class="banner">
+    <h2>🎨 README banner <span class="pill" id="bmeta"></span></h2>
+    <div class="tabs" id="btabs"></div>
+    <img id="bimg" alt="#ModelPotluck banner: a long potluck table with dishes from around the world, many hands passing plates, and tiny gadget characters in party hats">
+    <div class="meta" id="bnote"></div>
+  </section>
+
+  <section>
+    <h2>🌶️ Spice-cupboard palette <span class="pill">click to copy</span></h2>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section>
+    <h2>🎬 Social theme preview <span class="pill">approximates social/theme.json</span></h2>
+    <div class="controls">
+      <label>Day <select id="daypick"></select></label>
+      <button class="act" id="play">▶ Replay animation</button>
+      <span class="meta">Fredoka headlines · Nunito body · JetBrains Mono code · sticker shadows · bouncy “back” easing</span>
+    </div>
+    <div class="stages">
+      <div class="frame wide" id="wide"></div>
+      <div class="frame tall" id="tall"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗓️ The 12 days (+ bonus)</h2>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section>
+    <h2>🪑 Day 11 evaluator, live: drag guests to swap seats</h2>
+    <div class="seating">
+      <div class="table" id="table"><div class="top">Seating<br>Chart<br>Sudoku</div></div>
+      <div>
+        <div class="big-score" id="seatScore"></div>
+        <div class="meta">Same deterministic checker as challenges/day-11-seating-chart/evaluator.py. Starts from the solver's reference answer (secret). Drag one name onto another to swap.</div>
+        <p><button class="act" id="shuffle">🎲 Shuffle (what a bad model might do)</button> <button class="act" id="reset">↺ Reference answer</button></p>
+        <div class="checks" id="checks"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const BANNERS = [
+  { id: "draft-2", file: "output/banner-draft-2.png", label: "Draft 2 · Flash · dish labels", note: "MAI-Image-2.7-Flash · 19.0 s · 2048×768 · all 12 dish labels spelled correctly" },
+  { id: "draft-1", file: "output/banner-draft-1.png", label: "Draft 1 · Flash", note: "MAI-Image-2.7-Flash · 20.4 s · 2048×768" },
+  { id: "final", file: "output/banner-final.png", label: "Final · MAI-Image-2.7 ⭐", note: "MAI-Image-2.7 · 34.0 s · 2048×768 · chosen for the README (brand/banner.png)" },
+];
+const PALETTE = [
+  ["Rice", "#FFF6E9", "canvas", "#2A1A2E"], ["Masa", "#FBE6C8", "surface", "#2A1A2E"], ["Black Sesame", "#2A1A2E", "text · terminal", "#FFF6E9"],
+  ["Chili", "#C8362B", "accent · 4.9:1 on Rice", "#FFFFFF"], ["Saffron", "#FFC145", "highlight · commands", "#2A1A2E"],
+  ["Cardamom", "#1F9E8C", "dots only (3.1:1)", "#FFFFFF"], ["Pandan", "#13786A", "code strings", "#FFFFFF"],
+  ["Ube", "#6E3FA8", "alt · numbers · 6.7:1", "#FFFFFF"], ["Pomegranate", "#D2245B", "functions · 4.7:1", "#FFFFFF"],
+  ["Mint Chutney", "#9EE6DA", "terminal output", "#2A1A2E"],
+];
+const DAYS = [
+  [1, "The Knitwear Nobody Asked For", "🧶", "MAI-Image-2.7-Flash → 2.7", "image", 'mai.generate(SWEATER, "sweater",\n    model="MAI-Image-2.7", size=(1024, 1280))', "pun_spelled ✓ · ugliness 5/5"],
+  [2, "Pinterest vs. Reality: Potluck Edition", "🍰", "MAI-Image-2.7 (edits)", "image", 'mai.edit(REALITY, [promised],\n    "reality", model="MAI-Image-2.7")', "scene_consistency 0.91"],
+  [3, "The Family Photo Where Someone Always Blinks", "📸", "MAI-Image-2.7", "image", 'panels = [mai.edit(beat, [cast], f"panel-{i}",\n    model="MAI-Image-2.7") for i, beat in ...]', "4 panels · 1 blinker"],
+  [4, "Animal × Dance Meme × Dinner Party", "🦙", "Fal-LTX-2.5-Fast → Pro", "video", 'fal.run("capybara-final", "text-to-video/pro",\n    prompt=DANCE, duration=6, resolution="1080p")', "audio ✓ · physics 4/5"],
+  [5, "The Leftovers Escape", "🥡", "Fal-MiniMax-H3-Max", "video", 'fal.run("heist", "reference-to-video",\n    reference_image_urls=CAST, duration=8)', "cast match 4/5"],
+  [6, "Stump the Transcriber: The Loudest Kitchen", "🔊", "MAI-Transcribe-2 + MAI-Voice-2.1", "next", 'transcribe(mix(recipe, blender, snr_db=0))', "WER at 0 dB"],
+  [7, "Grandma Measures With Her Heart", "👵", "MAI-Realtime-1 → GPT-6.2 Sol → MAI-Image-2.7", "next", 'hotline.ask("How big is your handful?")', "faithfulness"],
+  [8, "The Stained Recipe Card Rescue", "🧾", "Mistral OCR-4", "next", 'ocr(stained_card)', "ingredient F1"],
+  [9, "Food Court: Is It A Sandwich?", "⚖️", "Decision-1.1", "decision", 'k.decide("Decision-1.1", "A hot dog...",\n    {"is_sandwich": {"type": "noul", ...}})', "hot dog = sandwich 81%"],
+  [10, "Flight Cancelled. Still Home For Dinner.", "✈️", "Decision-1.1 + GPT-6.2 Astra", "decision", 'pick = k.decide("Decision-1.1", trip, OPTIONS)\nplan = k.chat("gpt-6.2-astra", ...)', "feasible ✓"],
+  [11, "Seating Chart Sudoku", "🪑", "GPT-6.2 Astra vs Sol", "reasoning", 'k.chat("gpt-6.2-astra", PUZZLE, as_json=True)', "12/12 constraints"],
+  [12, "Dish Twins Around The World", "🌍", "Cohere Embed v4 + Rerank v4", "next", 'rerank(embed("my family dumplings"))', "nDCG@5"],
+  ["★", "The Potluck App", "💻", "MAI-Code-2-Flash", "next", '# one prompt → "who\'s bringing what?" app', "tests pass"],
+];
+const STATUS = { image: "starter run", video: "starter run · fal", decision: "starter run", reasoning: "starter run", next: "planned" };
+const $ = (s) => document.querySelector(s);
+const toast = (t) => { const e = $("#toast"); e.textContent = t; e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 1300); };
+
+// banner
+function showBanner(b) {
+  document.querySelectorAll("#btabs .tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.id === b.id));
+  const img = $("#bimg"); img.src = b.file + "?t=" + Date.now(); $("#bnote").textContent = b.note; $("#bmeta").textContent = b.label;
+  img.onerror = () => { $("#bnote").textContent = "Not generated yet. Refresh in a minute."; };
+}
+BANNERS.forEach((b) => { const t = document.createElement("button"); t.className = "tab"; t.dataset.id = b.id; t.textContent = b.label; t.onclick = () => showBanner(b); $("#btabs").append(t); });
+showBanner(BANNERS[2]);
+
+// palette
+PALETTE.forEach(([name, hex, role, on]) => {
+  const d = document.createElement("div"); d.className = "sw";
+  d.innerHTML = `<div class="chip" style="background:${hex};color:${on}">Aa</div><div class="lbl"><b>${name}</b><code>${hex}</code><br>${role}</div>`;
+  d.onclick = () => { navigator.clipboard?.writeText(hex); toast(`Copied ${name} ${hex}`); }; $("#swatches").append(d);
+});
+
+// social frame preview
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function highlight(code) {
+  return esc(code).replace(/(".*?")/g, '<span class="s">$1</span>').replace(/\b(for|in|if|def|import|from|return)\b/g, '<span class="k">$1</span>').replace(/(#.*)$/gm, '<span class="c">$1</span>');
+}
+function frameHTML(d, tall) {
+  const [n, title, emoji, model, kind, code, score] = d;
+  return `<div class="inset"></div><div class="content">
+    <div class="eyebrow"><span class="dot"></span>#MODELPOTLUCK · DAY ${n}</div>
+    <div class="headline">${emoji} ${title}</div>
+    <div class="row">
+      <div class="term"><div class="bar"><i style="background:#C8362B"></i><i style="background:#FFC145"></i><i style="background:#1F9E8C"></i></div>
+        <div class="typed"></div><div class="outline"></div></div>
+      <div class="result"><div class="img" style="background-image:url(banner.png)"></div>
+        <div class="score"><span class="big">${kind === "next" ? "—" : "🏆"}</span><span class="pill">${model}</span><span class="pill ok">${score}</span></div></div>
+    </div>
+    <div class="footer"><span>EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL</span>${tall ? "" : "<span>From our saved run. Results vary.</span>"}</div></div>`;
+}
+let timers = [];
+function play() {
+  timers.forEach(clearTimeout); timers = [];
+  const d = DAYS[$("#daypick").value];
+  for (const [el, tall] of [[$("#wide"), false], [$("#tall"), true]]) {
+    el.innerHTML = frameHTML(d, tall);
+    const typed = el.querySelector(".typed"), out = el.querySelector(".outline"), res = el.querySelector(".result");
+    const code = d[5]; let i = 0;
+    const tick = () => { i++; typed.innerHTML = highlight(code.slice(0, i)).replace(/\n/g, "<br>") + '<span class="caret"></span>';
+      if (i < code.length) timers.push(setTimeout(tick, 1000 / 32));
+      else { timers.push(setTimeout(() => { out.innerHTML = `<span class="cmd">$</span> <span class="out">${esc(d[6])}</span>`; }, 300));
+             timers.push(setTimeout(() => res.classList.add("on"), 750)); } };
+    timers.push(setTimeout(tick, 400));
+  }
+}
+DAYS.forEach((d, i) => { const o = document.createElement("option"); o.value = i; o.textContent = `${d[0]} · ${d[1]}`; $("#daypick").append(o); });
+$("#daypick").onchange = play; $("#play").onclick = play;
+
+// day grid
+DAYS.forEach((d, i) => {
+  const c = document.createElement("div"); c.className = "day";
+  c.innerHTML = `<div class="n">DAY ${d[0]} <span class="status">${STATUS[d[4]]}</span></div><div class="t">${d[2]} ${d[1]}</div><div class="m">${d[3]}</div>`;
+  c.onclick = () => { document.querySelectorAll(".day").forEach((x) => x.classList.remove("sel")); c.classList.add("sel"); $("#daypick").value = i; play(); $("#wide").scrollIntoView({ behavior: "smooth", block: "center" }); };
+  $("#days").append(c);
+});
+$("#daypick").value = 8; play();
+
+// day 11 seating (mirrors the Python checker)
+const REF = ["Amara", "Jun", "Noor", "Chiara", "Dev", "Elif", "Hana", "Farah", "Gustavo", "Leilani", "Ivan", "Mateo", "Kofi", "Bao"];
+const RULES = {
+  C1: ["Jun in an accessible seat (0/1)", (at) => [0, 1].includes(at.Jun), ["Jun"]],
+  C2: ["Aunties Elif & Hana together", (at, adj) => adj(at.Elif, at.Hana), ["Elif", "Hana"]],
+  C3: ["Cousins Ivan & Kofi not adjacent or opposite", (at, adj) => !adj(at.Ivan, at.Kofi) && (at.Ivan - at.Kofi + 14) % 14 !== 7, ["Ivan", "Kofi"]],
+  C4: ["Bao (vegan) next to Amara (grill-master)", (at, adj) => adj(at.Bao, at.Amara), ["Bao", "Amara"]],
+  C5: ["Toddler Chiara next to Dev", (at, adj) => adj(at.Chiara, at.Dev), ["Chiara", "Dev"]],
+  C6: ["Chiara away from the hot kitchen hatch", (at) => ![6, 7, 8].includes(at.Chiara), ["Chiara"]],
+  C7: ["Farah (fasting) nearest the kitchen", (at) => [6, 7, 8].includes(at.Farah), ["Farah"]],
+  C8: ["Newly engaged Gustavo & Leilani together", (at, adj) => adj(at.Gustavo, at.Leilani), ["Gustavo", "Leilani"]],
+  C9: ["Noor (early train) by the door (2/13)", (at) => [2, 13].includes(at.Noor), ["Noor"]],
+  C10: ["Mateo's long stories away from Noor", (at, adj) => !adj(at.Mateo, at.Noor), ["Mateo", "Noor"]],
+  C11: ["Mateo away from Farah", (at, adj) => !adj(at.Mateo, at.Farah), ["Mateo", "Farah"]],
+  C12: ["Smoky Amara away from Chiara", (at, adj) => !adj(at.Amara, at.Chiara), ["Amara", "Chiara"]],
+};
+let seats = [...REF], dragFrom = null;
+const adj = (a, b) => [1, 13].includes((a - b + 14) % 14);
+function renderSeating() {
+  const at = Object.fromEntries(seats.map((g, i) => [g, i]));
+  const bad = new Set(); let met = 0; $("#checks").innerHTML = "";
+  for (const [id, [label, fn, who]] of Object.entries(RULES)) {
+    const ok = fn(at, adj); if (ok) met++; else who.forEach((w) => bad.add(w));
+    $("#checks").insertAdjacentHTML("beforeend", `<div class="${ok ? "y" : "n"}">${ok ? "✅" : "❌"} <b>${id}</b> ${label}</div>`);
+  }
+  $("#seatScore").textContent = `${met}/12 constraints ${met === 12 ? "🏆" : ""}`;
+  document.querySelectorAll(".seat").forEach((e) => e.remove());
+  seats.forEach((g, i) => {
+    const a = (i / 14) * 2 * Math.PI - Math.PI / 2, s = document.createElement("div");
+    s.className = "seat" + (bad.has(g) ? " bad" : "") + ([0, 1, 2, 13].includes(i) ? " door" : "") + (i === 7 ? " kitchen" : "");
+    s.style.left = 210 + 170 * Math.cos(a) + "px"; s.style.top = 210 + 170 * Math.sin(a) + "px";
+    s.innerHTML = `<small>${i}</small>${g}`; s.draggable = true;
+    s.ondragstart = () => (dragFrom = i); s.ondragover = (e) => e.preventDefault();
+    s.ondrop = () => { [seats[dragFrom], seats[i]] = [seats[i], seats[dragFrom]]; renderSeating(); };
+    $("#table").append(s);
+  });
+}
+$("#shuffle").onclick = () => { seats.sort(() => Math.random() - 0.5); renderSeating(); };
+$("#reset").onclick = () => { seats = [...REF]; renderSeating(); };
+renderSeating();
+</script>
+</body>
+</html>

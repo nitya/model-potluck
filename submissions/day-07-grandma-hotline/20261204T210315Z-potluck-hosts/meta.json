@@ -1,0 +1,80 @@
+{
+  "submission_id": "day-07-grandma-hotline--20261204T210315Z--potluck-hosts",
+  "challenge_id": "day-07-grandma-hotline",
+  "submitter": "potluck-hosts",
+  "created_utc": "20261204T210315Z",
+  "files": {
+    "card": "card.png",
+    "recipe": "recipe.json",
+    "call": "call.md",
+    "audio": "audio.wav"
+  },
+  "questions": [
+    "Hi Grandma! It's me. Can you tell me how you make your holiday lentil soup?",
+    "Okay, but how much of everything? In cups and spoons, please, be specific!",
+    "And how long do I cook it? What does done look like?",
+    "Last one: is there a secret you never tell anyone?"
+  ],
+  "models": [
+    "gpt-realtime-2.1",
+    "gpt-6.2-sol",
+    "MAI-Image-2.7",
+    "mistral-ocr-4-0"
+  ],
+  "usage": [
+    {
+      "model": "gpt-realtime-2.1",
+      "input_tokens": 2035,
+      "output_tokens": 2548,
+      "audio_tokens": 2004,
+      "audio_seconds": 102.2,
+      "seconds": 25.27,
+      "name": "hotline"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 467,
+      "output_tokens": 814,
+      "reasoning_tokens": 147,
+      "seconds": 6.96,
+      "name": "recipe"
+    },
+    {
+      "model": "mistral-ocr-4-0",
+      "pages": 1,
+      "seconds": 2.16,
+      "name": "card-ocr"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 1232,
+      "output_tokens": 140,
+      "reasoning_tokens": 0,
+      "seconds": 4.85,
+      "name": "eval-judge"
+    }
+  ],
+  "evaluation": {
+    "score": 83.2,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "schema_complete": 0.5,
+      "faithful": 1.0,
+      "coverage": 1.0,
+      "vague_measures_flagged": 0.714,
+      "card_legible": 1.0
+    },
+    "judge": {
+      "grandma_charm": 5,
+      "card_useful": 3
+    },
+    "invented": [],
+    "missing": [],
+    "verdict": "I’d put this card on the fridge and keep Grandma on speed dial for the part where the lentils surrender.",
+    "reasons": {
+      "grandma_charm": "Warm and believable, with just the right teasing when asked to measure and a funny line about the lentils giving up.",
+      "card_useful": "Pretty, festive, and easy to read, but the card leaves out the cooking steps and timing, so a beginner would still need the phone call."
+    }
+  }
+}

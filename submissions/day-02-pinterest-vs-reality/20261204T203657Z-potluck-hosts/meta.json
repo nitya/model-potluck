@@ -1,0 +1,48 @@
+{
+  "submission_id": "day-02-pinterest-vs-reality--20261204T203657Z--potluck-hosts",
+  "challenge_id": "day-02-pinterest-vs-reality",
+  "submitter": "potluck-hosts",
+  "created_utc": "20261204T203657Z",
+  "files": {
+    "promised": "promised.png",
+    "reality": "reality.png",
+    "side-by-side": "side-by-side.png"
+  },
+  "dish": "a towering three-layer tres leches cake topped with mango slices and whipped cream",
+  "scene": "on a turquoise ceramic cake stand on a wooden potluck table, soft window light, shallow depth of field, food-magazine photo",
+  "disaster": "the same cake after a bumpy car ride: layers slid sideways, cream melting down the stand, mango slices scattered, one candle stuck in at an angle, a tiny handwritten flag that says NAILED IT",
+  "models": [
+    "MAI-Image-2.7"
+  ],
+  "usage": [
+    {
+      "model": "gpt-6.2-sol",
+      "input_tokens": 1377,
+      "output_tokens": 185,
+      "reasoning_tokens": 0,
+      "seconds": 5.63,
+      "name": "eval-judge"
+    }
+  ],
+  "evaluation": {
+    "score": 96.2,
+    "passed": true,
+    "failed_gates": [],
+    "checks": {
+      "scene_consistency": 1.0
+    },
+    "judge": {
+      "comedic_contrast": 5,
+      "same_dish_recognizable": 5,
+      "same_setting": 5,
+      "photo_realism": 4
+    },
+    "verdict": "The cake took a bow before we could even clap!",
+    "reasons": {
+      "comedic_contrast": "The stately tower turns into a lovable leaner, and the tiny flag makes the joke.",
+      "same_dish_recognizable": "All three sponge layers, the mango slices, and the whipped cream are still unmistakable.",
+      "same_setting": "Same turquoise stand, rustic table, background props, window light, and camera angle.",
+      "photo_realism": "The sponge crumb and cream drips look convincing, though both shots feel more styled than casual phone snaps."
+    }
+  }
+}

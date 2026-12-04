@@ -1,0 +1,12 @@
+{
+  "promised": {
+    "model": "MAI-Image-2.7",
+    "seconds": 30.3,
+    "size": "1024×1024"
+  },
+  "reality": {
+    "model": "MAI-Image-2.7",
+    "seconds": 26.9,
+    "size": "1024×1024"
+  }
+}

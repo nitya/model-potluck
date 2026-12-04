@@ -1,0 +1,78 @@
+{
+  "id": "10-flight-cancelled",
+  "title": "Flight Cancelled",
+  "source": "recipes/day-10-flight-cancelled/day-10-flight-cancelled.ipynb",
+  "duration": 22,
+  "eyebrow": "DAY 10 · DECISION-1.1 → GPT-6.2",
+  "headline": [
+    "Flight cancelled.",
+    "Still home",
+    "for dinner."
+  ],
+  "headlineAccent": 1,
+  "body": "<b>Decision-1.1</b> picks the option with a confidence. Only unsure cases escalate to <b>GPT-6.2 Astra</b>.",
+  "steps": [
+    "Decide",
+    "Escalate if unsure",
+    "Secret judge"
+  ],
+  "stepAt": [
+    0.9,
+    6.4,
+    13.6
+  ],
+  "tabs": [
+    "day-10-flight-cancelled.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-10-flight-cancelled/day-10-flight-cancelled.ipynb#cell-5",
+      "code": "a = k.decide(\"Decision-1.1\", state, q, name=f\"decide-{sid}\")[\"pick\"]\n…\nif a[\"confidence\"] < ESCALATE_BELOW:\n    escalated.append(sid)",
+      "type": [
+        1.2,
+        6.4
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 6.8,
+      "cmd": "run <b>day-10</b> · 3 trips home"
+    },
+    {
+      "at": 7.2,
+      "from": "nb:recipes/day-10-flight-cancelled/day-10-flight-cancelled.ipynb#cell-5/text",
+      "match": "chicago-detroit"
+    },
+    {
+      "at": 13.6,
+      "from": "nb:recipes/day-10-flight-cancelled/day-10-flight-cancelled.ipynb#cell-9/text",
+      "match": "SCORE"
+    }
+  ],
+  "results": [
+    {
+      "at": 7.6,
+      "kind": "lines",
+      "from": "nb:recipes/day-10-flight-cancelled/day-10-flight-cancelled.ipynb#cell-5/text",
+      "max": 3,
+      "w": 760,
+      "vw": 900,
+      "title": "printed by the recipe"
+    },
+    {
+      "at": 14.4,
+      "kind": "quote",
+      "label": "the secret judge · 95.0 / 100",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 560,
+      "text": "The flights may be grounded, but the family group chat is cleared for takeoff."
+    }
+  ]
+}

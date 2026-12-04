@@ -1,0 +1,33 @@
+{
+  "deployment": "Fal-LTX-2.5-Fast",
+  "route": "lightricks/ltx-2.5/text-to-video/fast",
+  "params": {
+    "prompt": "a chubby capybara wearing a tiny striped apron dances a side-to-side shuffle, then a spin, then both arms waving overhead in a crowded, warmly lit kitchen at a dumpling-folding party, trays of dumplings on the counter, friends clapping along. Comedic, joyful, smooth motion. Audio: upbeat hand-claps, laughter, a sizzling pan.",
+    "duration": 6,
+    "resolution": "1080p",
+    "generate_audio": true
+  },
+  "seconds": 67.8,
+  "queued_seconds": 8.4,
+  "request_id": "65181a47-1321-4e94-9193-e7b8b226921c",
+  "response": {
+    "video": {
+      "content_type": "video/mp4",
+      "duration": 6.0,
+      "file_name": "ota5Pi-Q99krZtP4QDTLQ_2CRmut2r.mp4",
+      "file_size": 6119116,
+      "fps": 25.0,
+      "height": 1080,
+      "num_frames": 150,
+      "width": 1920
+    }
+  },
+  "probe": {
+    "has_audio": true,
+    "size_mb": 6.12,
+    "seconds": 6.0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 25.0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "result": {
+    "text": "Grandma and Papa's waiting for you service. The good one. A dozen perogie, puya jiao ming soaking in egg syrup, a camera shot. Bibimbap for customers and tamales wrapped in a quilt. The good one.",
+    "first_text_s": 0.42,
+    "final_after_end_s": 0.24
+  },
+  "meter": {
+    "model": "MAI-Transcribe-2-Streaming",
+    "audio_seconds": 13.5,
+    "seconds": 15.38,
+    "name": "mai-5db"
+  }
+}

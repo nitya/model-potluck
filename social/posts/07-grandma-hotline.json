@@ -1,0 +1,116 @@
+{
+  "id": "07-grandma-hotline",
+  "title": "Grandma Measures With Her Heart",
+  "source": "recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb",
+  "duration": 24,
+  "eyebrow": "DAY 7 · GPT-REALTIME → MAI-IMAGE",
+  "headline": [
+    "“A glug of oil.”",
+    "“A cozy pinch.”",
+    "Recipe card, please."
+  ],
+  "headlineAccent": 2,
+  "body": "Call grandma on <b>gpt-realtime-2.1</b>, turn the chat into a recipe with <b>GPT-6.2 Sol</b>, then print the card with <b>MAI-Image-2.7</b>.",
+  "steps": [
+    "The phone call",
+    "The recipe",
+    "The card"
+  ],
+  "stepAt": [
+    0.9,
+    6.8,
+    11.6
+  ],
+  "tabs": [
+    "day-07-grandma-hotline.ipynb"
+  ],
+  "beats": [
+    {
+      "at": 0.9,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb#cell-5",
+      "code": "call = k.converse(\"gpt-realtime-2.1\", GRANDMA, QUESTIONS,\n                  name=\"hotline\", voice=\"sage\")",
+      "type": [
+        1.2,
+        4.2
+      ]
+    },
+    {
+      "at": 6.8,
+      "tab": 0,
+      "lang": "python",
+      "from": "nb:recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb#cell-7",
+      "code": "recipe = k.chat(\"gpt-6.2-sol\", \"Turn this phone call into a recipe…\",\n                as_json=True)",
+      "type": [
+        7.0,
+        9.6
+      ]
+    }
+  ],
+  "terminal": [
+    {
+      "at": 4.4,
+      "cmd": "run <b>day-07</b> · call grandma"
+    },
+    {
+      "at": 9.8,
+      "from": "nb:recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb#cell-7/text",
+      "match": "cozy pinch"
+    },
+    {
+      "at": 14.2,
+      "from": "nb:recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb#cell-11/text",
+      "match": "SCORE 83.2"
+    }
+  ],
+  "results": [
+    {
+      "at": 4.7,
+      "until": 9.9,
+      "kind": "wave",
+      "w": 760,
+      "vw": 900,
+      "label": "hotline.wav",
+      "meta": "gpt-realtime-2.1 · voice sage",
+      "chip": "👵 on the line",
+      "clip": "nb:recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb#cell-5/audio-0"
+    },
+    {
+      "at": 10.1,
+      "until": 14.2,
+      "kind": "lines",
+      "from": "nb:recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb#cell-7/text",
+      "max": 6,
+      "w": 760,
+      "vw": 900,
+      "title": "🤷 = grandma was vague"
+    },
+    {
+      "at": 14.4,
+      "kind": "image",
+      "src": "nb:recipes/day-07-grandma-hotline/day-07-grandma-hotline.ipynb#cell-9/image-0",
+      "h": 460,
+      "vh": 620,
+      "label": "recipe-card.png",
+      "meta": "MAI-Image-2.7",
+      "chip": "83.2 / 100",
+      "chipAccent": true,
+      "pos": {
+        "right": 40,
+        "top": 60
+      }
+    },
+    {
+      "at": 17.0,
+      "kind": "quote",
+      "label": "the secret judge",
+      "pos": {
+        "left": 40,
+        "bottom": 40
+      },
+      "w": 560,
+      "text": "I’d put this card on the fridge and keep Grandma on speed dial for the part where the lentils surrender."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "result": [
+    {
+      "index": 0,
+      "relevance_score": 0.62463444
+    },
+    {
+      "index": 1,
+      "relevance_score": 0.38572744
+    },
+    {
+      "index": 2,
+      "relevance_score": 0.24524751
+    }
+  ],
+  "meter": {
+    "model": "Cohere-rerank-v5-pro",
+    "search_units": 1,
+    "input_tokens": 412,
+    "seconds": 67.98,
+    "name": "rerank-jollof-twin"
+  }
+}

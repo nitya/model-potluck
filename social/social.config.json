@@ -1,0 +1,24 @@
+{
+  "title": "#ModelPotluck \u00b7 social posts",
+  "language": "en-US",
+  "repo": "..",
+  "link": "https://github.com/nitya/model-potluck",
+  "theme": "neutral",
+  "footer": "EVERYONE BRINGS A DISH \u00b7 EVERY MODEL BRINGS A SKILL",
+  "notice": "From our saved run. Results vary.",
+  "render": {
+    "fps": 30,
+    "layout": "both",
+    "jobs": 3
+  },
+  "hooks": [
+    {
+      "name": "extract video frames",
+      "run": "bash hooks/video-frames.sh",
+      "when": "pre-render",
+      "outputs": [
+        ".work/frames/dance-final-pro-1.jpg"
+      ]
+    }
+  ]
+}

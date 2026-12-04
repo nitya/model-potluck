@@ -1,0 +1,13 @@
+{
+  "result": {
+    "text": "DUMPLING\nSEASON\nJOLLOF"
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 603,
+    "output_tokens": 22,
+    "reasoning_tokens": 0,
+    "seconds": 4.09,
+    "name": "eval-ocr-final"
+  }
+}

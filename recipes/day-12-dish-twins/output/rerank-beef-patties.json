@@ -1,0 +1,23 @@
+{
+  "result": [
+    {
+      "index": 0,
+      "relevance_score": 0.32287556
+    },
+    {
+      "index": 1,
+      "relevance_score": 0.21142721
+    },
+    {
+      "index": 2,
+      "relevance_score": 0.14579383
+    }
+  ],
+  "meter": {
+    "model": "Cohere-rerank-v5-pro",
+    "search_units": 1,
+    "input_tokens": 368,
+    "seconds": 1.87,
+    "name": "rerank-beef-patties"
+  }
+}

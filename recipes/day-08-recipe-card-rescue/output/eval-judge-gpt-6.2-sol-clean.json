@@ -1,0 +1,19 @@
+{
+  "result": {
+    "scores": {
+      "would_cook_from_it": 4
+    },
+    "reasons": {
+      "would_cook_from_it": "The quantities and timings are clear; just specify when to turn off the heat and when to lift the lid briefly to add the peas."
+    },
+    "verdict": "Tía Rosa knows the secret to feeding eight: cook for sixteen."
+  },
+  "meter": {
+    "model": "gpt-6.2-astra",
+    "input_tokens": 290,
+    "output_tokens": 83,
+    "reasoning_tokens": 0,
+    "seconds": 3.6,
+    "name": "eval-judge-gpt-6.2-sol-clean"
+  }
+}

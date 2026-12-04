@@ -1,0 +1,17 @@
+{
+  "banner-draft-1": {
+    "model": "MAI-Image-2.7-Flash",
+    "seconds": 20.4,
+    "size": "2048×768"
+  },
+  "banner-draft-2": {
+    "model": "MAI-Image-2.7-Flash",
+    "seconds": 19.0,
+    "size": "2048×768"
+  },
+  "banner-final": {
+    "model": "MAI-Image-2.7",
+    "seconds": 34.0,
+    "size": "2048×768"
+  }
+}

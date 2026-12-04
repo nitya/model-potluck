@@ -1,0 +1,25 @@
+{
+  "result": {
+    "scores": {
+      "subject_identity": 5,
+      "dance_recognizable": 4,
+      "funny_physics": 5,
+      "setting_match": 5
+    },
+    "reasons": {
+      "subject_identity": "The same brown capybara and tiny striped apron stay consistent across all six frames.",
+      "dance_recognizable": "The shuffle and overhead arm waves read clearly, but the stills only hint at a full spin.",
+      "funny_physics": "The bouncy two-footed balance is delightfully absurd without any visible warping.",
+      "setting_match": "Warm kitchen lighting, trays of dumplings, and a crowd of clapping friends sell the party."
+    },
+    "verdict": "The dumplings were supposed to be the main event, but this capybara got the whole kitchen clapping for an encore."
+  },
+  "meter": {
+    "model": "gpt-6.2-sol",
+    "input_tokens": 887,
+    "output_tokens": 193,
+    "reasoning_tokens": 0,
+    "seconds": 4.29,
+    "name": "eval-judge-draft"
+  }
+}
