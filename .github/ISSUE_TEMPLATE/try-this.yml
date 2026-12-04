@@ -1,8 +1,12 @@
-name: 💡 Try this! (suggest a prompt for us to cook)
-description: No Azure account? Suggest a prompt and we'll run it on the day's model, score it, and post the result.
+name: "💡 Try this! (suggest a prompt for us to cook)"
+description: "No Azure account? Suggest a prompt and we'll run it on the day's model, score it, and post the result."
 title: "[try-this] <challenge>: <your idea>"
 labels: ["prompt-suggestion"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        No setup needed: tell us your idea and a host will cook it, score it with the secret evaluator and reply here. 💡
   - type: dropdown
     id: challenge
     attributes:
@@ -21,21 +25,30 @@ body:
         - day-11-seating-chart
         - day-12-dish-twins
         - day-13-potluck-app
-    validations: {required: true}
+    validations:
+      required: true
   - type: textarea
     id: prompt
-    attributes: {label: Your prompt, description: "Be specific and be weird. Which detail will stump the model?", render: text}
-    validations: {required: true}
+    attributes:
+      label: Your prompt
+      description: "Be specific and be weird. Which detail will stump the model?"
+      render: text
+    validations:
+      required: true
   - type: textarea
     id: why
-    attributes: {label: Why will this be funny (or hard)?, description: "Tell us what you think will happen: the WHAT, HOW and WHEN of the model."}
+    attributes:
+      label: "Why will this be funny (or hard)?"
+      description: "Tell us what you think will happen: the WHAT, HOW and WHEN of the model."
   - type: input
     id: handle
-    attributes: {label: Credit me as}
+    attributes:
+      label: Credit me as
+      description: "Name or handle for the Hall of Fame (blank = your GitHub username)."
   - type: checkboxes
     id: consent
     attributes:
       label: House rules
       options:
-        - label: No real people's likenesses, cloned voices, copyrighted songs or dances, or religious iconography.
+        - label: "No real people's likenesses, cloned voices, copyrighted songs or characters, or religious iconography."
           required: true
