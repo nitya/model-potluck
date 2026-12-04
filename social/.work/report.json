@@ -1,0 +1,166 @@
+{
+ "01-knitwear": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "v": [
+    "code line 1 too wide in beat at 0.9s (76 chars): draft = img.generate(BRIEF, \"sweater-draft-flash\","
+   ],
+   "h": [
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ]
+  }
+ },
+ "02-pinterest-vs-reality": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "code line 2 too wide in beat at 7.4s (96 chars):                    f\"Replace the cake with {DISAST",
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": [
+    "code line 1 too wide in beat at 0.9s (75 chars): promised = img.generate(f\"{DISH}, {SCENE}\", \"promi",
+    "code line 2 too wide in beat at 7.4s (96 chars):                    f\"Replace the cake with {DISAST"
+   ]
+  }
+ },
+ "03-family-photo": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "code line 1 too wide in beat at 0.9s (83 chars): panels = [img.generate(f\"{STYLE}. Cast: {CAST}. Sc",
+    "code line 2 too wide in beat at 6.6s (88 chars):     panels.append(img.edit(f\"Same family and the s",
+    "code line 3 too wide in beat at 6.6s (94 chars):                            f\"New scene: {beat}.\", ",
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": [
+    "code line 1 too wide in beat at 0.9s (83 chars): panels = [img.generate(f\"{STYLE}. Cast: {CAST}. Sc",
+    "code line 2 too wide in beat at 6.6s (88 chars):     panels.append(img.edit(f\"Same family and the s",
+    "code line 3 too wide in beat at 6.6s (94 chars):                            f\"New scene: {beat}.\", "
+   ]
+  }
+ },
+ "04-animal-dance": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "code line 1 too wide in beat at 7.2s (102 chars): final = pro.run(\"dance-final-pro\", \"text-to-video/",
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": [
+    "code line 1 too wide in beat at 0.9s (76 chars): draft = fast.run(\"dance-draft-fast\", \"text-to-vide",
+    "code line 1 too wide in beat at 7.2s (102 chars): final = pro.run(\"dance-final-pro\", \"text-to-video/"
+   ]
+  }
+ },
+ "05-leftovers-escape": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "code line 1 too wide in beat at 6.8s (112 chars): heist = minimax.run(\"leftovers-heist\", \"reference-",
+    "code line 2 too wide in beat at 6.8s (79 chars):                     prompt_expansion_mode=\"disable",
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": [
+    "code line 1 too wide in beat at 6.8s (112 chars): heist = minimax.run(\"leftovers-heist\", \"reference-",
+    "code line 2 too wide in beat at 6.8s (79 chars):                     prompt_expansion_mode=\"disable"
+   ]
+  }
+ },
+ "06-loudest-kitchen": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": [
+    "code line 2 too wide in beat at 7s (73 chars):     mai[snr] = k.stream_transcribe(\"MAI-Transcribe"
+   ]
+  }
+ },
+ "07-grandma-hotline": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": []
+  }
+ },
+ "08-recipe-card-rescue": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": []
+  }
+ },
+ "09-food-court": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "code line 1 too wide in beat at 0.9s (108 chars): answer = k.decide(\"Decision-1.1\", f\"{STATE} Today'",
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": [
+    "code line 1 too wide in beat at 0.9s (108 chars): answer = k.decide(\"Decision-1.1\", f\"{STATE} Today'"
+   ]
+  }
+ },
+ "10-flight-cancelled": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": []
+  }
+ },
+ "11-seating-chart": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "code line 4 too wide in beat at 0.9s (95 chars):                       \"score\": judge.evaluate(k, {",
+    "terminal line clipped: gpt-6.2-sol 12/12 constraints · 319 output tokens · 4.98 s · score 99.",
+    "terminal line clipped: gpt-6.2-astra 12/12 constraints · 183 output tokens · 4.14 s · score 9",
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": [
+    "code line 4 too wide in beat at 0.9s (95 chars):                       \"score\": judge.evaluate(k, {",
+    "terminal line clipped: gpt-6.2-sol 12/12 constraints · 319 output tokens · 4.98 s · score 99.",
+    "terminal line clipped: gpt-6.2-astra 12/12 constraints · 183 output tokens · 4.14 s · score 9"
+   ]
+  }
+ },
+ "12-dish-twins": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": []
+  }
+ },
+ "13-potluck-app": {
+  "theme": "model-potluck",
+  "warnings": [],
+  "layout": {
+   "h": [
+    "footer too long: EVERYONE BRINGS A DISH · EVERY MODEL BRINGS A SKILL"
+   ],
+   "v": []
+  }
+ }
+}

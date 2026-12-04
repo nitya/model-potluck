@@ -1,0 +1,516 @@
+{
+ "notebooks": [
+  {
+   "notebook": "recipes/day-01-knitwear/day-01-knitwear.ipynb",
+   "cells": 13,
+   "code": 6,
+   "withOutputs": 5,
+   "items": [
+    {
+     "cell": 1,
+     "type": "code",
+     "first": "import json, sys",
+     "lines": 14,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Kitchen open: mode=live, submitter=potluck-hosts, host=foundry-rg-model-releases-16629.services.ai.azure.com"
+    },
+    {
+     "cell": 5,
+     "type": "code",
+     "first": "from mai_image import MaiImage",
+     "lines": 5,
+     "printed": 1,
+     "image": 1,
+     "audio": 0,
+     "video": 0,
+     "sample": "   sweater-draft-flash: MAI-Image-2.7-Flash | 16.8 s | 1024×1024"
+    },
+    {
+     "cell": 7,
+     "type": "code",
+     "first": "final = img.generate(BRIEF, \"sweater-final\", \"MAI-Image-2.7\", size=(1024, 1024))",
+     "lines": 2,
+     "printed": 1,
+     "image": 1,
+     "audio": 0,
+     "video": 0,
+     "sample": "   sweater-final: MAI-Image-2.7 | 32.2 s | 1024×1024"
+    },
+    {
+     "cell": 9,
+     "type": "code",
+     "first": "scores = {}",
+     "lines": 6,
+     "printed": 20,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "== draft: OCR read 'DUMPLING SEASON'"
+    },
+    {
+     "cell": 11,
+     "type": "code",
+     "first": "best = max(scores, key=lambda s: scores[s][\"score\"])",
+     "lines": 4,
+     "printed": 2,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Saved submission day-01-knitwear--20261204T203551Z--potluck-hosts"
+    }
+   ]
+  },
+  {
+   "notebook": "recipes/day-02-pinterest-vs-reality/day-02-pinterest-vs-reality.ipynb",
+   "cells": 13,
+   "code": 6,
+   "withOutputs": 5,
+   "items": [
+    {
+     "cell": 1,
+     "type": "code",
+     "first": "import json, sys",
+     "lines": 14,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Kitchen open: mode=live, submitter=potluck-hosts, host=foundry-rg-model-releases-16629.services.ai.azure.com"
+    },
+    {
+     "cell": 5,
+     "type": "code",
+     "first": "from mai_image import MaiImage",
+     "lines": 5,
+     "printed": 1,
+     "image": 1,
+     "audio": 0,
+     "video": 0,
+     "sample": "   promised: MAI-Image-2.7 | 30.3 s | 1024×1024"
+    },
+    {
+     "cell": 7,
+     "type": "code",
+     "first": "reality = img.edit(f\"Keep the cake stand, table, background, lighting and camera angle exactly the same. \"",
+     "lines": 4,
+     "printed": 1,
+     "image": 1,
+     "audio": 0,
+     "video": 0,
+     "sample": "   reality: MAI-Image-2.7 | 26.9 s | 1024×1024"
+    },
+    {
+     "cell": 9,
+     "type": "code",
+     "first": "score = judge.evaluate(k, {\"promised\": promised, \"reality\": reality, \"dish\": DISH})",
+     "lines": 3,
+     "printed": 7,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "SCORE 96.2 / 100   PASS"
+    },
+    {
+     "cell": 11,
+     "type": "code",
+     "first": "k.submit(CHALLENGE, {\"promised\": promised, \"reality\": reality, \"side-by-side\": pair},",
+     "lines": 2,
+     "printed": 2,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Saved submission day-02-pinterest-vs-reality--20261204T203657Z--potluck-hosts"
+    }
+   ]
+  },
+  {
+   "notebook": "recipes/day-03-family-photo/day-03-family-photo.ipynb",
+   "cells": 13,
+   "code": 6,
+   "withOutputs": 5,
+   "items": [
+    {
+     "cell": 1,
+     "type": "code",
+     "first": "import json, sys",
+     "lines": 14,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Kitchen open: mode=live, submitter=potluck-hosts, host=foundry-rg-model-releases-16629.services.ai.azure.com"
+    },
+    {
+     "cell": 5,
+     "type": "code",
+     "first": "from mai_image import MaiImage",
+     "lines": 5,
+     "printed": 1,
+     "image": 1,
+     "audio": 0,
+     "video": 0,
+     "sample": "   panel-1: MAI-Image-2.7 | 29.8 s | 1024×1024"
+    },
+    {
+     "cell": 7,
+     "type": "code",
+     "first": "for i, beat in enumerate(BEATS[1:], start=2):",
+     "lines": 5,
+     "printed": 3,
+     "image": 1,
+     "audio": 0,
+     "video": 0,
+     "sample": "   panel-2: MAI-Image-2.7 | 36.5 s | 1024×1024"
+    },
+    {
+     "cell": 9,
+     "type": "code",
+     "first": "score = judge.evaluate(k, {\"panels\": panels, \"sheet\": sheet, \"cast\": CAST})",
+     "lines": 3,
+     "printed": 9,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "SCORE 95.0 / 100   PASS"
+    },
+    {
+     "cell": 11,
+     "type": "code",
+     "first": "k.submit(CHALLENGE, {f\"panel-{i + 1}\": p for i, p in enumerate(panels)} | {\"strip\": sheet},",
+     "lines": 2,
+     "printed": 2,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Saved submission day-03-family-photo--20261204T203915Z--potluck-hosts"
+    }
+   ]
+  },
+  {
+   "notebook": "recipes/day-04-animal-dance/day-04-animal-dance.ipynb",
+   "cells": 13,
+   "code": 6,
+   "withOutputs": 5,
+   "items": [
+    {
+     "cell": 1,
+     "type": "code",
+     "first": "import json, sys",
+     "lines": 14,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Kitchen open: mode=live, submitter=potluck-hosts, host=foundry-rg-model-releases-16629.services.ai.azure.com"
+    },
+    {
+     "cell": 5,
+     "type": "code",
+     "first": "from fal_video import FalVideo",
+     "lines": 5,
+     "printed": 15,
+     "image": 1,
+     "audio": 0,
+     "video": 1,
+     "sample": "   Submitted dance-draft-fast (65181a47...)"
+    },
+    {
+     "cell": 7,
+     "type": "code",
+     "first": "pro = FalVideo(k.endpoint, \"Fal-LTX-2.5-Pro\", \"lightricks/ltx-2.5\", HERE, k.mode, credential=k.credential)",
+     "lines": 4,
+     "printed": 23,
+     "image": 1,
+     "audio": 0,
+     "video": 0,
+     "sample": "   Submitted dance-final-pro (1e9b484d...)"
+    },
+    {
+     "cell": 9,
+     "type": "code",
+     "first": "scores = {}",
+     "lines": 8,
+     "printed": 22,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "== draft: {'has_audio': True, 'size_mb': 6.12, 'seconds': 6.0, 'width': 1920, 'height': 1080, 'fps': 25.0}"
+    },
+    {
+     "cell": 11,
+     "type": "code",
+     "first": "k.submit(CHALLENGE, {\"final\": final.path, \"draft\": draft.path, \"frames\": HERE / \"output\" / \"final-frames.png\"},",
+     "lines": 3,
+     "printed": 2,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Saved submission day-04-animal-dance--20261204T203806Z--potluck-hosts"
+    }
+   ]
+  },
+  {
+   "notebook": "recipes/day-05-leftovers-escape/day-05-leftovers-escape.ipynb",
+   "cells": 13,
+   "code": 6,
+   "withOutputs": 5,
+   "items": [
+    {
+     "cell": 1,
+     "type": "code",
+     "first": "import json, sys",
+     "lines": 14,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Kitchen open: mode=live, submitter=potluck-hosts, host=foundry-rg-model-releases-16629.services.ai.azure.com"
+    },
+    {
+     "cell": 5,
+     "type": "code",
+     "first": "from mai_image import MaiImage",
+     "lines": 5,
+     "printed": 1,
+     "image": 1,
+     "audio": 0,
+     "video": 0,
+     "sample": "   cast: MAI-Image-2.7 | 34.9 s | 1536×1024"
+    },
+    {
+     "cell": 7,
+     "type": "code",
+     "first": "from fal_video import FalVideo, as_url",
+     "lines": 6,
+     "printed": 8,
+     "image": 1,
+     "audio": 0,
+     "video": 0,
+     "sample": "   Submitted leftovers-heist (3c62b490...)"
+    },
+    {
+     "cell": 9,
+     "type": "code",
+     "first": "frames = contact_sheet(video_frames(heist.path), HERE / \"output\" / \"heist-frames.png\", height=270, columns=3)",
+     "lines": 4,
+     "printed": 8,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "SCORE 85.0 / 100   PASS"
+    },
+    {
+     "cell": 11,
+     "type": "code",
+     "first": "k.submit(CHALLENGE, {\"heist\": heist.path, \"cast\": cast, \"frames\": frames},",
+     "lines": 2,
+     "printed": 2,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Saved submission day-05-leftovers-escape--20261204T203920Z--potluck-hosts"
+    }
+   ]
+  },
+  {
+   "notebook": "recipes/day-09-food-court/day-09-food-court.ipynb",
+   "cells": 13,
+   "code": 6,
+   "withOutputs": 5,
+   "items": [
+    {
+     "cell": 1,
+     "type": "code",
+     "first": "import json, sys",
+     "lines": 14,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Kitchen open: mode=live, submitter=potluck-hosts, host=foundry-rg-model-releases-16629.services.ai.azure.com"
+    },
+    {
+     "cell": 5,
+     "type": "code",
+     "first": "questions = {f\"{case}--{i}\": {\"type\": \"noul\", \"question\": q} for case, qs in cases.items() for i, q in enumerate(qs)}",
+     "lines": 6,
+     "printed": 6,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "hot-dog            🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜  yes: 46%, 46%"
+    },
+    {
+     "cell": 7,
+     "type": "code",
+     "first": "opinion = k.chat(\"gpt-6.2-sol\", \"You are the chief justice of the Food Court. Write a short, funny, kind court ruling \"",
+     "lines": 4,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "<IPython.core.display.Markdown object>"
+    },
+    {
+     "cell": 9,
+     "type": "code",
+     "first": "score = judge.evaluate(k, {\"rulings\": rulings, \"opinion\": opinion})",
+     "lines": 4,
+     "printed": 8,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "SCORE 78.0 / 100   PASS"
+    },
+    {
+     "cell": 11,
+     "type": "code",
+     "first": "(HERE / \"output\" / \"rulings.json\").write_text(json.dumps({\"rulings\": rulings, \"opinion\": opinion}, indent=2))",
+     "lines": 3,
+     "printed": 2,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Saved submission day-09-food-court--20261204T203451Z--potluck-hosts"
+    }
+   ]
+  },
+  {
+   "notebook": "recipes/day-10-flight-cancelled/day-10-flight-cancelled.ipynb",
+   "cells": 13,
+   "code": 6,
+   "withOutputs": 5,
+   "items": [
+    {
+     "cell": 1,
+     "type": "code",
+     "first": "import json, sys",
+     "lines": 14,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Kitchen open: mode=live, submitter=potluck-hosts, host=foundry-rg-model-releases-16629.services.ai.azure.com"
+    },
+    {
+     "cell": 5,
+     "type": "code",
+     "first": "picks, escalated = {}, []",
+     "lines": 15,
+     "printed": 3,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "chicago-detroit      Decision-1.1 → train   (confidence 0.92)"
+    },
+    {
+     "cell": 7,
+     "type": "code",
+     "first": "plans = k.chat(\"gpt-6.2-sol\", \"For each scenario, write a 2-line travel plan for the chosen option (use the exact times and cost) \"",
+     "lines": 5,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "<IPython.core.display.Markdown object>"
+    },
+    {
+     "cell": 9,
+     "type": "code",
+     "first": "score = judge.evaluate(k, {\"picks\": picks, \"escalated\": escalated, \"plans\": plans})",
+     "lines": 4,
+     "printed": 8,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "SCORE 95.0 / 100   PASS"
+    },
+    {
+     "cell": 11,
+     "type": "code",
+     "first": "(HERE / \"output\" / \"plans.md\").write_text(plans)",
+     "lines": 4,
+     "printed": 2,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Saved submission day-10-flight-cancelled--20261204T203502Z--potluck-hosts"
+    }
+   ]
+  },
+  {
+   "notebook": "recipes/day-11-seating-chart/day-11-seating-chart.ipynb",
+   "cells": 11,
+   "code": 5,
+   "withOutputs": 4,
+   "items": [
+    {
+     "cell": 1,
+     "type": "code",
+     "first": "import json, sys",
+     "lines": 14,
+     "printed": 1,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Kitchen open: mode=live, submitter=potluck-hosts, host=foundry-rg-model-releases-16629.services.ai.azure.com"
+    },
+    {
+     "cell": 5,
+     "type": "code",
+     "first": "results = {}",
+     "lines": 12,
+     "printed": 2,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "gpt-6.2-sol    12/12 constraints ·    319 output tokens · 4.98 s · score 99.8 ✅  failed: none"
+    },
+    {
+     "cell": 7,
+     "type": "code",
+     "first": "best = max(results, key=lambda m: (results[m][\"score\"][\"passed\"], results[m][\"score\"][\"score\"]))",
+     "lines": 5,
+     "printed": 15,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Best: gpt-6.2-astra"
+    },
+    {
+     "cell": 9,
+     "type": "code",
+     "first": "for model, r in results.items():",
+     "lines": 5,
+     "printed": 2,
+     "image": 0,
+     "audio": 0,
+     "video": 0,
+     "sample": "Saved submission day-11-seating-chart--20261204T203513Z--potluck-hosts-gpt-6-2-sol"
+    }
+   ]
+  }
+ ],
+ "media": [
+  "brand/banner.png",
+  "submissions/day-01-knitwear/20261204T203551Z-potluck-hosts/draft.png",
+  "submissions/day-01-knitwear/20261204T203551Z-potluck-hosts/sweater.png",
+  "submissions/day-02-pinterest-vs-reality/20261204T203657Z-potluck-hosts/promised.png",
+  "submissions/day-02-pinterest-vs-reality/20261204T203657Z-potluck-hosts/reality.png",
+  "submissions/day-02-pinterest-vs-reality/20261204T203657Z-potluck-hosts/side-by-side.png",
+  "submissions/day-03-family-photo/20261204T203915Z-potluck-hosts/panel-1.png",
+  "submissions/day-03-family-photo/20261204T203915Z-potluck-hosts/panel-2.png",
+  "submissions/day-03-family-photo/20261204T203915Z-potluck-hosts/panel-3.png",
+  "submissions/day-03-family-photo/20261204T203915Z-potluck-hosts/panel-4.png",
+  "submissions/day-03-family-photo/20261204T203915Z-potluck-hosts/strip.png",
+  "submissions/day-04-animal-dance/20261204T203806Z-potluck-hosts/draft.mp4",
+  "submissions/day-04-animal-dance/20261204T203806Z-potluck-hosts/final.mp4",
+  "submissions/day-04-animal-dance/20261204T203806Z-potluck-hosts/frames.png",
+  "submissions/day-05-leftovers-escape/20261204T203920Z-potluck-hosts/cast.png",
+  "submissions/day-05-leftovers-escape/20261204T203920Z-potluck-hosts/frames.png",
+  "submissions/day-05-leftovers-escape/20261204T203920Z-potluck-hosts/heist.mp4"
+ ]
+}
