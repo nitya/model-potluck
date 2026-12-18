@@ -112,8 +112,9 @@ page sets `og:image` to its solution so link previews look great.
 **📊 Analytics + cookie banner.** Set a GA4 measurement ID and the site adds Google Analytics behind a cookie
 preference banner (Accept / Reject / Manage, a *Cookie preferences* footer link, Global Privacy Control respected).
 Google's script only loads after a visitor opts in, and share-button clicks are tracked as `share` events.
-No ID means no analytics and no banner. For the hosted site: `gh variable set PUBLIC_GA_ID -b G-XXXXXXXXXX`
-(the deploy workflow passes it to the build). Locally: `PUBLIC_GA_ID=G-XXXXXXXXXX npm run build`. See `/privacy/`.
+No ID means no analytics and no banner. Set `PUBLIC_GA_ID` as an Actions variable or secret; the workflow accepts
+either (a variable is preferable because the measurement ID is public in the built HTML). Locally:
+`PUBLIC_GA_ID=G-XXXXXXXXXX npm run build`. See `/privacy/`.
 
 **Hosting.** `.github/workflows/deploy-web.yml` builds and deploys to GitHub Pages on every push to `main`
 that touches the site or its data. One-time setup: *Settings → Pages → Source: GitHub Actions*.

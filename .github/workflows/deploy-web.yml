@@ -32,7 +32,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}   # GA4 measurement id (G-…); empty = no analytics
+          PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID || secrets.PUBLIC_GA_ID }}   # GA4 measurement id; public in built HTML
         run: npm ci && npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
