@@ -7,6 +7,8 @@ export const ROOT = resolve(process.env.POTLUCK_ROOT ?? join(process.cwd(), '..'
 export const REPO = 'nitya/model-potluck';
 export const GITHUB = `https://github.com/${REPO}`;
 export const HASHTAG = '#ModelPotluck';
+// Media synced by scripts/sync-assets.mjs before dev/build.
+const MEDIA_DIR = join(process.cwd(), 'public', 'media');
 
 const read = (p: string) => readFileSync(p, 'utf8');
 const json = (p: string) => JSON.parse(read(p));
@@ -66,6 +68,7 @@ export type Challenge = {
   post?: Post;
   preview?: string;
   hero?: string;
+  cover: { src: string; alt: string; kind: 'solution' | 'social' | 'banner' };
 };
 
 const mdInline = (s: string) => marked.parseInline(s) as string;
@@ -196,7 +199,13 @@ export function loadChallenges(mediaBase: string): Challenge[] {
       }
       const preview = previews.find((f) => f === `${id}.html`);
       const best = subs[0];
-      const hero = best?.files.find((f) => f.kind === 'image')?.url;
+      const hero = subs.flatMap((s) => s.files).find((f) => f.kind === 'image')?.url;
+      const poster = post?.video && existsSync(join(MEDIA_DIR, 'social', `${post.id}.mp4.jpg`)) ? `${post.video}.jpg` : undefined;
+      const cover: Challenge['cover'] = hero
+        ? { src: hero, alt: `Our solution for ${title}`, kind: 'solution' }
+        : poster
+          ? { src: poster, alt: `${title}: a frame from the social post`, kind: 'social' }
+          : { src: `${mediaBase}banner.png`, alt: '#ModelPotluck banner: a festive table of dishes from many cultures', kind: 'banner' };
 
       return {
         id,
@@ -220,6 +229,7 @@ export function loadChallenges(mediaBase: string): Challenge[] {
         post,
         preview: preview ? `${mediaBase}social/preview/${preview}` : undefined,
         hero,
+        cover,
       } satisfies Challenge;
     })
     .sort((a, b) => a.day - b.day);
