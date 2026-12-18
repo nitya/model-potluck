@@ -1,8 +1,10 @@
 # #ModelPotluck: Campaign Playbook
 
-**Foundry Models Growth program · 12 days (+1 bonus) of Food, Family & Friends**
+**Foundry Models Growth program · Season 1: January Jumpstart · 12 days (+1 bonus) of Food, Family & Friends**
 
-This playbook explains how #ModelPotluck runs as a social campaign: what it is for, how to prepare the launch, how submissions flow through, and how we judge whether it worked. For the challenge content, see [PLAN.md](PLAN.md). For the website, see [README.md](README.md#preview-the-website).
+#ModelPotluck is a year-round series: January Jumpstart is the first season, and this playbook is reused for every later season (see [Add a new season](README.md#add-a-new-season)).
+
+This playbook explains how #ModelPotluck runs as a social campaign: what it is for, how to prepare the launch, how submissions flow through, and how we judge whether it worked. For the challenge content, see [PLAN.md](.github/PLAN.md). For the website, see [README.md](README.md#preview-the-website).
 
 ---
 
@@ -50,7 +52,7 @@ The theme is **food, family and friendship**. It is deliberately inclusive of al
 | Asset | Where | Used for |
 |---|---|---|
 | Challenge briefs, criteria, house rules | `challenges/<id>/challenge.md` | The public rules of each day |
-| Secret evaluators | `challenges/<id>/evaluator.py` | Scoring every entry consistently (rubric, checks and an LLM judge) |
+| Secret evaluators | `<id>/evaluator.py` in the private `nitya/model-potluck-judges` repo | Scoring every entry consistently (rubric, checks and an LLM judge) |
 | Recipe notebooks | `recipes/` | The host's solution. People can copy it, and it later moves to `model-releases` |
 | Host entries | `submissions/<id>/<timestamp>-<submitter>/` | Reference outputs and scorecards |
 | Social videos (16:9 + 9:16) | `social/output/` | Ready-to-post clips for each day |
@@ -73,10 +75,11 @@ The theme is **food, family and friendship**. It is deliberately inclusive of al
 ### T-2 weeks: platform
 - [ ] **Make the repo public**, or mirror it to a public org repo such as `microsoft/model-potluck`. Issues must be open to everyone.
 - [ ] Enable **Settings → Pages → Source: GitHub Actions** and confirm `deploy-web.yml` publishes the site.
+- [ ] Create the GA4 property and set the `PUBLIC_GA_ID` repo variable (see README). Counts only include visitors who opt in.
 - [ ] Set up the custom domain or `aka.ms/model-potluck` short link → the site URL. Update `SITE_URL` if the domain changes.
 - [ ] Confirm the labels exist: `submission`, `prompt-suggestion`, `hall-of-fame`, plus `day-01` … `day-13` and `needs-review`.
 - [ ] Create a GitHub Discussion category "Potluck Table" for chatter so issues stay clean.
-- [ ] Hide the secret evaluator prompts by moving them into a private repo or a repo secret before going public. The public repo keeps the criteria, not the judge prompt.
+- [x] Hide the secret evaluator prompts: they live in the private `nitya/model-potluck-judges` repo and were removed from this repo's history. The public repo keeps the criteria, not the judge prompts.
 
 ### T-1 week: amplification
 - [ ] Brief the hosts, DevRel and partner teams (Microsoft AI, Fal, Mistral, Cohere) with the schedule and asset links.
@@ -122,7 +125,7 @@ Top entries ──► label `hall-of-fame` ──► featured in the weekly post
 - **Try-this replies.** Batch them weekly. Pick a variety across days, run them with the day's recipe and reply with the output and score.
 
 ### Automation (nice to have)
-A GitHub Action on the `submission` label can download the attachments, run the challenge's `evaluator.py` and comment the scorecard. Keep a human approval step before anything is posted publicly.
+A GitHub Action on the `submission` label can download the attachments, run the challenge's secret judge (a checkout of the private judges repo, for example via a deploy key) and comment the scorecard. Keep a human approval step before anything is posted publicly.
 
 ## 6. Tracking and assessing success
 
@@ -132,7 +135,7 @@ A GitHub Action on the `submission` label can download the attachments, run the 
 |---|---|---|---|
 | Reach | Impressions and video views per post | Social analytics | 250K impressions across the series |
 | Engagement | Likes, reposts, comments, saves; average watch time on 9:16 | Social analytics | Engagement rate above 3% |
-| Traffic | Site sessions, top challenge pages, share-button clicks | Pages analytics or UTM in web analytics | 10K sessions |
+| Traffic | Site sessions, top challenge pages, share-button clicks (`share` events) | Google Analytics 4 (opt-in via the cookie banner; set `PUBLIC_GA_ID`) plus UTM tags | 10K sessions |
 | Activation | Notebook opens and forks; recipe repo clones | GitHub traffic insights | 1K clones |
 | Participation | `submission` and `try-this` issues; unique participants | GitHub issues by label | 300 entries, 150 unique people |
 | Model usage | New deployments and calls for the guest models from campaign projects or the UTM-tagged quickstart | Foundry telemetry (aggregated) | Measurable uplift compared with the 4 weeks before |

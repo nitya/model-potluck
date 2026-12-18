@@ -1,6 +1,6 @@
 # 🏆 #ModelPotluck Hall of Fame
 
-Scores come from each day's secret evaluator (`challenges/<day>/evaluator.py`).
+Scores come from each challenge's secret judge (kept in a private repo).
 Rebuilt by `python tools/hall_of_fame.py`. Host runs seed the board: beat them!
 
 ## day-01-knitwear

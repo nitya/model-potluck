@@ -2,7 +2,10 @@
 
 > Status: all 13 starter recipes are built and cooked live (see README). Where a planned model wasn't available we used the closest deployable model: MAI-Realtime → gpt-realtime-2.1, MAI-Voice → gpt-realtime-2.1 voices, MAI-Code-2-Flash → MAI-Code-1.1-Flash, Cohere Rerank v4 → Rerank v5 Pro, Command A+ → Command A.
 
-# — 12 Days of Food, Family & Friends (with Models)
+# — Season 1: January Jumpstart (Food, Family & Friends, with Models)
+
+> #ModelPotluck is a year-round series. January Jumpstart is the first season; later seasons reuse this plan and the
+> [🛠️ Maintenance](#-maintenance-adding-new-challenges) workflow below.
 
 > **Everyone brings a dish. Every model brings a skill.**
 > A playful, inclusive social campaign where each day serves a quirky, meme-able challenge solved by one model we covered in
@@ -49,7 +52,7 @@
 
 ---
 
-## 3. The 12 Days
+## 3. The January Jumpstart menu (12 days + bonus)
 
 Each day = **one challenge + one model + one notebook + one secret evaluator.**
 Format: 🎯 Challenge · 🤖 Model · 🧠 WHAT/HOW/WHEN lesson · 🕵️ Secret evaluator · 😂 Meme hook
@@ -140,7 +143,7 @@ Format: 🎯 Challenge · 🤖 Model · 🧠 WHAT/HOW/WHEN lesson · 🕵️ Sec
 
 ### 🎁 Bonus / Finale — "The Potluck App" 💻
 - Build a "Who's bringing what?" mini-app in one prompt using GitHub Copilot with **MAI-Code-2-Flash** (or MAI-Code-2 / Claude). Evaluator: hidden test suite + Playwright screenshot judged for usability.
-- Finale post: **Reveal the secret evaluators** (publish the rubrics + code) and announce the Hall of Fame. Bridge into Model Mondays Season 5 (Jan 2027).
+- Finale post: **Reveal the secret evaluators** (publish the rubrics + code) and announce the Hall of Fame. Tease the next #ModelPotluck season.
 
 ---
 
@@ -210,11 +213,11 @@ Each post includes: 1 hero image/video (our solution), 1 "fail" outtake (relatab
 
 | Week | Dates | Days |
 |---|---|---|
-| Week 1 — *Appetizers (Image)* | Mon Dec 14 – Fri Dec 18 | Days 1–3 + Day 4 (video), Fri: Hall of Fame #1 |
-| Week 2 — *Main Course (Video & Audio)* | Mon Dec 21 – Wed Dec 23 | Days 5–7 |
-| — pause — | Dec 24 – Dec 27 | Community-only (Leftovers recap queued) |
-| Week 3 — *Dessert (Decide, Reason, Retrieve)* | Mon Dec 28 – Thu Dec 31 | Days 8–11 |
-| Finale | Mon Jan 4, 2027 | Day 12 + Bonus app + evaluator reveal + Hall of Fame; tease Season 5 |
+| Week 1 — *Appetizers (Image & Video)* | Mon Jan 4 – Fri Jan 8, 2027 | Days 1–5, Fri: Hall of Fame #1 |
+| Week 2 — *Main Course (Speech, Documents, Decisions)* | Mon Jan 11 – Fri Jan 15 | Days 6–10, Fri: Hall of Fame #2 |
+| — holiday — | Mon Jan 18 | No post (Martin Luther King Jr. Day); community recap only |
+| Week 3 — *Dessert (Reason & Retrieve)* | Tue Jan 19 – Wed Jan 20 | Days 11–12 |
+| Finale | Thu Jan 21 – Fri Jan 22 | Bonus app (Thu), evaluator reveal + Hall of Fame + next-season teaser (Fri) |
 
 ---
 
@@ -237,3 +240,78 @@ Each post includes: 1 hero image/video (our solution), 1 "fail" outtake (relatab
 2. Should "suggest a prompt" runs be fully automated (Action) or batched manually by hosts?
 3. Prizes/recognition (badges, livestream shout-out on Season 5 premiere)?
 4. Which platforms (LinkedIn, X, Bluesky, Instagram, Discord) — and do we want short video cuts per day?
+
+---
+
+## 🛠️ Maintenance: adding new challenges
+
+#ModelPotluck releases new seasons all year. Use the **`potluck-challenge`** Copilot skill
+(`.github/skills/potluck-challenge/SKILL.md`): ask Copilot *"add a potluck challenge about …"* and it walks through
+every step below. To do it by hand:
+
+### Where things live
+
+| Piece | Location | Public? |
+|---|---|---|
+| Season list (which challenges, dates, "now serving") | `challenges/seasons.json` | ✅ |
+| Brief, WHAT/HOW/WHEN, published criteria names | `challenges/<id>/challenge.md` | ✅ |
+| Public input data (puzzles, scenarios, dish lists) | `challenges/<id>/*.json` | ✅ |
+| **Secret judge**: weights, evaluation prompt (rubric + persona), gates, hidden tests and gold answers | `<id>/evaluator.py` in **private** `nitya/model-potluck-judges` | 🔒 |
+| Shared judge helpers (`judge`, `combine`, loader) | `challenges/evaluator_kit.py` | ✅ |
+| Recipe notebook source | `RECIPES` in `tools/build_recipes.py` → `recipes/<id>/<id>.ipynb` | ✅ |
+| Host runs and scorecards | `submissions/<id>/<UTC>-<submitter>/` | ✅ |
+| Social post and caption | `social/posts/<NN>-<slug>.json`, `social/captions/<NN>-<slug>.md` | ✅ |
+
+### Steps
+
+1. **Pick the season.** Use the current one in `challenges/seasons.json`, or add a new season object (`id`,
+   `number`, `title`, `emoji`, `theme`, `tagline`, `start`, `end`, `challenges`, `bonus`) and point `current` at it.
+2. **Scaffold:** `python tools/new_challenge.py <id> --title "…" --emoji 🍜 --model "…" [--season <id>] [--bonus]`.
+   This writes the brief template, the judge template in the private repo, and the season entry.
+3. **Write the brief.** Fill in the hook, the task, WHAT/HOW/WHEN and the criteria names. Keep the headings, because the website
+   parses them.
+4. **Write the judge and its evaluation prompt** (see below).
+5. **Write the recipe** as a `RECIPES` entry, then `python tools/build_recipes.py <id>` and `DEMO_MODE=live tools/cook.sh <id>`.
+6. **Verify:** `python tools/new_challenge.py --check <id>` must print `✓ ready`. Then `python tools/hall_of_fame.py`
+   and `cd web && npm run build`.
+7. **Social (optional):** add the post JSON and caption, then render the videos with the social-video-posts skill.
+8. **Commit both repos**: the judge in `model-potluck-judges`, everything else in `model-potluck`. Pushing `main`
+   redeploys the website.
+
+### Writing the evaluation prompt
+
+Each judge scores out of 100 by combining **checks** (deterministic, 0..1) and a **rubric** scored 1..5 by a judge
+model. A human panel then picks the Hall of Fame. The prompt that `evaluator_kit.judge()` sends is:
+
+```text
+You are {PERSONA}. Score the entry on each criterion from 1 (poor) to 5 (excellent).
+Criteria:
+- "{criterion}": {RUBRIC[criterion]}
+Entry context:
+{context the evaluator passes, plus any images}
+Return JSON: {"scores": …, "reasons": …, "verdict": "<one kind, funny sentence; never mock a culture, faith, body or accent>"}
+```
+
+You control `PERSONA`, `RUBRIC`, the context and the images. Guidelines:
+
+- **Observable criteria.** Describe what a 5 looks like and what a 1 looks like, for example *"5 = every motif is food
+  and the pun is readable from across the room; 1 = no food motifs or unreadable text"*. Avoid bare words like "good" or
+  "creative".
+- **Check it in code where you can.** Use code for spelling, schema, duration, counts, constraint solving and unit tests. Use `GATES` for
+  must-pass checks, such as a misspelled pun, which fail the entry whatever the score.
+- **A different judge.** The judge model (`JUDGE_MODEL`, default `gpt-6.2-sol`) must differ from the guest model being
+  judged.
+- **Weights match the brief.** `WEIGHTS` keys must match the published criteria names exactly; `--check` enforces
+  this.
+- **Keep hidden data hidden.** Gold answers and hidden tests go in the judges repo only. Read public data through
+  `CHALLENGE_DIR`.
+- **Inclusive by default.** Include an `inclusive` or safety criterion when the output depicts people or cultures.
+- **Dry-run.** Score the host run plus one deliberately bad entry. The bad one should fail, and the verdict should be funny
+  but kind.
+
+### New season checklist
+
+- [ ] Season entry in `challenges/seasons.json`, with `current` updated
+- [ ] Challenges added with the steps above, and all pass `--check`
+- [ ] Schedule table and social calendar updated in this file and `CAMPAIGN.md`
+- [ ] Model availability and quota confirmed; substitutions noted in the README

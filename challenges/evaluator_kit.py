@@ -6,23 +6,35 @@ Every challenge scores an entry in three layers:
   3. panel   - humans pick the Judge's Pick from the top entries (outside this code)
 
 score = 100 * weighted mean of (checks + judge rescaled to 0..1). Weights and judge prompts live in each
-challenge's evaluator.py and stay secret until the finale; criteria names are public in challenge.md.
+challenge's evaluator.py in the private model-potluck-judges repo; criteria names are public in challenge.md.
 """
 
 from __future__ import annotations
 
 import importlib.util
+import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 JUDGE_MODEL = "gpt-6.2-sol"
 
 
+def judges_dir() -> Path:
+    """Where the secret judges live: $POTLUCK_JUDGES, else a model-potluck-judges clone next to this repo."""
+    return Path(os.environ.get("POTLUCK_JUDGES") or HERE.parent.parent / "model-potluck-judges").expanduser().resolve()
+
+
 def load(challenge_id: str):
-    """Import challenges/<challenge_id>/evaluator.py as a module."""
-    path = HERE / challenge_id / "evaluator.py"
+    """Import <judges>/<challenge_id>/evaluator.py from the private judges repo as a module."""
+    path = judges_dir() / challenge_id / "evaluator.py"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"The secret judge for {challenge_id} isn't available ({path}). Judges live in a private repo so entries "
+            "can't be tuned to them. Run the rest of the notebook, then submit your dish with a 'Bring a dish' issue "
+            "and a host will score it.")
     spec = importlib.util.spec_from_file_location(f"evaluator_{challenge_id.replace('-', '_')}", path)
     module = importlib.util.module_from_spec(spec)
+    module.CHALLENGE_DIR = HERE / challenge_id
     spec.loader.exec_module(module)
     return module
 

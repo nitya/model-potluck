@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import { GITHUB } from '../lib/potluck';
 interface Props { title: string; description: string; image?: string; }
 const { title, description, image } = Astro.props;
@@ -45,9 +46,11 @@ const nav = [
     <footer class="foot">
       <div class="wrap">
         <p class="display">Everyone brings a dish · every model brings a skill</p>
-        <p class="muted">12 days of food, family &amp; friends with the latest Microsoft Foundry models. Results come from our saved runs and will vary. Punch at situations, never at people.</p>
+        <p class="muted">A year-round series of food, family &amp; friends challenges with the latest Microsoft Foundry models. Results come from our saved runs and will vary. Punch at situations, never at people.</p>
+        <p class="muted small"><a href={`${base}/privacy/`}>Privacy</a><span class="cookie-link" hidden> · <a href="#" data-cookie-prefs>Cookie preferences</a></span></p>
       </div>
     </footer>
+    <Analytics />
   </body>
 </html>
 <style>

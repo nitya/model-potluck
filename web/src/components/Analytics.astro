@@ -1,0 +1,121 @@
+---
+// Google Analytics 4 with a cookie preference banner. Renders nothing unless PUBLIC_GA_ID is set at build time.
+// gtag.js loads only after the visitor opts in; Consent Mode defaults to denied.
+const id = (import.meta.env.PUBLIC_GA_ID ?? '').trim();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+{id && (
+  <>
+    <script is:inline define:vars={{ id }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      const KEY = 'potluck-consent';
+      const denied = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+      gtag('consent', 'default', denied);
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+      if (!saved && navigator.globalPrivacyControl) {
+        saved = { analytics: false, at: new Date().toISOString(), gpc: true };
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+      }
+      window.potluckConsent = {
+        id, KEY, saved,
+        load() {
+          if (window.potluckConsent.loaded) return;
+          window.potluckConsent.loaded = true;
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+          gtag('js', new Date());
+          gtag('config', id, { anonymize_ip: true });
+          const s = document.createElement('script');
+          s.async = true;
+          s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+          document.head.appendChild(s);
+        },
+      };
+      window.potluckTrack = (name, params) => {
+        if (window.potluckConsent.loaded) gtag('event', name, params || {});
+      };
+      if (saved?.analytics) window.potluckConsent.load();
+    </script>
+
+    <div class="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
+      <div class="cookie-card">
+        <h2 id="cookie-title">🍪 Cookies at the potluck</h2>
+        <p>We'd like to use Google Analytics cookies to count visits and see which challenges people enjoy. They're off
+          unless you say yes, and you can change your mind any time from <b>Cookie preferences</b> in the footer.{' '}
+          <a href={`${base}/privacy/`}>Learn more</a>.</p>
+        <form class="cookie-prefs" hidden>
+          <label><input type="checkbox" checked disabled /> <b>Essential</b>: remembers this choice (stored in your browser, no tracking)</label>
+          <label><input type="checkbox" name="analytics" /> <b>Analytics</b>: Google Analytics visit and share counts</label>
+        </form>
+        <div class="cookie-actions">
+          <button type="button" class="btn" data-consent="accept">Accept analytics</button>
+          <button type="button" class="btn alt" data-consent="reject">Reject</button>
+          <button type="button" class="btn alt" data-consent="manage">Manage</button>
+          <button type="button" class="btn" data-consent="save" hidden>Save choices</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const c = (window as any).potluckConsent;
+      const banner = document.querySelector<HTMLElement>('.cookie')!;
+      const prefs = banner.querySelector<HTMLFormElement>('.cookie-prefs')!;
+      const box = prefs.querySelector<HTMLInputElement>('input[name=analytics]')!;
+      const btn = (k: string) => banner.querySelector<HTMLButtonElement>(`[data-consent=${k}]`)!;
+
+      const clearGaCookies = () => {
+        const host = location.hostname;
+        for (const name of document.cookie.split(';').map((s) => s.split('=')[0].trim()).filter((n) => n.startsWith('_ga'))) {
+          for (const domain of ['', host, `.${host}`]) {
+            document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+          }
+        }
+      };
+      const choose = (analytics: boolean) => {
+        const was = !!c.saved?.analytics;
+        c.saved = { analytics, at: new Date().toISOString() };
+        try { localStorage.setItem(c.KEY, JSON.stringify(c.saved)); } catch {}
+        banner.hidden = true;
+        if (analytics) c.load();
+        else if (was) {
+          (window as any).gtag('consent', 'update', { analytics_storage: 'denied' });
+          clearGaCookies();
+          location.reload();
+        }
+      };
+      const open = (manage = false) => {
+        box.checked = !!c.saved?.analytics;
+        prefs.hidden = !manage;
+        btn('save').hidden = !manage;
+        btn('manage').hidden = manage;
+        banner.hidden = false;
+        banner.querySelector<HTMLButtonElement>(manage ? 'input[name=analytics]' : '[data-consent=accept]')?.focus();
+      };
+
+      btn('accept').addEventListener('click', () => choose(true));
+      btn('reject').addEventListener('click', () => choose(false));
+      btn('manage').addEventListener('click', () => open(true));
+      btn('save').addEventListener('click', () => choose(box.checked));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !banner.hidden && c.saved) banner.hidden = true; });
+      for (const el of document.querySelectorAll<HTMLElement>('.cookie-link')) el.hidden = false;
+      for (const link of document.querySelectorAll('[data-cookie-prefs]')) {
+        link.addEventListener('click', (e) => { e.preventDefault(); open(true); });
+      }
+      if (!c.saved) open();
+    </script>
+  </>
+)}
+
+<style>
+  .cookie { position: fixed; inset: auto 1rem 1rem 1rem; z-index: 50; display: flex; justify-content: center; pointer-events: none; }
+  .cookie[hidden] { display: none; }
+  .cookie-card { pointer-events: auto; max-width: 640px; background: var(--rice, #fff6e9); border: 2px solid var(--sesame, #2b1d1a);
+    border-radius: 18px; box-shadow: 6px 6px 0 var(--sesame, #2b1d1a); padding: 1rem 1.2rem; }
+  .cookie-card h2 { font-size: 1.25rem; margin: 0 0 .4rem; }
+  .cookie-card p { margin: 0 0 .7rem; font-size: .95rem; }
+  .cookie-prefs { display: grid; gap: .4rem; margin: 0 0 .8rem; font-size: .95rem; }
+  .cookie-prefs[hidden] { display: none; }
+  .cookie-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cookie-actions [hidden] { display: none; }
+</style>

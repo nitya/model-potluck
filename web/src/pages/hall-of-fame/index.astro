@@ -14,7 +14,7 @@ const medal = ['🥇', '🥈', '🥉'];
     <ShareButton text="The #ModelPotluck Hall of Fame is open. Can you beat the hosts?" />
     {challenges.map((c) => (
       <div class="card day">
-        <h3><a href={`${base}/challenges/${c.id}/`}>{c.emoji} {c.day > 12 ? 'Bonus' : `Day ${c.day}`}: {c.title}</a></h3>
+        <h3><a href={`${base}/challenges/${c.id}/`}>{c.emoji} {c.label}: {c.title}</a></h3>
         <table>
           <thead><tr><th></th><th>Score</th><th>Who</th><th>Model</th><th>Verdict</th></tr></thead>
           <tbody>

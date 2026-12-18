@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+const ga = !!(import.meta.env.PUBLIC_GA_ID ?? '').trim();
+---
+<Base title="Privacy" description="How the #ModelPotluck website uses cookies and analytics.">
+  <section class="wrap narrow">
+    <div class="eyebrow">Privacy</div>
+    <h1>🍪 Privacy & cookies</h1>
+    <div class="card">
+      <p>This is a static site hosted on GitHub Pages. We don't run accounts, forms or a database.</p>
+      {ga ? (
+        <>
+          <h2>Analytics (optional)</h2>
+          <p>With your permission we use <b>Google Analytics 4</b> to count page views, which challenges people open and how often the
+            share buttons are used. Google's script doesn't load and no analytics cookies (<code>_ga</code>, <code>_ga_*</code>) are set
+            until you choose <b>Accept analytics</b>. IP addresses are anonymised, and advertising features stay off.</p>
+          <p>We honour <b>Global Privacy Control</b>: if your browser sends it, analytics stay off unless you turn them on.</p>
+          <h2>Essential storage</h2>
+          <p>Your choice is saved in your browser's local storage as <code>potluck-consent</code>. It isn't sent anywhere.</p>
+          <h2>Change your mind</h2>
+          <p>Use <a href="#" data-cookie-prefs>Cookie preferences</a> (also in the footer) at any time. Turning analytics off
+            deletes the analytics cookies.</p>
+        </>
+      ) : (
+        <p>This build doesn't use analytics or cookies.</p>
+      )}
+      <h2>Links to other sites</h2>
+      <p>GitHub (issues, notebooks) and social networks you share to have their own privacy policies.</p>
+    </div>
+  </section>
+</Base>

@@ -32,9 +32,24 @@ export type Submission = {
   seconds?: number;
 };
 export type Post = { id: string; title: string; headline: string[]; eyebrow?: string; video?: string; vertical?: string; caption?: string };
+export type Season = {
+  id: string;
+  number: number;
+  title: string;
+  emoji: string;
+  theme: string;
+  tagline: string;
+  start?: string;
+  end?: string;
+  challenges: string[];
+  bonus: string[];
+};
 export type Challenge = {
   id: string;
   day: number;
+  label: string;
+  bonus: boolean;
+  season?: Season;
   slug: string;
   title: string;
   emoji: string;
@@ -125,7 +140,16 @@ const MEDIUM: [RegExp, Challenge['medium']][] = [
   [/Code/i, 'code'],
 ];
 
+export function loadSeasons(): { current?: Season; seasons: Season[] } {
+  const file = join(ROOT, 'challenges', 'seasons.json');
+  if (!existsSync(file)) return { seasons: [] };
+  const data = json(file);
+  const seasons: Season[] = (data.seasons ?? []).map((s: Season) => ({ ...s, challenges: s.challenges ?? [], bonus: s.bonus ?? [] }));
+  return { current: seasons.find((s) => s.id === data.current) ?? seasons.at(-1), seasons };
+}
+
 export function loadChallenges(mediaBase: string): Challenge[] {
+  const { seasons } = loadSeasons();
   const posts = existsSync(join(ROOT, 'social', 'posts'))
     ? readdirSync(join(ROOT, 'social', 'posts')).filter((f) => f.endsWith('.json'))
     : [];
@@ -134,7 +158,7 @@ export function loadChallenges(mediaBase: string): Challenge[] {
   const previews = existsSync(join(ROOT, 'social', 'preview')) ? readdirSync(join(ROOT, 'social', 'preview')) : [];
 
   return dirs(join(ROOT, 'challenges'))
-    .filter((d) => /^day-\d+/.test(d))
+    .filter((d) => existsSync(join(ROOT, 'challenges', d, 'challenge.md')))
     .map((id) => {
       const src = read(join(ROOT, 'challenges', id, 'challenge.md'));
       const titleLine = src.match(/^# (.+)$/m)?.[1] ?? id;
@@ -144,8 +168,10 @@ export function loadChallenges(mediaBase: string): Challenge[] {
       const learnSrc = section(src, /learn/i);
       const pick = (k: string) => mdInline(learnSrc.match(new RegExp(`\\*\\*${k}:\\*\\*\\s*(.+)`))?.[1] ?? '');
       const model = tableValue(src, 'Guest model');
-      const day = Number(id.match(/^day-(\d+)/)![1]);
-      const slug = id.replace(/^day-\d+-/, '');
+      const day = Number(id.match(/^[a-z]+-(\d+)/)?.[1] ?? 0);
+      const slug = id.replace(/^[a-z]+-\d+-/, '');
+      const season = seasons.find((s) => s.challenges.includes(id) || s.bonus.includes(id));
+      const bonus = !!season?.bonus.includes(id);
 
       const subs = dirs(join(ROOT, 'submissions', id))
         .map((f) => loadSubmission(id, f, mediaBase))
@@ -175,6 +201,9 @@ export function loadChallenges(mediaBase: string): Challenge[] {
       return {
         id,
         day,
+        label: bonus ? 'Bonus' : `Day ${day}`,
+        bonus,
+        season,
         slug,
         title,
         emoji,

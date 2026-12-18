@@ -24,7 +24,7 @@ const posts = loadChallenges(`${base}/media/`).filter((c) => c.post?.video || c.
             <div class="ctas">
               {c.post!.video && <a class="btn alt" href={c.post!.video} download>⬇️ 16:9</a>}
               {c.post!.vertical && <a class="btn alt" href={c.post!.vertical} download>⬇️ 9:16</a>}
-              <ShareButton text={`${c.day > 12 ? 'Bonus' : `Day ${c.day}`} of #ModelPotluck: ${c.title} ${c.emoji}`} path={`${base}/challenges/${c.id}/`} caption={c.post!.caption?.replace(/^#.*\n+/, '').trim()} />
+              <ShareButton text={`${c.label} of #ModelPotluck: ${c.title} ${c.emoji}`} path={`${base}/challenges/${c.id}/`} caption={c.post!.caption?.replace(/^#.*\n+/, '').trim()} />
             </div>
           </div>
         </article>

@@ -8,7 +8,7 @@ const icon = { image: '🎨', video: '🎬', speech: '🎙️', text: '🧠', co
 <a class="cc card" href={`${base}/challenges/${c.id}/`}>
   <div class="thumb">
     {c.hero ? <img src={c.hero} alt="" loading="lazy" /> : c.post?.video ? <img src={`${c.post.video}.jpg`} alt="" loading="lazy" /> : <div class="emoji">{c.emoji}</div>}
-    <span class="day chip saffron">{c.day > 12 ? 'Bonus' : `Day ${c.day}`}</span>
+    <span class="day chip saffron">{c.label}</span>
   </div>
   <div class="body">
     <h3>{c.emoji} {c.title}</h3>

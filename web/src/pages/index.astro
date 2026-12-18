@@ -2,23 +2,32 @@
 import Base from '../layouts/Base.astro';
 import ChallengeCard from '../components/ChallengeCard.astro';
 import ShareButton from '../components/ShareButton.astro';
-import { loadChallenges, issueUrl, GITHUB } from '../lib/potluck';
+import { loadChallenges, loadSeasons, issueUrl, GITHUB } from '../lib/potluck';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const challenges = loadChallenges(`${base}/media/`);
-const main = challenges.filter((c) => c.day <= 12);
-const bonus = challenges.filter((c) => c.day > 12);
+const { current, seasons } = loadSeasons();
+const menus = [...seasons].reverse().map((s) => ({
+  season: s,
+  main: challenges.filter((c) => c.season?.id === s.id && !c.bonus),
+  bonus: challenges.filter((c) => c.season?.id === s.id && c.bonus),
+}));
+const extras = challenges.filter((c) => !c.season);
+const seasonName = current ? `${current.title}` : 'Food, Family & Friends';
+const count = current ? current.challenges.length : challenges.length;
+const when = (s: { start?: string; end?: string }) =>
+  s.start ? new Date(`${s.start}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
 ---
-<Base title="#ModelPotluck · 12 Days of Food, Family & Friends" description="12 quirky, meme-able challenges for the latest Microsoft Foundry models. Each one has a secret judge, a starter notebook and a Hall of Fame. Bring a dish!">
+<Base title={`#ModelPotluck · ${seasonName}`} description={`${current?.tagline ?? 'Quirky, meme-able challenges for the latest Microsoft Foundry models.'} Each one has a secret judge, a starter notebook and a Hall of Fame. New potluck challenges drop all year. Bring a dish!`}>
   <section class="hero wrap">
     <img class="banner" src={`${base}/media/banner.png`} alt="#ModelPotluck banner: a festive table of dishes from many cultures" />
     <div class="hero-copy">
-      <div class="eyebrow">12 days · 12 models · 1 secret judge</div>
+      <div class="eyebrow">{current ? `${current.emoji} Season ${current.number}: ${current.title} · ` : ''}{count} challenges · 1 secret judge · new seasons all year</div>
       <h1>Everyone brings a dish.<br /><span>Every model brings a skill.</span></h1>
-      <p class="lead">A festive, inclusive potluck of quirky AI challenges about food, family and friendship. Each day features one of the latest Microsoft Foundry models. Run our notebook, remix the prompt, and see if you can out-cook the secret judge.</p>
+      <p class="lead">A year-round, inclusive potluck of quirky AI challenges about food, family and friendship. {current?.tagline} Each day features one of the latest Microsoft Foundry models. Run our notebook, remix the prompt, and see if you can out-cook the secret judge.</p>
       <div class="ctas">
         <a class="btn" href="#menu">🍽️ See the menu</a>
         <a class="btn alt" href={`${base}/guide/`}>📖 How to play</a>
-        <ShareButton text="12 days of quirky AI challenges about food, family & friends. Can you beat the secret judge?" path={`${base}/`} label="Share the potluck" />
+        <ShareButton text={`#ModelPotluck ${seasonName}: quirky AI challenges about food, family & friends. Can you beat the secret judge?`} path={`${base}/`} label="Share the potluck" />
       </div>
     </div>
   </section>
@@ -34,9 +43,16 @@ const bonus = challenges.filter((c) => c.day > 12);
 
   <section class="wrap" id="menu">
     <h2>🍽️ The menu</h2>
-    <p class="muted">Each card links to the challenge, our solution, the judge's scorecard and the social post.</p>
-    <div class="grid">{main.map((c) => <ChallengeCard c={c} />)}</div>
-    {bonus.length > 0 && (<><h2>🎁 Bonus course</h2><div class="grid">{bonus.map((c) => <ChallengeCard c={c} />)}</div></>)}
+    <p class="muted">#ModelPotluck serves a new season of challenges throughout the year. Each card links to the challenge, our solution, the judge's scorecard and the social post.</p>
+    {menus.map(({ season, main, bonus }) => (
+      <div class="season" id={season.id}>
+        <h3 class="season-title">{season.emoji} Season {season.number}: {season.title} <span class="chip">{when(season)}</span>{season.id === current?.id && <span class="chip saffron">Now serving</span>}</h3>
+        <p class="muted">{season.tagline}</p>
+        <div class="grid">{main.map((c) => <ChallengeCard c={c} />)}</div>
+        {bonus.length > 0 && (<><h3>🎁 Bonus course</h3><div class="grid">{bonus.map((c) => <ChallengeCard c={c} />)}</div></>)}
+      </div>
+    ))}
+    {extras.length > 0 && (<><h3>🥄 More dishes</h3><div class="grid">{extras.map((c) => <ChallengeCard c={c} />)}</div></>)}
   </section>
 
   <section class="wrap">
@@ -48,7 +64,7 @@ const bonus = challenges.filter((c) => c.day > 12);
         <tbody>
           {challenges.map((c) => (
             <tr>
-              <td><a href={`${base}/challenges/${c.id}/`}>{c.emoji} {c.day > 12 ? 'Bonus' : c.day}</a></td>
+              <td><a href={`${base}/challenges/${c.id}/`}>{c.emoji} {c.bonus ? 'Bonus' : c.day}</a></td>
               <td><code>{c.model}</code></td>
               <td set:html={c.learn.what} /><td set:html={c.learn.how} /><td set:html={c.learn.when} />
             </tr>
@@ -75,6 +91,8 @@ const bonus = challenges.filter((c) => c.day > 12);
   .banner { border-radius: 22px; border: 2px solid var(--sesame); box-shadow: 8px 8px 0 var(--sesame); width: 100%; }
   .hero h1 span { color: var(--chili); }
   .lead { font-size: 1.2rem; max-width: 760px; }
+  .season { margin-top: 1.5rem; }
+  .season-title { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; font-size: 1.5rem; }
   .ctas { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; margin-top: 1rem; }
   .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
   .step .ic { font-size: 2.2rem; }

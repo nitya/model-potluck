@@ -49,13 +49,15 @@ const targets = [
     toggle.addEventListener('click', (ev) => { ev.stopPropagation(); open(menu.hidden); });
     document.addEventListener('click', (ev) => { if (!root.contains(ev.target as Node)) open(false); });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') open(false); });
-    native.addEventListener('click', () => navigator.share({ title: document.title, text, url }).catch(() => {}));
+    const track = (method: string) => (window as any).potluckTrack?.('share', { method, content_type: 'page', item_id: url });
+    native.addEventListener('click', () => { track('native'); navigator.share({ title: document.title, text, url }).catch(() => {}); });
+    for (const a of menu.querySelectorAll<HTMLAnchorElement>('a[href]')) a.addEventListener('click', () => track(a.textContent?.trim() || 'link'));
     const copy = async (value: string, msg: string) => {
       await navigator.clipboard.writeText(value);
       status.textContent = msg;
       setTimeout(() => (status.textContent = ''), 2200);
     };
-    root.querySelector('.copy')?.addEventListener('click', () => copy(url, '✅ Link copied'));
-    root.querySelector('.copy-caption')?.addEventListener('click', () => copy(`${caption}\n\n${url}`, '✅ Caption + link copied'));
+    root.querySelector('.copy')?.addEventListener('click', () => { track('copy_link'); copy(url, '✅ Link copied'); });
+    root.querySelector('.copy-caption')?.addEventListener('click', () => { track('copy_caption'); copy(`${caption}\n\n${url}`, '✅ Caption + link copied'); });
   }
 </script>

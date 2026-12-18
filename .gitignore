@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+
+# Secret judges live in the private nitya/model-potluck-judges repo
+challenges/*/evaluator.py
