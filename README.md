@@ -1,5 +1,10 @@
 <p align="center"><img src="brand/banner.png" alt="#ModelPotluck banner: a long table of dishes from many cuisines with friends of all ages, made with MAI-Image-2.7" width="100%"></p>
 
+> [!WARNING]
+> **Work in progress: not yet ready for public use.** Challenges, solutions, evaluators and the website are still
+> being reviewed and may change without notice. Please don't share, submit entries or rely on this content until
+> the campaign officially launches.
+
 # 🍲 #ModelPotluck: 12 Days of Food, Family & Friends
 
 **Everyone brings a dish. Every model brings a skill.**
